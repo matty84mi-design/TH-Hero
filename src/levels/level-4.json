@@ -1,0 +1,206 @@
+{
+  "id": 4,
+  "name": "Hotel Sciupone",
+  "motto": "«Cinque stelle, zero kWh risparmiati»",
+  "theme": "garage",
+  "next": "Tetti Ombrosi: progetti tre impianti tra camini, antenne e alberi del vicino.",
+  "width": 560,
+  "ground": 360,
+  "viewHeight": 400,
+  "budget": 30000,
+  "stars": {
+    "three": 15000,
+    "two": 20000
+  },
+  "bill": {
+    "base": 20,
+    "waste": 130
+  },
+  "start": {
+    "x": 20,
+    "y": 330
+  },
+  "grounds": [
+    {
+      "from": 0,
+      "to": 560
+    }
+  ],
+  "pits": [],
+  "platforms": [
+    {
+      "type": "deck",
+      "x": 320,
+      "y": 220,
+      "w": 240,
+      "h": 10
+    }
+  ],
+  "ramps": [
+    {
+      "x1": 90,
+      "y1": 325,
+      "x2": 320,
+      "y2": 220
+    }
+  ],
+  "signs": [
+    {
+      "x": 330,
+      "y": 120,
+      "text": "HOTEL SCIUPONE · P"
+    },
+    {
+      "x": 440,
+      "y": 290,
+      "text": "PIANO 0"
+    },
+    {
+      "x": 380,
+      "y": 150,
+      "text": "PIANO 1"
+    },
+    {
+      "x": 6,
+      "y": 300,
+      "text": "INGRESSO P0"
+    },
+    {
+      "x": 470,
+      "y": 168,
+      "text": "INGRESSO P1"
+    }
+  ],
+  "door": {
+    "x": -100,
+    "y": 0,
+    "w": 1,
+    "h": 1
+  },
+  "bulbs": [],
+  "panels": [],
+  "leaks": [],
+  "meters": [],
+  "enemies": [
+    {
+      "type": "plug",
+      "x": 360,
+      "y": 202,
+      "min": 340,
+      "max": 545
+    }
+  ],
+  "timed": {
+    "duration": 120,
+    "limit": 45,
+    "goal": 8,
+    "target": 80,
+    "blackout": 3,
+    "blackoutCost": 500,
+    "missCost": 300,
+    "rate": 0.25
+  },
+  "spots": [
+    {
+      "x": 150,
+      "y": 360,
+      "kw": 22
+    },
+    {
+      "x": 230,
+      "y": 360,
+      "kw": 11
+    },
+    {
+      "x": 310,
+      "y": 360,
+      "kw": 11
+    },
+    {
+      "x": 390,
+      "y": 360,
+      "kw": 11
+    },
+    {
+      "x": 420,
+      "y": 220,
+      "kw": 22
+    },
+    {
+      "x": 500,
+      "y": 220,
+      "kw": 11
+    }
+  ],
+  "cars": [
+    {
+      "t": 2,
+      "battery": 30,
+      "stay": 30,
+      "color": "#3FA7D6"
+    },
+    {
+      "t": 6,
+      "battery": 20,
+      "stay": 38,
+      "color": "#E07B39"
+    },
+    {
+      "t": 14,
+      "battery": 45,
+      "stay": 26,
+      "color": "#E8ECF2"
+    },
+    {
+      "t": 22,
+      "battery": 15,
+      "stay": 44,
+      "color": "#C0396B"
+    },
+    {
+      "t": 34,
+      "battery": 35,
+      "stay": 30,
+      "color": "#2E8F57"
+    },
+    {
+      "t": 44,
+      "battery": 25,
+      "stay": 40,
+      "color": "#6C4BD8"
+    },
+    {
+      "t": 55,
+      "battery": 50,
+      "stay": 24,
+      "color": "#FFCC00"
+    },
+    {
+      "t": 66,
+      "battery": 10,
+      "stay": 46,
+      "color": "#8A94AE"
+    },
+    {
+      "t": 80,
+      "battery": 30,
+      "stay": 30,
+      "color": "#3FA7D6"
+    },
+    {
+      "t": 92,
+      "battery": 40,
+      "stay": 24,
+      "color": "#E07B39"
+    }
+  ],
+  "movers": [
+    {
+      "kind": "cart",
+      "min": 60,
+      "max": 480,
+      "y": 344,
+      "speed": 34
+    }
+  ]
+}

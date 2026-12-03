@@ -1,0 +1,445 @@
+{
+  "id": 2,
+  "name": "Open Space Infinito S.p.A.",
+  "motto": "«Le luci restano accese, come le riunioni»",
+  "theme": "office",
+  "next": "Logistica Lumaca: pannelli solari sul tetto del magazzino. In arrivo.",
+  "width": 3600,
+  "ground": 240,
+  "viewHeight": 270,
+  "budget": 21000,
+  "stars": {
+    "three": 6500,
+    "two": 9500
+  },
+  "bill": {
+    "base": 20,
+    "waste": 230
+  },
+  "start": {
+    "x": 40,
+    "y": 200
+  },
+  "grounds": [
+    {
+      "from": 0,
+      "to": 3600
+    }
+  ],
+  "pits": [],
+  "platforms": [
+    {
+      "type": "counter",
+      "x": 150,
+      "y": 206,
+      "w": 80,
+      "h": 34
+    },
+    {
+      "type": "shelf",
+      "x": 250,
+      "y": 170,
+      "w": 64,
+      "h": 8
+    },
+    {
+      "type": "desk",
+      "x": 570,
+      "y": 214,
+      "w": 96,
+      "h": 26
+    },
+    {
+      "type": "cabinet",
+      "x": 700,
+      "y": 192,
+      "w": 28,
+      "h": 48
+    },
+    {
+      "type": "bookcase",
+      "x": 760,
+      "y": 150,
+      "w": 40,
+      "h": 90
+    },
+    {
+      "type": "shelf",
+      "x": 830,
+      "y": 122,
+      "w": 80,
+      "h": 8
+    },
+    {
+      "type": "desk",
+      "x": 1110,
+      "y": 214,
+      "w": 96,
+      "h": 26
+    },
+    {
+      "type": "desk",
+      "x": 1420,
+      "y": 214,
+      "w": 160,
+      "h": 26
+    },
+    {
+      "type": "shelf",
+      "x": 1480,
+      "y": 160,
+      "w": 60,
+      "h": 8
+    },
+    {
+      "type": "cabinet",
+      "x": 1930,
+      "y": 192,
+      "w": 28,
+      "h": 48
+    },
+    {
+      "type": "server",
+      "x": 1980,
+      "y": 150,
+      "w": 40,
+      "h": 90
+    },
+    {
+      "type": "server",
+      "x": 2060,
+      "y": 150,
+      "w": 40,
+      "h": 90
+    },
+    {
+      "type": "server",
+      "x": 2140,
+      "y": 180,
+      "w": 40,
+      "h": 60
+    },
+    {
+      "type": "counter",
+      "x": 2560,
+      "y": 206,
+      "w": 96,
+      "h": 34
+    },
+    {
+      "type": "shelf",
+      "x": 2690,
+      "y": 165,
+      "w": 70,
+      "h": 8
+    },
+    {
+      "type": "cabinet",
+      "x": 2860,
+      "y": 192,
+      "w": 32,
+      "h": 48
+    },
+    {
+      "type": "cabinet",
+      "x": 3205,
+      "y": 192,
+      "w": 28,
+      "h": 48
+    },
+    {
+      "type": "bookcase",
+      "x": 3250,
+      "y": 150,
+      "w": 40,
+      "h": 90
+    },
+    {
+      "type": "cabinet",
+      "x": 802,
+      "y": 192,
+      "w": 26,
+      "h": 48
+    },
+    {
+      "type": "cabinet",
+      "x": 2022,
+      "y": 192,
+      "w": 36,
+      "h": 48
+    },
+    {
+      "type": "cabinet",
+      "x": 3292,
+      "y": 192,
+      "w": 28,
+      "h": 48
+    }
+  ],
+  "signs": [
+    {
+      "x": 48,
+      "text": "OPEN SPACE INFINITO"
+    },
+    {
+      "x": 560,
+      "text": "OPEN SPACE"
+    },
+    {
+      "x": 1330,
+      "text": "SALA RIUNIONI"
+    },
+    {
+      "x": 1910,
+      "text": "SALA SERVER"
+    },
+    {
+      "x": 2510,
+      "text": "CUCINA"
+    },
+    {
+      "x": 3180,
+      "text": "DIREZIONE >"
+    }
+  ],
+  "door": {
+    "x": 3460,
+    "y": 192,
+    "w": 32,
+    "h": 48
+  },
+  "bulbs": [
+    {
+      "x": 282,
+      "y": 140
+    },
+    {
+      "x": 618,
+      "y": 182
+    },
+    {
+      "x": 870,
+      "y": 92
+    },
+    {
+      "x": 1510,
+      "y": 130
+    },
+    {
+      "x": 2080,
+      "y": 120
+    },
+    {
+      "x": 2725,
+      "y": 135
+    }
+  ],
+  "panels": [
+    {
+      "x": 1000,
+      "y": 206,
+      "hot": false
+    },
+    {
+      "x": 1230,
+      "y": 206,
+      "hot": true
+    },
+    {
+      "x": 1800,
+      "y": 206,
+      "hot": false
+    },
+    {
+      "x": 2220,
+      "y": 206,
+      "hot": true
+    },
+    {
+      "x": 2470,
+      "y": 206,
+      "hot": true
+    }
+  ],
+  "leaks": [],
+  "meters": [
+    {
+      "x": 360,
+      "y": 206,
+      "zone": "Quadro zona A · Reception",
+      "time": "21:10",
+      "question": "Ufficio chiuso. Quale circuito non dovrebbe consumare così?",
+      "circuits": [
+        {
+          "name": "Luci di emergenza",
+          "sub": "obbligatorie per legge",
+          "kw": 0.3,
+          "icon": "exit"
+        },
+        {
+          "name": "Videosorveglianza",
+          "sub": "di notte serve eccome",
+          "kw": 0.3,
+          "icon": "camera"
+        },
+        {
+          "name": "Clima reception",
+          "sub": "porta automatica bloccata aperta",
+          "kw": 4.5,
+          "icon": "snow",
+          "waste": true
+        },
+        {
+          "name": "Centralino telefonico",
+          "sub": "sempre acceso, va bene",
+          "kw": 0.2,
+          "icon": "phone"
+        }
+      ]
+    },
+    {
+      "x": 1270,
+      "y": 206,
+      "zone": "Quadro zona B · Open space",
+      "time": "21:40",
+      "question": "Ufficio vuoto. Quale circuito non dovrebbe consumare così?",
+      "circuits": [
+        {
+          "name": "Luci di emergenza",
+          "sub": "obbligatorie per legge",
+          "kw": 0.3,
+          "icon": "exit"
+        },
+        {
+          "name": "Prese postazioni",
+          "sub": "12 PC e 18 monitor",
+          "kw": 3.8,
+          "icon": "monitor",
+          "waste": true
+        },
+        {
+          "name": "Sala server",
+          "sub": "gestionale e backup notturno",
+          "kw": 2.1,
+          "icon": "server"
+        },
+        {
+          "name": "Frigo della cucina",
+          "sub": "yogurt di qualcuno dal 2019",
+          "kw": 0.4,
+          "icon": "fridge"
+        }
+      ]
+    },
+    {
+      "x": 2800,
+      "y": 206,
+      "zone": "Quadro zona C · Cucina",
+      "time": "22:30",
+      "question": "Tutti a casa da ore. Quale circuito non dovrebbe consumare così?",
+      "circuits": [
+        {
+          "name": "Lavastoviglie",
+          "sub": "ciclo notturno in fascia economica",
+          "kw": 1.1,
+          "icon": "dish"
+        },
+        {
+          "name": "Frigo",
+          "sub": "il latte ringrazia",
+          "kw": 0.4,
+          "icon": "fridge"
+        },
+        {
+          "name": "Distributore d'acqua",
+          "sub": "in attesa, consuma pochissimo",
+          "kw": 0.1,
+          "icon": "drop"
+        },
+        {
+          "name": "Macchina del caffè",
+          "sub": "in riscaldamento da 14 ore",
+          "kw": 2.2,
+          "icon": "coffee",
+          "waste": true
+        }
+      ]
+    }
+  ],
+  "enemies": [
+    {
+      "type": "plug",
+      "x": 420,
+      "y": 222,
+      "min": 410,
+      "max": 540
+    },
+    {
+      "type": "plug",
+      "x": 1000,
+      "y": 222,
+      "min": 930,
+      "max": 1090
+    },
+    {
+      "type": "plug",
+      "x": 1700,
+      "y": 222,
+      "min": 1610,
+      "max": 1770,
+      "hop": true
+    },
+    {
+      "type": "plug",
+      "x": 2300,
+      "y": 222,
+      "min": 2240,
+      "max": 2440
+    },
+    {
+      "type": "plug",
+      "x": 3000,
+      "y": 222,
+      "min": 2910,
+      "max": 3090
+    },
+    {
+      "type": "plug",
+      "x": 3340,
+      "y": 222,
+      "min": 3300,
+      "max": 3400
+    },
+    {
+      "type": "plug",
+      "x": 1850,
+      "y": 222,
+      "min": 1800,
+      "max": 1920
+    },
+    {
+      "type": "plug",
+      "x": 2700,
+      "y": 222,
+      "min": 2660,
+      "max": 2840,
+      "hop": true
+    }
+  ],
+  "movers": [
+    {
+      "kind": "chair",
+      "min": 1220,
+      "max": 1410,
+      "y": 224,
+      "speed": 55
+    },
+    {
+      "kind": "chair",
+      "min": 2440,
+      "max": 2555,
+      "y": 224,
+      "speed": 48
+    }
+  ]
+}

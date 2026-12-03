@@ -1,0 +1,2725 @@
+{
+ "generated": "2026-11-19T22:50:31.517Z",
+ "gamesPerCombo": 300,
+ "variantGames": 100,
+ "seconds": 238,
+ "skills": [
+  "principiante",
+  "medio",
+  "esperto"
+ ],
+ "base": {
+  "1": {
+   "name": "Spreconi S.p.A.",
+   "budget": 30000,
+   "stars": {
+    "three": 14000,
+    "two": 21000
+   },
+   "campaign": {
+    "principiante": {
+     "games": 300,
+     "win": 100,
+     "results": {
+      "win": 300,
+      "lose": 0,
+      "stuck": 0,
+      "timeout": 0
+     },
+     "bill": {
+      "p10": 9053,
+      "p25": 9553,
+      "p50": 10291,
+      "p75": 11130,
+      "p90": 12161,
+      "max": 15868
+     },
+     "winBill": {
+      "p50": 10291,
+      "p75": 11130,
+      "p90": 12161
+     },
+     "time": {
+      "p10": 71.5,
+      "p50": 78.7,
+      "p90": 88.4
+     },
+     "stars": [
+      0,
+      0,
+      4,
+      296
+     ],
+     "eventsPerGame": {
+      "Lampadina LED": 8,
+      "Perdita tappata": 4,
+      "Quadro sistemato": 3,
+      "Mmm…": 2.16,
+      "Tutto efficiente!": 1,
+      "Spina staccata": 0.61,
+      "Morso!": 1.15,
+      "Splash": 0.22
+     },
+     "stuck": [],
+     "progress": [
+      1.7,
+      6,
+      9.1,
+      14.1,
+      20.1,
+      25,
+      31.9,
+      35.4,
+      40.7,
+      47.7,
+      50.9,
+      59.9,
+      65.4,
+      69.7,
+      73.7
+     ]
+    },
+    "medio": {
+     "games": 300,
+     "win": 100,
+     "results": {
+      "win": 300,
+      "lose": 0,
+      "stuck": 0,
+      "timeout": 0
+     },
+     "bill": {
+      "p10": 6073,
+      "p25": 6205,
+      "p50": 6459,
+      "p75": 6913,
+      "p90": 7394,
+      "max": 12274
+     },
+     "winBill": {
+      "p50": 6459,
+      "p75": 6913,
+      "p90": 7394
+     },
+     "time": {
+      "p10": 47.6,
+      "p50": 50.1,
+      "p90": 54.4
+     },
+     "stars": [
+      0,
+      0,
+      0,
+      300
+     ],
+     "eventsPerGame": {
+      "Lampadina LED": 8,
+      "Perdita tappata": 4,
+      "Spina staccata": 1.09,
+      "Quadro sistemato": 3,
+      "Mmm…": 0.65,
+      "Tutto efficiente!": 1,
+      "Morso!": 0.59,
+      "Splash": 0.1
+     },
+     "stuck": [],
+     "progress": [
+      1.5,
+      4.4,
+      6,
+      9.3,
+      12.5,
+      16.4,
+      20.6,
+      22.6,
+      25.5,
+      30.7,
+      32.5,
+      38.5,
+      41.2,
+      44,
+      46.6
+     ]
+    },
+    "esperto": {
+     "games": 300,
+     "win": 100,
+     "results": {
+      "win": 300,
+      "lose": 0,
+      "stuck": 0,
+      "timeout": 0
+     },
+     "bill": {
+      "p10": 4893,
+      "p25": 4969,
+      "p50": 5031,
+      "p75": 5186,
+      "p90": 5308,
+      "max": 6006
+     },
+     "winBill": {
+      "p50": 5031,
+      "p75": 5186,
+      "p90": 5308
+     },
+     "time": {
+      "p10": 38.3,
+      "p50": 39.5,
+      "p90": 40.6
+     },
+     "stars": [
+      0,
+      0,
+      0,
+      300
+     ],
+     "eventsPerGame": {
+      "Lampadina LED": 8,
+      "Perdita tappata": 4,
+      "Quadro sistemato": 3,
+      "Tutto efficiente!": 1,
+      "Spina staccata": 0.29,
+      "Morso!": 0.31
+     },
+     "stuck": [],
+     "progress": [
+      1.4,
+      3.7,
+      4.6,
+      7.1,
+      10,
+      12.9,
+      16.1,
+      17.7,
+      19.7,
+      24,
+      25,
+      30,
+      32,
+      34.3,
+      35.9
+     ]
+    }
+   }
+  },
+  "2": {
+   "name": "Open Space Infinito S.p.A.",
+   "budget": 32000,
+   "stars": {
+    "three": 15000,
+    "two": 22000
+   },
+   "campaign": {
+    "principiante": {
+     "games": 300,
+     "win": 100,
+     "results": {
+      "win": 300,
+      "lose": 0,
+      "stuck": 0,
+      "timeout": 0
+     },
+     "bill": {
+      "p10": 10958,
+      "p25": 11890,
+      "p50": 13205,
+      "p75": 15089,
+      "p90": 17445,
+      "max": 24113
+     },
+     "winBill": {
+      "p50": 13205,
+      "p75": 15089,
+      "p90": 17445
+     },
+     "time": {
+      "p10": 83,
+      "p50": 95.6,
+      "p90": 117.8
+     },
+     "stars": [
+      0,
+      6,
+      73,
+      221
+     ],
+     "eventsPerGame": {
+      "Pannello LED": 6,
+      "Spreco misurato": 3,
+      "Morso!": 2.22,
+      "Spina staccata": 1.7,
+      "Mmm…": 2.47,
+      "Quadro sistemato": 3,
+      "Circuito sbagliato": 1.92,
+      "Tempo scaduto": 0.78,
+      "Tutto efficiente!": 1
+     },
+     "stuck": [],
+     "progress": [
+      2.3,
+      15.7,
+      20.3,
+      25.5,
+      34.7,
+      45.9,
+      50.5,
+      60.4,
+      65.1,
+      71.4,
+      75.8,
+      89
+     ]
+    },
+    "medio": {
+     "games": 300,
+     "win": 100,
+     "results": {
+      "win": 300,
+      "lose": 0,
+      "stuck": 0,
+      "timeout": 0
+     },
+     "bill": {
+      "p10": 7233,
+      "p25": 7500,
+      "p50": 7828,
+      "p75": 8305,
+      "p90": 8884,
+      "max": 12709
+     },
+     "winBill": {
+      "p50": 7828,
+      "p75": 8305,
+      "p90": 8884
+     },
+     "time": {
+      "p10": 55,
+      "p50": 58,
+      "p90": 62.2
+     },
+     "stars": [
+      0,
+      0,
+      0,
+      300
+     ],
+     "eventsPerGame": {
+      "Pannello LED": 6,
+      "Spreco misurato": 3,
+      "Morso!": 1.36,
+      "Mmm…": 0.78,
+      "Quadro sistemato": 3,
+      "Tutto efficiente!": 1,
+      "Spina staccata": 1.32,
+      "Circuito sbagliato": 0.75,
+      "Tempo scaduto": 0
+     },
+     "stuck": [],
+     "progress": [
+      2.2,
+      8.2,
+      11.6,
+      15.7,
+      20.5,
+      26,
+      29.1,
+      36.1,
+      38.4,
+      41.8,
+      45.2,
+      51.2
+     ]
+    },
+    "esperto": {
+     "games": 300,
+     "win": 100,
+     "results": {
+      "win": 300,
+      "lose": 0,
+      "stuck": 0,
+      "timeout": 0
+     },
+     "bill": {
+      "p10": 5028,
+      "p25": 5224,
+      "p50": 5460,
+      "p75": 5670,
+      "p90": 5846,
+      "max": 6901
+     },
+     "winBill": {
+      "p50": 5460,
+      "p75": 5670,
+      "p90": 5846
+     },
+     "time": {
+      "p10": 40.2,
+      "p50": 42,
+      "p90": 43.5
+     },
+     "stars": [
+      0,
+      0,
+      0,
+      300
+     ],
+     "eventsPerGame": {
+      "Pannello LED": 6,
+      "Spreco misurato": 3,
+      "Quadro sistemato": 3,
+      "Spina staccata": 1.18,
+      "Tutto efficiente!": 1,
+      "Morso!": 0.71,
+      "Circuito sbagliato": 0.12,
+      "Termocamera": 0.01,
+      "Mmm…": 0.01
+     },
+     "stuck": [],
+     "progress": [
+      2.2,
+      5.2,
+      8,
+      11.2,
+      15,
+      17.5,
+      19.9,
+      25.6,
+      27.2,
+      29.8,
+      32.3,
+      35.3
+     ]
+    }
+   }
+  },
+  "3": {
+   "name": "Logistica Lumaca S.r.l.",
+   "budget": 32000,
+   "stars": {
+    "three": 18000,
+    "two": 25000
+   },
+   "campaign": {
+    "principiante": {
+     "games": 300,
+     "win": 80.7,
+     "results": {
+      "win": 242,
+      "lose": 58,
+      "stuck": 0,
+      "timeout": 0
+     },
+     "bill": {
+      "p10": 20523,
+      "p25": 23696,
+      "p50": 27466,
+      "p75": 31063,
+      "p90": 32082,
+      "max": 32297
+     },
+     "winBill": {
+      "p50": 25930,
+      "p75": 28223,
+      "p90": 30437
+     },
+     "time": {
+      "p10": 89.8,
+      "p50": 103.2,
+      "p90": 112.4
+     },
+     "stars": [
+      58,
+      141,
+      90,
+      11
+     ],
+     "eventsPerGame": {
+      "Cavo AC": 1,
+      "Sezionatore DC": 1,
+      "Inverter": 1,
+      "Cavi delle stringhe": 1,
+      "Armadietto DPI aperto": 1,
+      "Sei sul tetto": 1,
+      "Manche 1 superata": 1,
+      "Pannello sano: +300 €": 27.9,
+      "Manche 2 superata": 1,
+      "Manche 3 superata": 0.98,
+      "Manche 4 superata": 0.81,
+      "Scintilla!": 1.53,
+      "Colpito!": 0.8,
+      "Il capocantiere": 0.3
+     },
+     "stuck": [],
+     "progress": [
+      33.6,
+      53.5,
+      67.1,
+      83,
+      98.7
+     ]
+    },
+    "medio": {
+     "games": 300,
+     "win": 99.7,
+     "results": {
+      "win": 299,
+      "lose": 1,
+      "stuck": 0,
+      "timeout": 0
+     },
+     "bill": {
+      "p10": 13809,
+      "p25": 16336,
+      "p50": 19228,
+      "p75": 22364,
+      "p90": 25581,
+      "max": 32232
+     },
+     "winBill": {
+      "p50": 19228,
+      "p75": 22305,
+      "p90": 25560
+     },
+     "time": {
+      "p10": 65.4,
+      "p50": 73.9,
+      "p90": 83.6
+     },
+     "stars": [
+      1,
+      34,
+      143,
+      122
+     ],
+     "eventsPerGame": {
+      "Cavo AC": 1,
+      "Sezionatore DC": 1,
+      "Inverter": 1,
+      "Cavi delle stringhe": 1,
+      "Scintilla!": 0.56,
+      "Armadietto DPI aperto": 1,
+      "Sei sul tetto": 1,
+      "Manche 1 superata": 1,
+      "Manche 2 superata": 1,
+      "Pannello sano: +300 €": 22.79,
+      "Manche 3 superata": 1,
+      "Manche 4 superata": 1,
+      "Colpito!": 0.57,
+      "Il capocantiere": 0.13
+     },
+     "stuck": [],
+     "progress": [
+      21.2,
+      37.1,
+      46.8,
+      58.5,
+      72.7
+     ]
+    },
+    "esperto": {
+     "games": 300,
+     "win": 100,
+     "results": {
+      "win": 300,
+      "lose": 0,
+      "stuck": 0,
+      "timeout": 0
+     },
+     "bill": {
+      "p10": 8630,
+      "p25": 9392,
+      "p50": 12952,
+      "p75": 14676,
+      "p90": 17356,
+      "max": 27510
+     },
+     "winBill": {
+      "p50": 12952,
+      "p75": 14676,
+      "p90": 17356
+     },
+     "time": {
+      "p10": 50,
+      "p50": 54.5,
+      "p90": 59.5
+     },
+     "stars": [
+      0,
+      3,
+      21,
+      276
+     ],
+     "eventsPerGame": {
+      "Cavo AC": 1,
+      "Sezionatore DC": 1,
+      "Inverter": 1,
+      "Cavi delle stringhe": 1,
+      "Armadietto DPI aperto": 1,
+      "Sei sul tetto": 1,
+      "Manche 1 superata": 1,
+      "Manche 2 superata": 1,
+      "Manche 3 superata": 1,
+      "Manche 4 superata": 1,
+      "Pannello sano: +300 €": 12.21,
+      "Scintilla!": 0.11,
+      "Il capocantiere": 0.04,
+      "Colpito!": 0.09
+     },
+     "stuck": [],
+     "progress": [
+      14.4,
+      28,
+      35.3,
+      44,
+      53.4
+     ]
+    }
+   }
+  },
+  "4": {
+   "name": "Hotel Sciupone",
+   "budget": 30000,
+   "stars": {
+    "three": 15000,
+    "two": 20000
+   },
+   "timed": {
+    "duration": 120,
+    "limit": 50,
+    "goal": 8,
+    "target": 80,
+    "blackout": 3,
+    "blackoutCost": 500,
+    "missCost": 300,
+    "rate": 0.25
+   },
+   "campaign": {
+    "principiante": {
+     "games": 300,
+     "win": 98.3,
+     "results": {
+      "win": 295,
+      "lose": 5,
+      "stuck": 0,
+      "timeout": 0
+     },
+     "bill": {
+      "p10": 13036,
+      "p25": 14036,
+      "p50": 14632,
+      "p75": 15132,
+      "p90": 16722,
+      "max": 18636
+     },
+     "winBill": {
+      "p50": 14632,
+      "p75": 15132,
+      "p90": 16222
+     },
+     "time": {
+      "p10": 118.5,
+      "p50": 118.5,
+      "p90": 118.5
+     },
+     "stars": [
+      5,
+      0,
+      105,
+      190
+     ],
+     "eventsPerGame": {
+      "Nuova auto": 10,
+      "Auto carica: 100%": 6.82,
+      "Contatore saltato: +500 €": 5.09,
+      "Auto carica: 92%": 0.11,
+      "Auto carica: 81%": 0.12,
+      "Auto carica: 84%": 0.1,
+      "Auto carica: 88%": 0.22,
+      "Partita al 79%": 0.09,
+      "Auto carica: 86%": 0.15,
+      "Auto carica: 99%": 0.07,
+      "Partita al 73%": 0.03,
+      "Partita al 72%": 0.08,
+      "Auto carica: 90%": 0.15,
+      "Auto carica: 89%": 0.25,
+      "Auto carica: 91%": 0.14,
+      "Partita al 35%": 0.31,
+      "Auto carica: 96%": 0.06,
+      "Partita al 68%": 0.03,
+      "Partita al 64%": 0.03,
+      "Auto carica: 85%": 0.14,
+      "Auto carica: 80%": 0.16,
+      "Auto carica: 93%": 0.03,
+      "Auto carica: 94%": 0.03,
+      "Partita al 54%": 0.01,
+      "Partita al 62%": 0.02,
+      "Auto carica: 87%": 0.12,
+      "Partita al 66%": 0.04,
+      "Partita al 65%": 0.02,
+      "Partita al 41%": 0,
+      "Auto carica: 97%": 0.13,
+      "Partita al 70%": 0.06,
+      "Partita al 75%": 0.04,
+      "Partita al 77%": 0.06,
+      "Auto carica: 98%": 0.05,
+      "Partita al 74%": 0.03,
+      "Partita al 71%": 0.04,
+      "Partita al 76%": 0.05,
+      "Partita al 78%": 0.04,
+      "Auto carica: 83%": 0.02,
+      "Partita al 60%": 0.01,
+      "Auto carica: 95%": 0.05,
+      "Auto carica: 82%": 0.03,
+      "Partita al 69%": 0.02,
+      "Partita al 48%": 0,
+      "Partita al 55%": 0,
+      "Partita al 67%": 0.04,
+      "Partita al 61%": 0.01,
+      "Partita al 59%": 0,
+      "Partita al 51%": 0,
+      "Partita al 63%": 0
+     },
+     "stuck": [],
+     "garage": {
+      "charged": {
+       "p10": 8,
+       "p50": 9,
+       "p90": 10
+      },
+      "missed": 1.0533333333333332,
+      "blackouts": 5.086666666666667
+     },
+     "progress": [
+      33.2,
+      42.2,
+      45.7,
+      70,
+      79.5,
+      90.7,
+      107.4,
+      114.5,
+      116.4,
+      117.2
+     ]
+    },
+    "medio": {
+     "games": 300,
+     "win": 100,
+     "results": {
+      "win": 300,
+      "lose": 0,
+      "stuck": 0,
+      "timeout": 0
+     },
+     "bill": {
+      "p10": 11036,
+      "p25": 11036,
+      "p50": 11036,
+      "p75": 11036,
+      "p90": 11036,
+      "max": 12700
+     },
+     "winBill": {
+      "p50": 11036,
+      "p75": 11036,
+      "p90": 11036
+     },
+     "time": {
+      "p10": 118.5,
+      "p50": 118.5,
+      "p90": 118.5
+     },
+     "stars": [
+      0,
+      0,
+      0,
+      300
+     ],
+     "eventsPerGame": {
+      "Nuova auto": 10,
+      "Auto carica: 82%": 1.1,
+      "Auto carica: 89%": 0.38,
+      "Auto carica: 85%": 0.81,
+      "Auto carica: 86%": 0.64,
+      "Auto carica: 100%": 1.16,
+      "Auto carica: 87%": 0.55,
+      "Auto carica: 81%": 0.72,
+      "Auto carica: 88%": 0.4,
+      "Auto carica: 95%": 0.17,
+      "Auto carica: 84%": 0.74,
+      "Auto carica: 83%": 0.98,
+      "Auto carica: 93%": 0.21,
+      "Auto carica: 91%": 0.34,
+      "Auto carica: 90%": 0.31,
+      "Auto carica: 80%": 0.25,
+      "Auto carica: 92%": 0.27,
+      "Auto carica: 97%": 0.24,
+      "Auto carica: 98%": 0.21,
+      "Auto carica: 99%": 0.18,
+      "Auto carica: 94%": 0.14,
+      "Auto carica: 96%": 0.17,
+      "Partita al 70%": 0,
+      "Partita al 74%": 0,
+      "Partita al 61%": 0,
+      "Partita al 77%": 0,
+      "Partita al 76%": 0
+     },
+     "stuck": [],
+     "garage": {
+      "charged": {
+       "p10": 10,
+       "p50": 10,
+       "p90": 10
+      },
+      "missed": 0.016666666666666666,
+      "blackouts": 0
+     },
+     "progress": [
+      33.2,
+      42.2,
+      45.8,
+      65.2,
+      68.6,
+      80.9,
+      85.6,
+      112.6,
+      114.2,
+      117.2
+     ]
+    },
+    "esperto": {
+     "games": 300,
+     "win": 100,
+     "results": {
+      "win": 300,
+      "lose": 0,
+      "stuck": 0,
+      "timeout": 0
+     },
+     "bill": {
+      "p10": 11036,
+      "p25": 11036,
+      "p50": 11036,
+      "p75": 11036,
+      "p90": 11036,
+      "max": 11036
+     },
+     "winBill": {
+      "p50": 11036,
+      "p75": 11036,
+      "p90": 11036
+     },
+     "time": {
+      "p10": 118.5,
+      "p50": 118.5,
+      "p90": 118.5
+     },
+     "stars": [
+      0,
+      0,
+      0,
+      300
+     ],
+     "eventsPerGame": {
+      "Nuova auto": 10,
+      "Auto carica: 82%": 1.66,
+      "Auto carica: 85%": 0.41,
+      "Auto carica: 83%": 1.94,
+      "Auto carica: 80%": 0.95,
+      "Auto carica: 90%": 0.32,
+      "Auto carica: 81%": 1.37,
+      "Auto carica: 91%": 0.46,
+      "Auto carica: 86%": 0.48,
+      "Auto carica: 84%": 0.75,
+      "Auto carica: 92%": 0.56,
+      "Auto carica: 87%": 0.43,
+      "Auto carica: 93%": 0.43,
+      "Auto carica: 95%": 0.04,
+      "Auto carica: 89%": 0.08,
+      "Auto carica: 98%": 0,
+      "Auto carica: 94%": 0.08,
+      "Auto carica: 88%": 0.02,
+      "Auto carica: 100%": 0,
+      "Auto carica: 96%": 0.01,
+      "Auto carica: 97%": 0
+     },
+     "stuck": [],
+     "garage": {
+      "charged": {
+       "p10": 10,
+       "p50": 10,
+       "p90": 10
+      },
+      "missed": 0,
+      "blackouts": 0
+     },
+     "progress": [
+      33.2,
+      42.2,
+      45.7,
+      65.2,
+      68.6,
+      80.7,
+      85.2,
+      112.6,
+      114.2,
+      117.2
+     ]
+    }
+   }
+  }
+ },
+ "variants": [
+  {
+   "level": 1,
+   "label": "Bolletta più veloce",
+   "change": "bolletta 20 + 330 €/s invece di 20 + 230",
+   "result": {
+    "principiante": {
+     "games": 100,
+     "win": 100,
+     "results": {
+      "win": 100,
+      "lose": 0,
+      "stuck": 0,
+      "timeout": 0
+     },
+     "bill": {
+      "p10": 12191,
+      "p25": 13136,
+      "p50": 14099,
+      "p75": 15114,
+      "p90": 16498,
+      "max": 20285
+     },
+     "winBill": {
+      "p50": 14099,
+      "p75": 15114,
+      "p90": 16498
+     },
+     "time": {
+      "p10": 70.5,
+      "p50": 80.8,
+      "p90": 85.9
+     },
+     "stars": [
+      0,
+      0,
+      55,
+      45
+     ],
+     "eventsPerGame": {
+      "Lampadina LED": 8,
+      "Perdita tappata": 4,
+      "Mmm…": 2.28,
+      "Quadro sistemato": 3,
+      "Tutto efficiente!": 1,
+      "Spina staccata": 0.56,
+      "Morso!": 1.29,
+      "Splash": 0.21
+     },
+     "stuck": [],
+     "progress": [
+      1.6,
+      5.9,
+      9.2,
+      14.2,
+      20.1,
+      24.9,
+      32.1,
+      35.7,
+      41.1,
+      48.2,
+      51.4,
+      60.1,
+      65.6,
+      69.9,
+      73.6
+     ]
+    },
+    "medio": {
+     "games": 100,
+     "win": 100,
+     "results": {
+      "win": 100,
+      "lose": 0,
+      "stuck": 0,
+      "timeout": 0
+     },
+     "bill": {
+      "p10": 8268,
+      "p25": 8390,
+      "p50": 8709,
+      "p75": 9073,
+      "p90": 9726,
+      "max": 10723
+     },
+     "winBill": {
+      "p50": 8709,
+      "p75": 9073,
+      "p90": 9726
+     },
+     "time": {
+      "p10": 47.5,
+      "p50": 49.9,
+      "p90": 53
+     },
+     "stars": [
+      0,
+      0,
+      0,
+      100
+     ],
+     "eventsPerGame": {
+      "Lampadina LED": 8,
+      "Perdita tappata": 4,
+      "Quadro sistemato": 3,
+      "Spina staccata": 1.21,
+      "Tutto efficiente!": 1,
+      "Morso!": 0.61,
+      "Splash": 0.02,
+      "Mmm…": 0.62
+     },
+     "stuck": [],
+     "progress": [
+      1.4,
+      4.3,
+      5.9,
+      9.1,
+      12.2,
+      16,
+      20.4,
+      22.4,
+      25.3,
+      30.6,
+      32.3,
+      38.3,
+      40.7,
+      43.4,
+      45.7
+     ]
+    },
+    "esperto": {
+     "games": 100,
+     "win": 100,
+     "results": {
+      "win": 100,
+      "lose": 0,
+      "stuck": 0,
+      "timeout": 0
+     },
+     "bill": {
+      "p10": 6619,
+      "p25": 6754,
+      "p50": 6826,
+      "p75": 6981,
+      "p90": 7055,
+      "max": 7382
+     },
+     "winBill": {
+      "p50": 6826,
+      "p75": 6981,
+      "p90": 7055
+     },
+     "time": {
+      "p10": 37.8,
+      "p50": 39.4,
+      "p90": 40.4
+     },
+     "stars": [
+      0,
+      0,
+      0,
+      100
+     ],
+     "eventsPerGame": {
+      "Lampadina LED": 8,
+      "Perdita tappata": 4,
+      "Quadro sistemato": 3,
+      "Morso!": 0.27,
+      "Tutto efficiente!": 1,
+      "Spina staccata": 0.29
+     },
+     "stuck": [],
+     "progress": [
+      1.4,
+      3.7,
+      4.6,
+      7,
+      9.9,
+      12.8,
+      16,
+      17.6,
+      19.6,
+      23.9,
+      24.8,
+      29.9,
+      31.8,
+      34.1,
+      35.6
+     ]
+    }
+   }
+  },
+  {
+   "level": 2,
+   "label": "Bolletta più veloce",
+   "change": "bolletta 20 + 330 €/s invece di 20 + 230",
+   "result": {
+    "principiante": {
+     "games": 100,
+     "win": 100,
+     "results": {
+      "win": 100,
+      "lose": 0,
+      "stuck": 0,
+      "timeout": 0
+     },
+     "bill": {
+      "p10": 15112,
+      "p25": 16401,
+      "p50": 18354,
+      "p75": 21030,
+      "p90": 23533,
+      "max": 31195
+     },
+     "winBill": {
+      "p50": 18354,
+      "p75": 21030,
+      "p90": 23533
+     },
+     "time": {
+      "p10": 85.1,
+      "p50": 98.4,
+      "p90": 118.8
+     },
+     "stars": [
+      0,
+      15,
+      77,
+      8
+     ],
+     "eventsPerGame": {
+      "Pannello LED": 6,
+      "Circuito sbagliato": 2.02,
+      "Tempo scaduto": 0.87,
+      "Spreco misurato": 3,
+      "Morso!": 2.2,
+      "Spina staccata": 1.56,
+      "Mmm…": 2.71,
+      "Quadro sistemato": 3,
+      "Tutto efficiente!": 1
+     },
+     "stuck": [],
+     "progress": [
+      2.3,
+      16.6,
+      21.3,
+      26.7,
+      36.2,
+      47.8,
+      52.3,
+      62.3,
+      67.1,
+      73.3,
+      78.7,
+      91.4
+     ]
+    },
+    "medio": {
+     "games": 100,
+     "win": 100,
+     "results": {
+      "win": 100,
+      "lose": 0,
+      "stuck": 0,
+      "timeout": 0
+     },
+     "bill": {
+      "p10": 9754,
+      "p25": 10126,
+      "p50": 10552,
+      "p75": 10993,
+      "p90": 11598,
+      "max": 18141
+     },
+     "winBill": {
+      "p50": 10552,
+      "p75": 10993,
+      "p90": 11598
+     },
+     "time": {
+      "p10": 55.4,
+      "p50": 57.8,
+      "p90": 62.4
+     },
+     "stars": [
+      0,
+      0,
+      1,
+      99
+     ],
+     "eventsPerGame": {
+      "Pannello LED": 6,
+      "Spreco misurato": 3,
+      "Morso!": 1.27,
+      "Spina staccata": 1.48,
+      "Mmm…": 0.75,
+      "Quadro sistemato": 3,
+      "Tutto efficiente!": 1,
+      "Circuito sbagliato": 0.7,
+      "Tempo scaduto": 0.01
+     },
+     "stuck": [],
+     "progress": [
+      2.2,
+      8.2,
+      11.6,
+      16,
+      20.7,
+      26.3,
+      29.2,
+      36.1,
+      38.5,
+      41.8,
+      45.2,
+      51.3
+     ]
+    },
+    "esperto": {
+     "games": 100,
+     "win": 100,
+     "results": {
+      "win": 100,
+      "lose": 0,
+      "stuck": 0,
+      "timeout": 0
+     },
+     "bill": {
+      "p10": 6906,
+      "p25": 7138,
+      "p50": 7369,
+      "p75": 7743,
+      "p90": 8063,
+      "max": 8378
+     },
+     "winBill": {
+      "p50": 7369,
+      "p75": 7743,
+      "p90": 8063
+     },
+     "time": {
+      "p10": 40.4,
+      "p50": 42.2,
+      "p90": 43.7
+     },
+     "stars": [
+      0,
+      0,
+      0,
+      100
+     ],
+     "eventsPerGame": {
+      "Pannello LED": 6,
+      "Spreco misurato": 3,
+      "Quadro sistemato": 3,
+      "Morso!": 0.72,
+      "Tutto efficiente!": 1,
+      "Circuito sbagliato": 0.17,
+      "Spina staccata": 1.3,
+      "Termocamera": 0.01
+     },
+     "stuck": [],
+     "progress": [
+      2.2,
+      5.3,
+      8,
+      11.3,
+      15.1,
+      17.8,
+      20.1,
+      25.8,
+      27.4,
+      30,
+      32.4,
+      35.4
+     ]
+    }
+   }
+  },
+  {
+   "level": 3,
+   "label": "Memoria 4 secondi",
+   "change": "termocamera sul tetto 4 s invece di 3",
+   "result": {
+    "principiante": {
+     "games": 100,
+     "win": 83,
+     "results": {
+      "win": 83,
+      "lose": 17,
+      "stuck": 0,
+      "timeout": 0
+     },
+     "bill": {
+      "p10": 21409,
+      "p25": 22986,
+      "p50": 26033,
+      "p75": 29583,
+      "p90": 32094,
+      "max": 32294
+     },
+     "winBill": {
+      "p50": 25514,
+      "p75": 27526,
+      "p90": 29406
+     },
+     "time": {
+      "p10": 93.3,
+      "p50": 104.1,
+      "p90": 113.7
+     },
+     "stars": [
+      17,
+      47,
+      34,
+      2
+     ],
+     "eventsPerGame": {
+      "Cavo AC": 1,
+      "Sezionatore DC": 1,
+      "Inverter": 1,
+      "Cavi delle stringhe": 1,
+      "Scintilla!": 1.38,
+      "Armadietto DPI aperto": 1,
+      "Colpito!": 0.88,
+      "Sei sul tetto": 1,
+      "Pannello sano: +300 €": 26.06,
+      "Manche 1 superata": 1,
+      "Manche 2 superata": 0.99,
+      "Manche 3 superata": 0.98,
+      "Manche 4 superata": 0.83,
+      "Il capocantiere": 0.34
+     },
+     "stuck": [],
+     "progress": [
+      33.1,
+      54.9,
+      68.6,
+      85,
+      101.1
+     ]
+    },
+    "medio": {
+     "games": 100,
+     "win": 100,
+     "results": {
+      "win": 100,
+      "lose": 0,
+      "stuck": 0,
+      "timeout": 0
+     },
+     "bill": {
+      "p10": 14822,
+      "p25": 17305,
+      "p50": 20190,
+      "p75": 23600,
+      "p90": 26761,
+      "max": 31355
+     },
+     "winBill": {
+      "p50": 20190,
+      "p75": 23600,
+      "p90": 26761
+     },
+     "time": {
+      "p10": 69.5,
+      "p50": 78.6,
+      "p90": 88.2
+     },
+     "stars": [
+      0,
+      16,
+      52,
+      32
+     ],
+     "eventsPerGame": {
+      "Cavo AC": 1,
+      "Sezionatore DC": 1,
+      "Inverter": 1,
+      "Cavi delle stringhe": 1,
+      "Scintilla!": 0.57,
+      "Armadietto DPI aperto": 1,
+      "Colpito!": 0.46,
+      "Sei sul tetto": 1,
+      "Pannello sano: +300 €": 23.97,
+      "Manche 1 superata": 1,
+      "Manche 2 superata": 1,
+      "Manche 3 superata": 1,
+      "Manche 4 superata": 1,
+      "Il capocantiere": 0.11
+     },
+     "stuck": [],
+     "progress": [
+      21.4,
+      38.4,
+      49.2,
+      62.1,
+      77.5
+     ]
+    },
+    "esperto": {
+     "games": 100,
+     "win": 100,
+     "results": {
+      "win": 100,
+      "lose": 0,
+      "stuck": 0,
+      "timeout": 0
+     },
+     "bill": {
+      "p10": 9145,
+      "p25": 9304,
+      "p50": 11701,
+      "p75": 14276,
+      "p90": 15929,
+      "max": 21032
+     },
+     "winBill": {
+      "p50": 11701,
+      "p75": 14276,
+      "p90": 15929
+     },
+     "time": {
+      "p10": 54,
+      "p50": 56.8,
+      "p90": 61.7
+     },
+     "stars": [
+      0,
+      0,
+      5,
+      95
+     ],
+     "eventsPerGame": {
+      "Cavo AC": 1,
+      "Sezionatore DC": 1,
+      "Inverter": 1,
+      "Cavi delle stringhe": 1,
+      "Armadietto DPI aperto": 1,
+      "Sei sul tetto": 1,
+      "Manche 1 superata": 1,
+      "Pannello sano: +300 €": 9.15,
+      "Manche 2 superata": 1,
+      "Manche 3 superata": 1,
+      "Manche 4 superata": 1,
+      "Il capocantiere": 0.04,
+      "Colpito!": 0.05,
+      "Scintilla!": 0.06
+     },
+     "stuck": [],
+     "progress": [
+      14.2,
+      28.6,
+      36.6,
+      45.9,
+      56.1
+     ]
+    }
+   }
+  },
+  {
+   "level": 3,
+   "label": "Budget 36.000 €",
+   "change": "budget 36.000 € invece di 32.000",
+   "result": {
+    "principiante": {
+     "games": 100,
+     "win": 95,
+     "results": {
+      "win": 95,
+      "lose": 5,
+      "stuck": 0,
+      "timeout": 0
+     },
+     "bill": {
+      "p10": 20867,
+      "p25": 22443,
+      "p50": 25491,
+      "p75": 29041,
+      "p90": 33498,
+      "max": 36205
+     },
+     "winBill": {
+      "p50": 25266,
+      "p75": 28575,
+      "p90": 32097
+     },
+     "time": {
+      "p10": 89.7,
+      "p50": 100.4,
+      "p90": 116.5
+     },
+     "stars": [
+      5,
+      52,
+      41,
+      2
+     ],
+     "eventsPerGame": {
+      "Cavo AC": 1,
+      "Sezionatore DC": 1,
+      "Inverter": 1,
+      "Cavi delle stringhe": 1,
+      "Scintilla!": 1.38,
+      "Armadietto DPI aperto": 1,
+      "Colpito!": 0.88,
+      "Sei sul tetto": 1,
+      "Pannello sano: +300 €": 27.28,
+      "Manche 1 superata": 1,
+      "Manche 2 superata": 1,
+      "Manche 3 superata": 0.99,
+      "Manche 4 superata": 0.95,
+      "Il capocantiere": 0.34
+     },
+     "stuck": [],
+     "progress": [
+      33.1,
+      53.8,
+      66.8,
+      82.2,
+      99.4
+     ]
+    },
+    "medio": {
+     "games": 100,
+     "win": 100,
+     "results": {
+      "win": 100,
+      "lose": 0,
+      "stuck": 0,
+      "timeout": 0
+     },
+     "bill": {
+      "p10": 14279,
+      "p25": 16763,
+      "p50": 19647,
+      "p75": 23057,
+      "p90": 26218,
+      "max": 30812
+     },
+     "winBill": {
+      "p50": 19647,
+      "p75": 23057,
+      "p90": 26218
+     },
+     "time": {
+      "p10": 65.4,
+      "p50": 74.5,
+      "p90": 84.2
+     },
+     "stars": [
+      0,
+      15,
+      46,
+      39
+     ],
+     "eventsPerGame": {
+      "Cavo AC": 1,
+      "Sezionatore DC": 1,
+      "Inverter": 1,
+      "Cavi delle stringhe": 1,
+      "Scintilla!": 0.57,
+      "Armadietto DPI aperto": 1,
+      "Colpito!": 0.46,
+      "Sei sul tetto": 1,
+      "Pannello sano: +300 €": 23.97,
+      "Manche 1 superata": 1,
+      "Manche 2 superata": 1,
+      "Manche 3 superata": 1,
+      "Manche 4 superata": 1,
+      "Il capocantiere": 0.11
+     },
+     "stuck": [],
+     "progress": [
+      21.4,
+      37.4,
+      47.2,
+      59.1,
+      73.5
+     ]
+    },
+    "esperto": {
+     "games": 100,
+     "win": 100,
+     "results": {
+      "win": 100,
+      "lose": 0,
+      "stuck": 0,
+      "timeout": 0
+     },
+     "bill": {
+      "p10": 8603,
+      "p25": 8761,
+      "p50": 11158,
+      "p75": 13734,
+      "p90": 15387,
+      "max": 20490
+     },
+     "winBill": {
+      "p50": 11158,
+      "p75": 13734,
+      "p90": 15387
+     },
+     "time": {
+      "p10": 50,
+      "p50": 52.7,
+      "p90": 57.7
+     },
+     "stars": [
+      0,
+      0,
+      3,
+      97
+     ],
+     "eventsPerGame": {
+      "Cavo AC": 1,
+      "Sezionatore DC": 1,
+      "Inverter": 1,
+      "Cavi delle stringhe": 1,
+      "Armadietto DPI aperto": 1,
+      "Sei sul tetto": 1,
+      "Manche 1 superata": 1,
+      "Pannello sano: +300 €": 9.15,
+      "Manche 2 superata": 1,
+      "Manche 3 superata": 1,
+      "Manche 4 superata": 1,
+      "Il capocantiere": 0.04,
+      "Colpito!": 0.05,
+      "Scintilla!": 0.06
+     },
+     "stuck": [],
+     "progress": [
+      14.2,
+      27.6,
+      34.6,
+      42.9,
+      52
+     ]
+    }
+   }
+  },
+  {
+   "level": 4,
+   "label": "Contatore 40 kW",
+   "change": "contatore da 40 kW invece di 50",
+   "result": {
+    "principiante": {
+     "games": 100,
+     "win": 0,
+     "results": {
+      "win": 0,
+      "lose": 100,
+      "stuck": 0,
+      "timeout": 0
+     },
+     "bill": {
+      "p10": 26061,
+      "p25": 30062,
+      "p50": 30114,
+      "p75": 30205,
+      "p90": 30209,
+      "max": 30395
+     },
+     "winBill": {
+      "p50": 0,
+      "p75": 0,
+      "p90": 0
+     },
+     "time": {
+      "p10": 109.7,
+      "p50": 110.7,
+      "p90": 118.5
+     },
+     "stars": [
+      100,
+      0,
+      0,
+      0
+     ],
+     "eventsPerGame": {
+      "Nuova auto": 10,
+      "Contatore saltato: +500 €": 24.57,
+      "Auto carica: 97%": 0.26,
+      "Partita al 57%": 0.3,
+      "Partita al 55%": 0.17,
+      "Partita al 47%": 0.08,
+      "Partita al 33%": 0.11,
+      "Partita al 50%": 1.03,
+      "Partita al 36%": 0.15,
+      "Auto carica: 96%": 0.35,
+      "Partita al 59%": 0.29,
+      "Partita al 56%": 0.32,
+      "Partita al 68%": 0.03,
+      "Partita al 46%": 0.06,
+      "Partita al 32%": 0.1,
+      "Partita al 58%": 0.37,
+      "Partita al 61%": 0.17,
+      "Partita al 60%": 0.23,
+      "Partita al 64%": 0.07,
+      "Partita al 45%": 0.09,
+      "Partita al 52%": 0.09,
+      "Partita al 30%": 0.15,
+      "Partita al 53%": 0.13,
+      "Partita al 51%": 0.1,
+      "Partita al 38%": 0.17,
+      "Partita al 40%": 0.09,
+      "Partita al 25%": 0.07,
+      "Auto carica: 98%": 0.15,
+      "Partita al 43%": 0.1,
+      "Auto carica: 100%": 0.27,
+      "Auto carica: 82%": 0.01,
+      "Partita al 35%": 0.15,
+      "Auto carica: 89%": 0.01,
+      "Partita al 54%": 0.16,
+      "Partita al 72%": 0.01,
+      "Auto carica: 88%": 0.01,
+      "Partita al 73%": 0.01,
+      "Partita al 26%": 0.05,
+      "Partita al 67%": 0.03,
+      "Partita al 44%": 0.08,
+      "Partita al 34%": 0.13,
+      "Auto carica: 92%": 0.01,
+      "Partita al 39%": 0.09,
+      "Partita al 37%": 0.11,
+      "Partita al 28%": 0.11,
+      "Partita al 31%": 0.06,
+      "Partita al 63%": 0.1,
+      "Partita al 29%": 0.11,
+      "Partita al 49%": 0.13,
+      "Auto carica: 90%": 0.03,
+      "Partita al 42%": 0.06,
+      "Auto carica: 95%": 0.06,
+      "Partita al 66%": 0.05,
+      "Partita al 62%": 0.16,
+      "Partita al 27%": 0.05,
+      "Auto carica: 81%": 0.02,
+      "Auto carica: 94%": 0.03,
+      "Partita al 48%": 0.07,
+      "Partita al 65%": 0.09,
+      "Partita al 41%": 0.08,
+      "Auto carica: 85%": 0.02,
+      "Partita al 70%": 0.02,
+      "Partita al 69%": 0.02,
+      "Auto carica: 99%": 0.06,
+      "Partita al 76%": 0.03,
+      "Auto carica: 86%": 0.01,
+      "Partita al 74%": 0.01
+     },
+     "stuck": [],
+     "garage": {
+      "charged": {
+       "p10": 1,
+       "p50": 1,
+       "p90": 3
+      },
+      "missed": 6.44,
+      "blackouts": 24.57
+     },
+     "progress": [
+      33.2,
+      42.2,
+      45.7,
+      67.6,
+      112.6,
+      114.2
+     ]
+    },
+    "medio": {
+     "games": 100,
+     "win": 98,
+     "results": {
+      "win": 98,
+      "lose": 2,
+      "stuck": 0,
+      "timeout": 0
+     },
+     "bill": {
+      "p10": 11036,
+      "p25": 11036,
+      "p50": 11036,
+      "p75": 11036,
+      "p90": 11336,
+      "max": 13785
+     },
+     "winBill": {
+      "p50": 11036,
+      "p75": 11036,
+      "p90": 11336
+     },
+     "time": {
+      "p10": 118.5,
+      "p50": 118.5,
+      "p90": 118.5
+     },
+     "stars": [
+      2,
+      0,
+      0,
+      98
+     ],
+     "eventsPerGame": {
+      "Nuova auto": 10,
+      "Auto carica: 90%": 0.45,
+      "Auto carica: 88%": 0.26,
+      "Auto carica: 82%": 1.09,
+      "Auto carica: 97%": 0.1,
+      "Auto carica: 83%": 1.02,
+      "Auto carica: 87%": 0.45,
+      "Auto carica: 81%": 0.94,
+      "Auto carica: 92%": 0.25,
+      "Auto carica: 84%": 0.8,
+      "Auto carica: 100%": 0.86,
+      "Auto carica: 94%": 0.16,
+      "Auto carica: 86%": 0.6,
+      "Auto carica: 96%": 0.14,
+      "Auto carica: 80%": 0.66,
+      "Auto carica: 93%": 0.15,
+      "Auto carica: 85%": 0.9,
+      "Auto carica: 99%": 0.08,
+      "Auto carica: 98%": 0.1,
+      "Partita al 40%": 0.02,
+      "Auto carica: 89%": 0.33,
+      "Auto carica: 91%": 0.29,
+      "Auto carica: 95%": 0.15,
+      "Partita al 71%": 0.01,
+      "Partita al 79%": 0.02,
+      "Partita al 73%": 0.01,
+      "Partita al 52%": 0.01,
+      "Partita al 51%": 0.01,
+      "Partita al 59%": 0.01,
+      "Partita al 67%": 0.01,
+      "Partita al 78%": 0.02,
+      "Partita al 50%": 0.01,
+      "Partita al 25%": 0.01,
+      "Partita al 77%": 0.01,
+      "Partita al 49%": 0.01,
+      "Partita al 69%": 0.01,
+      "Partita al 57%": 0.01,
+      "Partita al 48%": 0.01,
+      "Partita al 70%": 0.01,
+      "Partita al 75%": 0.01,
+      "Partita al 61%": 0.01
+     },
+     "stuck": [],
+     "garage": {
+      "charged": {
+       "p10": 9,
+       "p50": 10,
+       "p90": 10
+      },
+      "missed": 0.22,
+      "blackouts": 0
+     },
+     "progress": [
+      33.2,
+      42.2,
+      45.7,
+      65.2,
+      68.8,
+      81.1,
+      85.8,
+      112.6,
+      114.2,
+      117.2
+     ]
+    },
+    "esperto": {
+     "games": 100,
+     "win": 100,
+     "results": {
+      "win": 100,
+      "lose": 0,
+      "stuck": 0,
+      "timeout": 0
+     },
+     "bill": {
+      "p10": 11036,
+      "p25": 11036,
+      "p50": 11036,
+      "p75": 11036,
+      "p90": 11036,
+      "max": 11036
+     },
+     "winBill": {
+      "p50": 11036,
+      "p75": 11036,
+      "p90": 11036
+     },
+     "time": {
+      "p10": 118.5,
+      "p50": 118.5,
+      "p90": 118.5
+     },
+     "stars": [
+      0,
+      0,
+      0,
+      100
+     ],
+     "eventsPerGame": {
+      "Nuova auto": 10,
+      "Auto carica: 87%": 0.4,
+      "Auto carica: 81%": 2.05,
+      "Auto carica: 83%": 1.37,
+      "Auto carica: 91%": 0.36,
+      "Auto carica: 85%": 1.24,
+      "Auto carica: 90%": 0.8,
+      "Auto carica: 84%": 0.73,
+      "Auto carica: 82%": 0.77,
+      "Auto carica: 80%": 0.92,
+      "Auto carica: 93%": 0.31,
+      "Auto carica: 89%": 0.3,
+      "Auto carica: 86%": 0.51,
+      "Auto carica: 92%": 0.16,
+      "Auto carica: 94%": 0.02,
+      "Auto carica: 100%": 0.03,
+      "Auto carica: 95%": 0.02,
+      "Auto carica: 88%": 0.01
+     },
+     "stuck": [],
+     "garage": {
+      "charged": {
+       "p10": 10,
+       "p50": 10,
+       "p90": 10
+      },
+      "missed": 0,
+      "blackouts": 0
+     },
+     "progress": [
+      33.2,
+      42.2,
+      45.7,
+      65.2,
+      68.6,
+      80.7,
+      85.2,
+      112.6,
+      114.2,
+      117.2
+     ]
+    }
+   }
+  },
+  {
+   "level": 4,
+   "label": "Partenze anticipate",
+   "change": "ogni auto resta il 25% in meno",
+   "result": {
+    "principiante": {
+     "games": 100,
+     "win": 100,
+     "results": {
+      "win": 100,
+      "lose": 0,
+      "stuck": 0,
+      "timeout": 0
+     },
+     "bill": {
+      "p10": 9891,
+      "p25": 9891,
+      "p50": 9891,
+      "p75": 9891,
+      "p90": 10191,
+      "max": 12491
+     },
+     "winBill": {
+      "p50": 9891,
+      "p75": 9891,
+      "p90": 10191
+     },
+     "time": {
+      "p10": 114.4,
+      "p50": 114.4,
+      "p90": 114.4
+     },
+     "stars": [
+      0,
+      0,
+      0,
+      100
+     ],
+     "eventsPerGame": {
+      "Nuova auto": 10,
+      "Auto carica: 100%": 4.38,
+      "Auto carica: 98%": 0.82,
+      "Auto carica: 99%": 0.62,
+      "Auto carica: 96%": 0.72,
+      "Auto carica: 93%": 0.48,
+      "Auto carica: 86%": 0.6,
+      "Auto carica: 94%": 0.08,
+      "Auto carica: 85%": 0.09,
+      "Auto carica: 97%": 0.67,
+      "Auto carica: 92%": 0.66,
+      "Auto carica: 90%": 0.1,
+      "Auto carica: 95%": 0.13,
+      "Partita al 57%": 0.01,
+      "Auto carica: 89%": 0.08,
+      "Auto carica: 81%": 0.1,
+      "Auto carica: 87%": 0.02,
+      "Auto carica: 91%": 0.08,
+      "Partita al 78%": 0.07,
+      "Auto carica: 88%": 0.06,
+      "Auto carica: 83%": 0.02,
+      "Partita al 79%": 0.03,
+      "Auto carica: 84%": 0.05,
+      "Partita al 74%": 0.01,
+      "Auto carica: 80%": 0.06,
+      "Partita al 76%": 0.01,
+      "Contatore saltato: +500 €": 0.01,
+      "Auto carica: 82%": 0.01,
+      "Partita al 71%": 0.02,
+      "Partita al 77%": 0.02
+     },
+     "stuck": [],
+     "garage": {
+      "charged": {
+       "p10": 9,
+       "p50": 10,
+       "p90": 10
+      },
+      "missed": 0.17,
+      "blackouts": 0.01
+     },
+     "progress": [
+      26.2,
+      36.2,
+      37.3,
+      57.8,
+      59.1,
+      75.5,
+      77,
+      102.4,
+      105,
+      112.2
+     ]
+    },
+    "medio": {
+     "games": 100,
+     "win": 100,
+     "results": {
+      "win": 100,
+      "lose": 0,
+      "stuck": 0,
+      "timeout": 0
+     },
+     "bill": {
+      "p10": 9891,
+      "p25": 9891,
+      "p50": 9891,
+      "p75": 9891,
+      "p90": 9891,
+      "max": 9891
+     },
+     "winBill": {
+      "p50": 9891,
+      "p75": 9891,
+      "p90": 9891
+     },
+     "time": {
+      "p10": 114.4,
+      "p50": 114.4,
+      "p90": 114.4
+     },
+     "stars": [
+      0,
+      0,
+      0,
+      100
+     ],
+     "eventsPerGame": {
+      "Nuova auto": 10,
+      "Auto carica: 90%": 0.33,
+      "Auto carica: 85%": 0.85,
+      "Auto carica: 82%": 1.37,
+      "Auto carica: 84%": 0.76,
+      "Auto carica: 81%": 2.21,
+      "Auto carica: 87%": 0.64,
+      "Auto carica: 92%": 0.14,
+      "Auto carica: 83%": 1.45,
+      "Auto carica: 86%": 0.89,
+      "Auto carica: 94%": 0.06,
+      "Auto carica: 93%": 0.05,
+      "Auto carica: 89%": 0.24,
+      "Auto carica: 80%": 0.45,
+      "Auto carica: 91%": 0.18,
+      "Auto carica: 95%": 0.07,
+      "Auto carica: 97%": 0.02,
+      "Auto carica: 88%": 0.2,
+      "Auto carica: 100%": 0.07,
+      "Auto carica: 98%": 0.02
+     },
+     "stuck": [],
+     "garage": {
+      "charged": {
+       "p10": 10,
+       "p50": 10,
+       "p90": 10
+      },
+      "missed": 0,
+      "blackouts": 0
+     },
+     "progress": [
+      26.2,
+      36.2,
+      36.7,
+      57.6,
+      58.2,
+      75.2,
+      75.7,
+      102.2,
+      104.7,
+      112.2
+     ]
+    },
+    "esperto": {
+     "games": 100,
+     "win": 100,
+     "results": {
+      "win": 100,
+      "lose": 0,
+      "stuck": 0,
+      "timeout": 0
+     },
+     "bill": {
+      "p10": 9891,
+      "p25": 9891,
+      "p50": 9891,
+      "p75": 9891,
+      "p90": 9891,
+      "max": 9891
+     },
+     "winBill": {
+      "p50": 9891,
+      "p75": 9891,
+      "p90": 9891
+     },
+     "time": {
+      "p10": 114.4,
+      "p50": 114.4,
+      "p90": 114.4
+     },
+     "stars": [
+      0,
+      0,
+      0,
+      100
+     ],
+     "eventsPerGame": {
+      "Nuova auto": 10,
+      "Auto carica: 87%": 0.38,
+      "Auto carica: 81%": 3.34,
+      "Auto carica: 83%": 2.06,
+      "Auto carica: 80%": 0.79,
+      "Auto carica: 85%": 0.74,
+      "Auto carica: 84%": 0.34,
+      "Auto carica: 82%": 1.26,
+      "Auto carica: 86%": 1.07,
+      "Auto carica: 88%": 0.02
+     },
+     "stuck": [],
+     "garage": {
+      "charged": {
+       "p10": 10,
+       "p50": 10,
+       "p90": 10
+      },
+      "missed": 0,
+      "blackouts": 0
+     },
+     "progress": [
+      26.2,
+      36.2,
+      36.7,
+      57.6,
+      58.2,
+      75.2,
+      75.7,
+      102.2,
+      104.7,
+      112.2
+     ]
+    }
+   }
+  },
+  {
+   "level": 4,
+   "label": "Ricarica più lenta",
+   "change": "velocità di ricarica 0,18 %/s per kW invece di 0,25",
+   "result": {
+    "principiante": {
+     "games": 100,
+     "win": 2,
+     "results": {
+      "win": 2,
+      "lose": 98,
+      "stuck": 0,
+      "timeout": 0
+     },
+     "bill": {
+      "p10": 17136,
+      "p25": 17136,
+      "p50": 17636,
+      "p75": 18136,
+      "p90": 18136,
+      "max": 22053
+     },
+     "winBill": {
+      "p50": 11536,
+      "p75": 11536,
+      "p90": 11536
+     },
+     "time": {
+      "p10": 118.5,
+      "p50": 118.5,
+      "p90": 118.5
+     },
+     "stars": [
+      98,
+      0,
+      0,
+      2
+     ],
+     "eventsPerGame": {
+      "Nuova auto": 10,
+      "Auto carica: 100%": 2.19,
+      "Contatore saltato: +500 €": 6.74,
+      "Auto carica: 89%": 0.19,
+      "Auto carica: 88%": 0.77,
+      "Partita al 69%": 0.08,
+      "Partita al 60%": 0.22,
+      "Partita al 72%": 0.07,
+      "Auto carica: 87%": 0.93,
+      "Auto carica: 94%": 0.52,
+      "Auto carica: 95%": 0.26,
+      "Partita al 58%": 0.12,
+      "Partita al 52%": 0.12,
+      "Partita al 70%": 0.25,
+      "Auto carica: 84%": 0.22,
+      "Auto carica: 90%": 0.25,
+      "Partita al 67%": 0.04,
+      "Partita al 61%": 0.12,
+      "Partita al 78%": 0.07,
+      "Auto carica: 99%": 0.57,
+      "Partita al 59%": 0.2,
+      "Partita al 46%": 0.02,
+      "Partita al 53%": 0.11,
+      "Partita al 71%": 0.07,
+      "Auto carica: 85%": 0.09,
+      "Partita al 62%": 0.11,
+      "Partita al 77%": 0.19,
+      "Auto carica: 98%": 0.09,
+      "Partita al 63%": 0.04,
+      "Partita al 48%": 0.02,
+      "Auto carica: 83%": 0.09,
+      "Auto carica: 82%": 0.09,
+      "Partita al 65%": 0.05,
+      "Partita al 55%": 0.06,
+      "Partita al 76%": 0.18,
+      "Partita al 66%": 0.06,
+      "Auto carica: 91%": 0.19,
+      "Partita al 68%": 0.04,
+      "Auto carica: 96%": 0.1,
+      "Partita al 57%": 0.06,
+      "Partita al 45%": 0.02,
+      "Auto carica: 93%": 0.11,
+      "Partita al 51%": 0.08,
+      "Partita al 75%": 0.13,
+      "Auto carica: 92%": 0.13,
+      "Partita al 56%": 0.08,
+      "Partita al 79%": 0.11,
+      "Auto carica: 97%": 0.08,
+      "Partita al 54%": 0.11,
+      "Partita al 41%": 0.01,
+      "Partita al 74%": 0.06,
+      "Partita al 64%": 0.03,
+      "Auto carica: 81%": 0.05,
+      "Partita al 44%": 0.01,
+      "Partita al 50%": 0.04,
+      "Partita al 47%": 0.01,
+      "Partita al 40%": 0.01,
+      "Partita al 49%": 0.03,
+      "Partita al 20%": 0.01,
+      "Auto carica: 86%": 0.02,
+      "Auto carica: 80%": 0.02
+     },
+     "stuck": [],
+     "garage": {
+      "charged": {
+       "p10": 7,
+       "p50": 7,
+       "p90": 7
+      },
+      "missed": 3.04,
+      "blackouts": 6.74
+     },
+     "progress": [
+      33.2,
+      42.7,
+      47.2,
+      85.6,
+      111.7,
+      114,
+      116.8,
+      114.9,
+      114.2,
+      117.2
+     ]
+    },
+    "medio": {
+     "games": 100,
+     "win": 99,
+     "results": {
+      "win": 99,
+      "lose": 1,
+      "stuck": 0,
+      "timeout": 0
+     },
+     "bill": {
+      "p10": 11036,
+      "p25": 11036,
+      "p50": 11036,
+      "p75": 11880,
+      "p90": 11880,
+      "max": 14240
+     },
+     "winBill": {
+      "p50": 11036,
+      "p75": 11880,
+      "p90": 11880
+     },
+     "time": {
+      "p10": 118.5,
+      "p50": 118.5,
+      "p90": 118.5
+     },
+     "stars": [
+      1,
+      0,
+      0,
+      99
+     ],
+     "eventsPerGame": {
+      "Nuova auto": 10,
+      "Auto carica: 92%": 0.39,
+      "Auto carica: 80%": 1.12,
+      "Auto carica: 93%": 0.59,
+      "Auto carica: 86%": 0.58,
+      "Auto carica: 84%": 0.82,
+      "Auto carica: 82%": 1.1,
+      "Auto carica: 94%": 0.45,
+      "Auto carica: 81%": 1.22,
+      "Partita al 75%": 0.01,
+      "Auto carica: 95%": 0.11,
+      "Auto carica: 83%": 0.78,
+      "Auto carica: 89%": 0.19,
+      "Auto carica: 97%": 0.04,
+      "Auto carica: 90%": 0.23,
+      "Partita al 76%": 0.03,
+      "Auto carica: 87%": 0.59,
+      "Auto carica: 96%": 0.13,
+      "Auto carica: 85%": 0.69,
+      "Auto carica: 88%": 0.22,
+      "Auto carica: 91%": 0.26,
+      "Partita al 73%": 0.04,
+      "Partita al 59%": 0.02,
+      "Partita al 67%": 0.02,
+      "Partita al 78%": 0.07,
+      "Partita al 79%": 0.05,
+      "Auto carica: 100%": 0.09,
+      "Partita al 77%": 0.04,
+      "Partita al 63%": 0.01,
+      "Partita al 65%": 0.02,
+      "Auto carica: 99%": 0.01,
+      "Partita al 70%": 0.01,
+      "Partita al 64%": 0.02,
+      "Partita al 74%": 0.01,
+      "Auto carica: 98%": 0.01,
+      "Partita al 71%": 0.02,
+      "Partita al 72%": 0.01
+     },
+     "stuck": [],
+     "garage": {
+      "charged": {
+       "p10": 9,
+       "p50": 10,
+       "p90": 10
+      },
+      "missed": 0.38,
+      "blackouts": 0
+     },
+     "progress": [
+      33.2,
+      42.2,
+      45.9,
+      65.2,
+      69,
+      83.7,
+      93.3,
+      113.2,
+      115,
+      117.2
+     ]
+    },
+    "esperto": {
+     "games": 100,
+     "win": 100,
+     "results": {
+      "win": 100,
+      "lose": 0,
+      "stuck": 0,
+      "timeout": 0
+     },
+     "bill": {
+      "p10": 11036,
+      "p25": 11036,
+      "p50": 11036,
+      "p75": 11036,
+      "p90": 11036,
+      "max": 11880
+     },
+     "winBill": {
+      "p50": 11036,
+      "p75": 11036,
+      "p90": 11036
+     },
+     "time": {
+      "p10": 118.5,
+      "p50": 118.5,
+      "p90": 118.5
+     },
+     "stars": [
+      0,
+      0,
+      0,
+      100
+     ],
+     "eventsPerGame": {
+      "Nuova auto": 10,
+      "Auto carica: 89%": 1.13,
+      "Auto carica: 80%": 1.24,
+      "Auto carica: 90%": 0.74,
+      "Auto carica: 82%": 1.2,
+      "Auto carica: 81%": 1.25,
+      "Auto carica: 85%": 1.18,
+      "Auto carica: 83%": 1.25,
+      "Auto carica: 84%": 0.84,
+      "Auto carica: 88%": 0.49,
+      "Auto carica: 91%": 0.35,
+      "Auto carica: 86%": 0.16,
+      "Auto carica: 87%": 0.1,
+      "Auto carica: 100%": 0.01,
+      "Auto carica: 94%": 0.02,
+      "Partita al 74%": 0.01,
+      "Auto carica: 93%": 0.02,
+      "Auto carica: 92%": 0.01
+     },
+     "stuck": [],
+     "garage": {
+      "charged": {
+       "p10": 10,
+       "p50": 10,
+       "p90": 10
+      },
+      "missed": 0.01,
+      "blackouts": 0
+     },
+     "progress": [
+      33.2,
+      42.2,
+      45.7,
+      65.2,
+      68.6,
+      80.7,
+      85.5,
+      112.6,
+      114.2,
+      117.2
+     ]
+    }
+   }
+  },
+  {
+   "level": 4,
+   "label": "Tutto insieme",
+   "change": "40 kW + partenze −25% + ricarica 0,18",
+   "result": {
+    "principiante": {
+     "games": 100,
+     "win": 0,
+     "results": {
+      "win": 0,
+      "lose": 100,
+      "stuck": 0,
+      "timeout": 0
+     },
+     "bill": {
+      "p10": 24920,
+      "p25": 26155,
+      "p50": 27152,
+      "p75": 27152,
+      "p90": 27652,
+      "max": 27652
+     },
+     "winBill": {
+      "p50": 0,
+      "p75": 0,
+      "p90": 0
+     },
+     "time": {
+      "p10": 114.4,
+      "p50": 114.4,
+      "p90": 114.4
+     },
+     "stars": [
+      100,
+      0,
+      0,
+      0
+     ],
+     "eventsPerGame": {
+      "Nuova auto": 10,
+      "Contatore saltato: +500 €": 13.71,
+      "Partita al 78%": 0.74,
+      "Partita al 59%": 0.7,
+      "Partita al 52%": 0.76,
+      "Partita al 49%": 0.59,
+      "Partita al 69%": 0.67,
+      "Partita al 44%": 0.4,
+      "Partita al 79%": 0.53,
+      "Partita al 56%": 1.7,
+      "Partita al 60%": 0.34,
+      "Partita al 71%": 0.09,
+      "Partita al 74%": 0.03,
+      "Partita al 51%": 0.11,
+      "Partita al 77%": 0.3,
+      "Partita al 50%": 0.18,
+      "Auto carica: 86%": 0.06,
+      "Partita al 62%": 0.11,
+      "Partita al 48%": 0.19,
+      "Partita al 68%": 0.05,
+      "Partita al 64%": 0.28,
+      "Partita al 39%": 0.25,
+      "Partita al 46%": 0.05,
+      "Partita al 70%": 0.51,
+      "Auto carica: 83%": 0.07,
+      "Auto carica: 93%": 0.01,
+      "Partita al 40%": 0.02,
+      "Partita al 53%": 0.05,
+      "Partita al 76%": 0.02,
+      "Partita al 75%": 0.04,
+      "Partita al 61%": 0.07,
+      "Partita al 73%": 0.04,
+      "Partita al 63%": 0.05,
+      "Auto carica: 96%": 0.01,
+      "Partita al 58%": 0.12,
+      "Auto carica: 80%": 0.05,
+      "Partita al 47%": 0.04,
+      "Auto carica: 81%": 0.03,
+      "Auto carica: 87%": 0.04,
+      "Auto carica: 84%": 0.01,
+      "Partita al 43%": 0.01,
+      "Auto carica: 82%": 0.01,
+      "Partita al 45%": 0.22,
+      "Partita al 65%": 0.04,
+      "Partita al 67%": 0.05,
+      "Partita al 72%": 0.01,
+      "Auto carica: 85%": 0.01,
+      "Partita al 57%": 0.05,
+      "Partita al 55%": 0.09,
+      "Partita al 35%": 0.01,
+      "Partita al 66%": 0.04,
+      "Partita al 41%": 0.01,
+      "Auto carica: 90%": 0.03,
+      "Partita al 54%": 0.03,
+      "Auto carica: 89%": 0.02,
+      "Auto carica: 100%": 0.02,
+      "Auto carica: 88%": 0.01,
+      "Partita al 37%": 0.01,
+      "Partita al 42%": 0.01,
+      "Partita al 38%": 0.01
+     },
+     "stuck": [],
+     "garage": {
+      "charged": {
+       "p10": 0,
+       "p50": 0,
+       "p90": 1
+      },
+      "missed": 9.62,
+      "blackouts": 13.71
+     },
+     "progress": [
+      73,
+      95.5
+     ]
+    },
+    "medio": {
+     "games": 100,
+     "win": 0,
+     "results": {
+      "win": 0,
+      "lose": 100,
+      "stuck": 0,
+      "timeout": 0
+     },
+     "bill": {
+      "p10": 16710,
+      "p25": 16710,
+      "p50": 16710,
+      "p75": 16710,
+      "p90": 16710,
+      "max": 17923
+     },
+     "winBill": {
+      "p50": 0,
+      "p75": 0,
+      "p90": 0
+     },
+     "time": {
+      "p10": 114.4,
+      "p50": 114.4,
+      "p90": 114.4
+     },
+     "stars": [
+      100,
+      0,
+      0,
+      0
+     ],
+     "eventsPerGame": {
+      "Nuova auto": 10,
+      "Auto carica: 80%": 0.61,
+      "Partita al 77%": 0.24,
+      "Partita al 76%": 1.69,
+      "Partita al 78%": 0.95,
+      "Auto carica: 82%": 0.84,
+      "Partita al 75%": 0.55,
+      "Partita al 62%": 0.12,
+      "Partita al 74%": 1.28,
+      "Partita al 67%": 0.18,
+      "Auto carica: 81%": 0.58,
+      "Partita al 66%": 0.18,
+      "Partita al 70%": 0.52,
+      "Auto carica: 85%": 0.06,
+      "Partita al 65%": 0.09,
+      "Auto carica: 83%": 0.56,
+      "Partita al 63%": 0.11,
+      "Partita al 68%": 0.25,
+      "Auto carica: 84%": 0.3,
+      "Partita al 64%": 0.2,
+      "Partita al 69%": 0.16,
+      "Partita al 79%": 0.08,
+      "Partita al 61%": 0.08,
+      "Partita al 73%": 0.06,
+      "Partita al 60%": 0.04,
+      "Auto carica: 100%": 0.02,
+      "Partita al 72%": 0.06,
+      "Partita al 58%": 0.03,
+      "Partita al 59%": 0.01,
+      "Partita al 71%": 0.1,
+      "Partita al 35%": 0.01,
+      "Partita al 56%": 0.01,
+      "Partita al 57%": 0.01,
+      "Auto carica: 86%": 0.01,
+      "Auto carica: 88%": 0.01
+     },
+     "stuck": [],
+     "garage": {
+      "charged": {
+       "p10": 3,
+       "p50": 3,
+       "p90": 3
+      },
+      "missed": 7.01,
+      "blackouts": 0
+     },
+     "progress": [
+      26.2,
+      58.6,
+      102.2
+     ]
+    },
+    "esperto": {
+     "games": 100,
+     "win": 0,
+     "results": {
+      "win": 0,
+      "lose": 100,
+      "stuck": 0,
+      "timeout": 0
+     },
+     "bill": {
+      "p10": 15773,
+      "p25": 15773,
+      "p50": 15773,
+      "p75": 15773,
+      "p90": 15773,
+      "max": 15773
+     },
+     "winBill": {
+      "p50": 0,
+      "p75": 0,
+      "p90": 0
+     },
+     "time": {
+      "p10": 114.4,
+      "p50": 114.4,
+      "p90": 114.4
+     },
+     "stars": [
+      100,
+      0,
+      0,
+      0
+     ],
+     "eventsPerGame": {
+      "Nuova auto": 10,
+      "Auto carica: 84%": 0.49,
+      "Partita al 77%": 0.3,
+      "Partita al 76%": 0.98,
+      "Partita al 78%": 1.47,
+      "Auto carica: 80%": 2.01,
+      "Partita al 74%": 1.97,
+      "Auto carica: 82%": 0.83,
+      "Partita al 72%": 0.78,
+      "Auto carica: 85%": 0.41,
+      "Auto carica: 81%": 0.22,
+      "Partita al 73%": 0.27,
+      "Partita al 79%": 0.22,
+      "Auto carica: 83%": 0.04,
+      "Partita al 75%": 0.01
+     },
+     "stuck": [],
+     "garage": {
+      "charged": {
+       "p10": 4,
+       "p50": 4,
+       "p90": 4
+      },
+      "missed": 6,
+      "blackouts": 0
+     },
+     "progress": [
+      26.2,
+      58.2,
+      75.2,
+      102.2
+     ]
+    }
+   }
+  }
+ ]
+}

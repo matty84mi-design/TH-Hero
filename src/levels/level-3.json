@@ -1,0 +1,332 @@
+{
+  "id": 3,
+  "name": "Logistica Lumaca S.r.l.",
+  "motto": "«Consegne lente, bollette veloci»",
+  "theme": "warehouse",
+  "next": "Hotel Sciupone: colonnine di ricarica e auto elettriche da caricare. In arrivo.",
+  "width": 640,
+  "ground": 720,
+  "viewHeight": 760,
+  "budget": 32000,
+  "stars": {
+    "three": 16500,
+    "two": 25000
+  },
+  "bill": {
+    "base": 20,
+    "waste": 230
+  },
+  "start": {
+    "x": 40,
+    "y": 690
+  },
+  "grounds": [
+    {
+      "from": 0,
+      "to": 640
+    }
+  ],
+  "pits": [],
+  "platforms": [
+    {
+      "type": "crate",
+      "x": 60,
+      "y": 688,
+      "w": 32,
+      "h": 32
+    },
+    {
+      "type": "shelf",
+      "x": 0,
+      "y": 640,
+      "w": 56,
+      "h": 6
+    },
+    {
+      "type": "crate",
+      "x": 430,
+      "y": 688,
+      "w": 32,
+      "h": 32
+    },
+    {
+      "type": "crate",
+      "x": 600,
+      "y": 688,
+      "w": 32,
+      "h": 32
+    },
+    {
+      "type": "crate",
+      "x": 566,
+      "y": 656,
+      "w": 32,
+      "h": 64
+    },
+    {
+      "type": "deck",
+      "x": 520,
+      "y": 620,
+      "w": 120,
+      "h": 8,
+      "gate": true
+    },
+    {
+      "type": "deck",
+      "x": 0,
+      "y": 520,
+      "w": 240,
+      "h": 8
+    },
+    {
+      "type": "deck",
+      "x": 400,
+      "y": 420,
+      "w": 240,
+      "h": 8
+    },
+    {
+      "type": "deck",
+      "x": 0,
+      "y": 320,
+      "w": 240,
+      "h": 8
+    }
+  ],
+  "ramps": [
+    {
+      "x1": 120,
+      "y1": 720,
+      "x2": 520,
+      "y2": 620,
+      "gate": true
+    },
+    {
+      "x1": 640,
+      "y1": 620,
+      "x2": 240,
+      "y2": 520,
+      "gate": true
+    },
+    {
+      "x1": 0,
+      "y1": 520,
+      "x2": 400,
+      "y2": 420,
+      "gate": true
+    },
+    {
+      "x1": 640,
+      "y1": 420,
+      "x2": 240,
+      "y2": 320,
+      "gate": true
+    }
+  ],
+  "signs": [
+    {
+      "x": 14,
+      "y": 640,
+      "text": "LOGISTICA LUMACA"
+    },
+    {
+      "x": 240,
+      "y": 600,
+      "text": "RAMPA 1"
+    },
+    {
+      "x": 470,
+      "y": 500,
+      "text": "RAMPA 2"
+    },
+    {
+      "x": 60,
+      "y": 440,
+      "text": "RAMPA 3"
+    },
+    {
+      "x": 66,
+      "y": 282,
+      "text": "TETTO"
+    }
+  ],
+  "door": {
+    "x": 24,
+    "y": 272,
+    "w": 32,
+    "h": 48
+  },
+  "bulbs": [],
+  "panels": [],
+  "leaks": [],
+  "meters": [],
+  "enemies": [
+    {
+      "type": "plug",
+      "x": 60,
+      "y": 502,
+      "min": 20,
+      "max": 200
+    },
+    {
+      "type": "plug",
+      "x": 470,
+      "y": 402,
+      "min": 430,
+      "max": 600,
+      "hop": true
+    }
+  ],
+  "dpi": [
+    {
+      "kind": "casco",
+      "x": 350,
+      "y": 690
+    },
+    {
+      "kind": "giacca",
+      "x": 350,
+      "y": 690
+    },
+    {
+      "kind": "guanti",
+      "x": 350,
+      "y": 690
+    },
+    {
+      "kind": "scarpe",
+      "x": 350,
+      "y": 690
+    },
+    {
+      "kind": "imbracatura",
+      "x": 350,
+      "y": 690
+    }
+  ],
+  "reels": {
+    "every": 3.4,
+    "path": [
+      [
+        226,
+        320
+      ],
+      [
+        240,
+        320
+      ],
+      [
+        640,
+        420
+      ],
+      [
+        400,
+        420
+      ],
+      [
+        0,
+        520
+      ],
+      [
+        240,
+        520
+      ],
+      [
+        640,
+        620
+      ],
+      [
+        520,
+        620
+      ],
+      [
+        120,
+        720
+      ],
+      [
+        0,
+        720
+      ]
+    ]
+  },
+  "boxes": [
+    {
+      "x": 330,
+      "top": 552,
+      "land": 667.5,
+      "every": 4.0,
+      "offset": 0
+    },
+    {
+      "x": 470,
+      "top": 432,
+      "land": 577.5,
+      "every": 3.6,
+      "offset": 1.4
+    },
+    {
+      "x": 180,
+      "top": 332,
+      "land": 475,
+      "every": 4.4,
+      "offset": 2.2
+    },
+    {
+      "x": 500,
+      "top": 300,
+      "land": 385,
+      "every": 3.8,
+      "offset": 0.7
+    }
+  ],
+  "roof": {
+    "cols": 6,
+    "rows": 4,
+    "rounds": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "memorize": 3
+  },
+  "components": [
+    {
+      "kind": "sezionatore",
+      "x": 200,
+      "y": 708
+    },
+    {
+      "kind": "inverter",
+      "x": 446,
+      "y": 676
+    },
+    {
+      "kind": "stringhe",
+      "x": 582,
+      "y": 644
+    },
+    {
+      "kind": "cavoAC",
+      "x": 26,
+      "y": 628
+    }
+  ],
+  "install": {
+    "x": 476,
+    "y": 664
+  },
+  "locker": {
+    "x": 514,
+    "y": 676
+  },
+  "movers": [
+    {
+      "kind": "forklift",
+      "min": 96,
+      "max": 428,
+      "y": 696,
+      "speed": 38
+    }
+  ]
+}

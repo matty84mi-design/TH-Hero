@@ -1,0 +1,196 @@
+{
+ "games": 150,
+ "proposals": [
+  {
+   "level": 1,
+   "name": "Spreconi S.p.A.",
+   "current": {
+    "budget": 30000,
+    "3★ sotto": 14000,
+    "2★ sotto": 21000
+   },
+   "proposed": {
+    "budget": 15000,
+    "3★ sotto": 6000,
+    "2★ sotto": 8000
+   },
+   "why": [
+    "3★ = bolletta di un esperto (75° percentile 5186 €) + 10%.",
+    "2★ = bolletta di un giocatore medio (75° percentile 6913 €) + 10%.",
+    "Budget = principiante molto lento (90° percentile 12161 €) + 20%: quasi tutti arrivano in fondo, ma il budget torna a contare."
+   ]
+  },
+  {
+   "level": 2,
+   "name": "Open Space Infinito S.p.A.",
+   "current": {
+    "budget": 32000,
+    "3★ sotto": 15000,
+    "2★ sotto": 22000
+   },
+   "proposed": {
+    "budget": 21000,
+    "3★ sotto": 6500,
+    "2★ sotto": 9500
+   },
+   "why": [
+    "3★ = bolletta di un esperto (75° percentile 5670 €) + 10%.",
+    "2★ = bolletta di un giocatore medio (75° percentile 8305 €) + 10%.",
+    "Budget = principiante molto lento (90° percentile 17445 €) + 20%: quasi tutti arrivano in fondo, ma il budget torna a contare."
+   ]
+  },
+  {
+   "level": 3,
+   "name": "Logistica Lumaca S.r.l.",
+   "current": {
+    "budget": 32000,
+    "3★ sotto": 18000,
+    "2★ sotto": 25000
+   },
+   "proposed": {
+    "budget": 39000,
+    "3★ sotto": 16500,
+    "2★ sotto": 25000
+   },
+   "why": [
+    "3★ = bolletta di un esperto (75° percentile 14676 €) + 10%.",
+    "2★ = bolletta di un giocatore medio (75° percentile 22305 €) + 10%.",
+    "Budget = principiante molto lento (90° percentile 32082 €) + 20%: quasi tutti arrivano in fondo, ma il budget torna a contare."
+   ]
+  },
+  {
+   "level": 4,
+   "name": "Hotel Sciupone",
+   "current": {
+    "stelle": "dalla bolletta (3★ < 15.000 €)",
+    "contatore": "50 kW"
+   },
+   "proposed": {
+    "stelle": "dalle auto cariche: 3★ = 10, 2★ = 9, 1★ = 8",
+    "contatore": "45 kW"
+   },
+   "why": [
+    "La bolletta finale è quasi uguale per tutti (medio ed esperto: 11036 € in tutte le partite): dipende da quando partono le auto, non da come giochi. Le stelle oggi non premiano la bravura.",
+    "Con 50 kW anche il principiante che attacca tutto senza guardare vince il 98.3% delle volte; a 40 kW scende allo 0%. 45 kW è la via di mezzo da provare."
+   ]
+  }
+ ],
+ "verify": {
+  "1": {
+   "principiante": {
+    "win": 98.7,
+    "stars": [
+     2,
+     148,
+     0,
+     0
+    ]
+   },
+   "medio": {
+    "win": 100,
+    "stars": [
+     0,
+     10,
+     134,
+     6
+    ]
+   },
+   "esperto": {
+    "win": 100,
+    "stars": [
+     0,
+     6,
+     2,
+     142
+    ]
+   }
+  },
+  "2": {
+   "principiante": {
+    "win": 96,
+    "stars": [
+     6,
+     144,
+     0,
+     0
+    ]
+   },
+   "medio": {
+    "win": 100,
+    "stars": [
+     0,
+     5,
+     145,
+     0
+    ]
+   },
+   "esperto": {
+    "win": 100,
+    "stars": [
+     0,
+     0,
+     2,
+     148
+    ]
+   }
+  },
+  "3": {
+   "principiante": {
+    "win": 98.7,
+    "stars": [
+     2,
+     110,
+     38,
+     0
+    ]
+   },
+   "medio": {
+    "win": 100,
+    "stars": [
+     0,
+     17,
+     80,
+     53
+    ]
+   },
+   "esperto": {
+    "win": 100,
+    "stars": [
+     0,
+     0,
+     20,
+     130
+    ]
+   }
+  },
+  "4": {
+   "principiante": {
+    "win": 96.7,
+    "stars": [
+     5,
+     15,
+     90,
+     40
+    ]
+   },
+   "medio": {
+    "win": 100,
+    "stars": [
+     0,
+     2,
+     5,
+     143
+    ]
+   },
+   "esperto": {
+    "win": 100,
+    "stars": [
+     0,
+     0,
+     1,
+     149
+    ]
+   }
+  }
+ }
+}
