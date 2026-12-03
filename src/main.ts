@@ -11,6 +11,7 @@ import { bindQuiz, hideQuiz } from './ui/quiz';
 import { bindRoof, hideRoof } from './ui/roof';
 import { bindSolar, hideSolar } from './ui/solar';
 import { bindFinale, hideFinale } from './ui/finale';
+import { initCover } from './ui/cover';
 import { cellYields, confirmSolar, faldaOf, replaySun, tapCell } from './entities/solar';
 import { startIR, tapPanel } from './entities/roof';
 import { bindWiring, hideWiring } from './ui/wiring';
@@ -105,6 +106,9 @@ bindQuiz({
 $('resumeBtn').onclick = togglePause; $('pauseBtn').onclick = togglePause;
 $('muteBtn').onclick = mute; $('menuMute').onclick = mute;
 bindInput({ pause: togglePause, mute, firstTouch: initAudio });
+
+// copertina: il primo tocco attiva anche l'audio e porta il focus sul tasto per iniziare
+initCover(() => { initAudio(); $('startBtn').focus(); });
 
 new ResizeObserver(resize).observe($('stage'));
 addEventListener('resize', resize);

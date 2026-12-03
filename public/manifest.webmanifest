@@ -1,7 +1,7 @@
 {
   "name": "TH HERO",
   "short_name": "TH HERO",
-  "description": "Platform in cui un PM del Technical Hub porta in classe A aziende piene di sprechi.",
+  "description": "Aiuta il PM di Technical Hub ad efficientare le aziende dei clienti.",
   "lang": "it",
   "start_url": "./",
   "scope": "./",

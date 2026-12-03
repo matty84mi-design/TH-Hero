@@ -1,6 +1,6 @@
 # TH HERO — Documento di progetto
 
-> Dal 3 dic 2026 il gioco si chiama **TH HERO** (prima Watt Hero) e il protagonista è un **PM del Technical Hub**. Le sezioni storiche sotto citano ancora il vecchio nome.
+> Dal 3 dic 2026 il gioco si chiama **TH HERO** (prima Watt Hero) e il protagonista è un **PM di Technical Hub**. Le sezioni storiche sotto citano ancora il vecchio nome.
 
 Nov 18, 2026 · @Matty
 
@@ -311,3 +311,7 @@ Poi il riepilogo, con i record migliori di ogni livello su questo dispositivo: s
 | meno di 10 | Stagista promettente |
 
 Il record di un livello ora conta prima le stelle e, a parità di stelle, la bolletta più bassa (prima contava solo la bolletta: nel Livello 4 una partita con più auto cariche poteva non diventare record). I record salvano anche spine staccate e auto cariche; quelli vecchi non le hanno e nel riepilogo compare "—".
+
+## Copertina (3 dic 2026)
+
+A ogni apertura del gioco: logo TH HERO con saetta, la frase «Aiuta il PM di Technical Hub ad efficientare le aziende dei clienti.», il PM in primo piano che saluta, la città di notte con i luoghi dei livelli (fabbrica, uffici, magazzino con pannelli, hotel), stelle e finestre che si accendono. «Tocca per iniziare» su telefono, «Premi un tasto per iniziare» su PC; il tocco apre il menu dei livelli e attiva l'audio.

@@ -21,7 +21,7 @@ async function run(name, ctxOpts, level = 0) {
   const page = await ctx.newPage();
   page.on('console', (m) => { if (m.type() === 'error' && !/fonts\.(googleapis|gstatic)/.test(m.text()) && !/Failed to load resource/.test(m.text())) errors.push(`[${name}] ${m.text()}`); });
   page.on('pageerror', (e) => errors.push(`[${name}] ${e.message}`));
-  await page.goto('http://localhost:4173/');
+  await page.goto('http://localhost:4173/'); await page.waitForTimeout(300); await page.keyboard.press('Enter'); // chiude la copertina
   await page.waitForTimeout(800);
   if (level) await page.evaluate((i) => window.__wattHero.chooseLevel(i), level);
   await page.screenshot({ path: `${out}/${name}-1-menu.png` });
@@ -82,7 +82,7 @@ async function runRoof(name, ctxOpts) {
   const page = await ctx.newPage();
   page.on('console', (m) => { if (m.type() === 'error' && !/fonts\.(googleapis|gstatic)/.test(m.text()) && !/Failed to load resource/.test(m.text())) errors.push(`[${name}] ${m.text()}`); });
   page.on('pageerror', (e) => errors.push(`[${name}] ${e.message}`));
-  await page.goto('http://localhost:4173/');
+  await page.goto('http://localhost:4173/'); await page.waitForTimeout(300); await page.keyboard.press('Enter'); // chiude la copertina
   await page.waitForTimeout(800);
   await page.evaluate(() => { window.__wattHero.chooseLevel(2); });
   await page.screenshot({ path: `${out}/${name}-1-menu.png` });
@@ -157,7 +157,7 @@ async function runGarage(name, ctxOpts) {
   const page = await ctx.newPage();
   page.on('console', (m) => { if (m.type() === 'error' && !/fonts\.(googleapis|gstatic)/.test(m.text()) && !/Failed to load resource/.test(m.text())) errors.push(`[${name}] ${m.text()}`); });
   page.on('pageerror', (e) => errors.push(`[${name}] ${e.message}`));
-  await page.goto('http://localhost:4173/');
+  await page.goto('http://localhost:4173/'); await page.waitForTimeout(300); await page.keyboard.press('Enter'); // chiude la copertina
   await page.waitForTimeout(800);
   await page.evaluate(() => window.__wattHero.chooseLevel(3));
   await page.screenshot({ path: `${out}/${name}-1-menu.png` });
@@ -207,7 +207,7 @@ async function runSolar(name, ctxOpts) {
   const page = await ctx.newPage();
   page.on('console', (m) => { if (m.type() === 'error' && !/fonts\.(googleapis|gstatic)/.test(m.text()) && !/Failed to load resource/.test(m.text())) errors.push(`[${name}] ${m.text()}`); });
   page.on('pageerror', (e) => errors.push(`[${name}] ${e.message}`));
-  await page.goto('http://localhost:4173/');
+  await page.goto('http://localhost:4173/'); await page.waitForTimeout(300); await page.keyboard.press('Enter'); // chiude la copertina
   await page.waitForTimeout(800);
   await page.evaluate(() => { window.__wattHero.chooseLevel(4); window.__wattHero.start(4); });
   const ev = (f, a) => page.evaluate(f, a);
@@ -275,7 +275,14 @@ async function runTutorial(name, ctxOpts) {
   const ctx = await browser.newContext(ctxOpts);
   const page = await ctx.newPage();
   page.on('pageerror', (e) => errors.push(`[${name}] ${e.message}`));
-  await page.goto('http://localhost:4173/');
+  await page.goto('http://localhost:4173/'); await page.waitForTimeout(900);
+  // copertina: visibile all'apertura, un tocco la chiude e lascia il menu
+  cover.shown = await page.isVisible('#cover.show');
+  cover.text = await page.textContent('#coverTap');
+  await page.screenshot({ path: `${out}/${name}-0-copertina.png` });
+  await page.tap('#cover');
+  await page.waitForTimeout(200);
+  cover.closed = !(await page.isVisible('#cover.show')) && (await page.isVisible('#menu.show'));
   await page.waitForTimeout(800);
   await page.click('#startBtn');
   await page.waitForTimeout(300);
@@ -300,6 +307,7 @@ async function runTutorial(name, ctxOpts) {
   return { steps, billRuns, again };
 }
 
+const cover = {};
 const tut = await runTutorial('tut-iphone', { ...devices['iPhone 13 landscape'] });
 const iphone = await run('iphone', { ...devices['iPhone 13 landscape'] });
 const pc = await run('pc', { viewport: { width: 1440, height: 860 } });
@@ -309,7 +317,7 @@ const l4 = await runGarage('l4-iphone', { ...devices['iPhone 13 landscape'] });
 const l5 = await runSolar('l5-iphone', { ...devices['iPhone 13 landscape'] });
 const l5pc = await runSolar('l5-pc', { viewport: { width: 1440, height: 860 } });
 await browser.close(); server.close();
-console.log(JSON.stringify({ tut, iphone, pc, l2, l3, l4, l5, l5pc, errors }, null, 2));
+console.log(JSON.stringify({ cover, tut, iphone, pc, l2, l3, l4, l5, l5pc, errors }, null, 2));
 const solarOk = [l5, l5pc].every((s) => s.yardCost >= 300 && s.yardCost < 800 /* 300 € + la bolletta che corre durante la caduta */ && s.opened === 3 && s.sunPhase && s.blockedDuringSun && s.wrongCost >= 300 && s.wrongCost < 340 && s.wrongStaysOpen && s.approved === 3 && s.fixed === 5 && s.state === 'win' && s.finale.ceremony && s.finale.summary && s.finale.rows === 5 && !!s.finale.title && s.finale.menu);
 const S = tut.steps;
 const tutOk = S[0].show && S[0].hint === 'left,right' && S[1].hint === 'jump' && S[2].hint === 'act' && S[3].hint === 'thermal' && S[4].show && !S[5].show && S.slice(0, 4).every((x) => x.bill === 0) && tut.billRuns && !tut.again;
@@ -319,4 +327,4 @@ const w = l3.wire;
 const roofOk = w.opened && w.liveCost >= 300 && w.liveCost < 340 && w.wrongCost >= 300 && w.wrongCost < 340 && w.closed && l3.installed && l3.lockedBefore && l3.gear && !l3.locked && l3.reels > 0 && r.entered && r.hot0 === 3 && r.hot3 === 6 && r.irPhase0 === 'ir' && r.irPhase1 === 'ir' && r.tapPhase0 === 'tap' && r.tapPhase3 === 'tap' && r.wrongCost >= 300 && r.wrongCost < 340 && l3.state === 'win';
 const q = l2.quiz;
 const quizOk = q.opened === 3 && q.timeoutClosed && q.timeoutCost >= 200 && q.wrongStaysOpen && q.wrongCost >= 200 && q.wrongCost < 260 && q.allClosed;
-if (errors.length || iphone.state !== 'win' || pc.state !== 'win' || l2.state !== 'win' || !quizOk || !roofOk || !garageOk || !tutOk || !solarOk) process.exit(1);
+if (errors.length || iphone.state !== 'win' || pc.state !== 'win' || l2.state !== 'win' || !quizOk || !roofOk || !garageOk || !tutOk || !solarOk || !(cover.shown && cover.closed && cover.text === 'Tocca per iniziare')) process.exit(1);

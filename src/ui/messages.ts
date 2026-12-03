@@ -33,6 +33,12 @@ export const MSG = {
   stomp: ['Spina vampira staccata! Ora dorme davvero.', 'Niente più succhiotti di corrente notturni.', 'Lucina rossa dello stand-by spenta per sempre.'],
 };
 
+export const COVER = {
+  claim: 'Aiuta il PM di Technical Hub ad efficientare le aziende dei clienti.',
+  tap: 'Tocca per iniziare',
+  key: 'Premi un tasto per iniziare',
+};
+
 export const TXT = {
   start: 'Prima lampadina: proprio qui davanti.',
   startOffice: 'Primo tubo al neon: sopra la reception. Il primo quadro è subito dopo.',

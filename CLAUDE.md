@@ -1,6 +1,6 @@
 # TH HERO — regole per Claude Code
 
-Platform 2D per browser (iPhone/iPad in orizzontale e PC). Il protagonista è un PM del Technical Hub che porta in classe A aziende piene di sprechi. Nome del gioco: TH HERO (fino alla v0.9 si chiamava Watt Hero: le chiavi del localStorage `wattHero…` restano così per non perdere i record).
+Platform 2D per browser (iPhone/iPad in orizzontale e PC). Il protagonista è un PM di Technical Hub che porta in classe A aziende piene di sprechi. Nome del gioco: TH HERO (fino alla v0.9 si chiamava Watt Hero: le chiavi del localStorage `wattHero…` restano così per non perdere i record).
 Documento di progetto: `PROGETTO.md`. Prototipo originale (riferimento, non toccare): `prototype/watt-hero.html`.
 
 ## Comandi
@@ -22,7 +22,7 @@ Documento di progetto: `PROGETTO.md`. Prototipo originale (riferimento, non tocc
 - `src/dev/reachability.ts` esplora un livello con la fisica vera: lo usa il test dei salti · `src/dev/traps.ts` trova i punti senza ritorno
 - `src/dev/sim/` giocatori simulati: `nav.ts` mappa dei movimenti, `bot.ts` bot che gioca solo con i tasti · `src/dev/fakeDom.ts` browser finto per far girare la logica in Node
 - `src/entities/tutorial.ts` + `src/ui/coach.ts` tutorial del Livello 1 (prima partita; bolletta ferma)
-- `src/render/` world, sprites, lighting, thermal, warehouse, garage, rooftops, hazards, atmos (luce e profondità), draw · `src/ui/` hud, island, modals, messages, icons, solar, finale (premiazione e riepilogo) · `src/finale.ts` calcoli del riepilogo
+- `src/render/` world, sprites, lighting, thermal, warehouse, garage, rooftops, hazards, atmos (luce e profondità), draw · `src/ui/` cover (copertina), hud, island, modals, messages, icons, solar, finale (premiazione e riepilogo) · `src/finale.ts` calcoli del riepilogo
 - `public/` manifesto, service worker (`sw.js`, aggiorna `CACHE` se cambi la logica) e icone: solo nella build normale, non nella "single"
 - `src/levels/level-N.json` dati del livello (`theme`: factory | office | warehouse | garage | rooftops). Aggiungere un livello = aggiungere un JSON e registrarlo in `src/level.ts`
 - Dopo ogni modifica a un livello: `npm test` (il controllo dei salti dice cosa non si raggiunge)

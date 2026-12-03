@@ -16,7 +16,7 @@ export function bindFinale(menu: () => void) {
   $('finMenu').addEventListener('click', () => { hideFinale(); onMenu?.(); });
 }
 
-const HERO = `<g transform="translate(-18 -62)"><ellipse cx="18" cy="61" rx="13" ry="2.5" fill="#000" opacity=".35"/>
+export const HERO = `<g transform="translate(-18 -62)"><ellipse cx="18" cy="61" rx="13" ry="2.5" fill="#000" opacity=".35"/>
 <rect x="6" y="22" width="5" height="16" rx="2.5" fill="#2A4466"/><rect x="11" y="40" width="6" height="18" rx="2" fill="#3A4150"/><rect x="19" y="40" width="6" height="18" rx="2" fill="#3A4150"/>
 <rect x="9" y="56" width="10" height="6" rx="2" fill="#1E2229"/><rect x="19" y="56" width="11" height="6" rx="2" fill="#1E2229"/>
 <rect x="9" y="20" width="18" height="22" rx="5" fill="#34557D"/><rect x="9" y="29" width="18" height="2.2" fill="#E8F0FF"/><rect x="9" y="35" width="18" height="2.2" fill="#E8F0FF"/>
