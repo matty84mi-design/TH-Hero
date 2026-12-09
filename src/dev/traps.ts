@@ -14,11 +14,12 @@ export function findTraps(L: LevelData, phase: 'locked' | 'open' = 'open'): Trap
   L.panels.forEach((q, i) => { if (q.hot) add({ kind: 'reach', x: q.x + 12, y: q.y + 12, dx: 22, dy: 30 }, `quadro ${i + 1}`); });
   L.leaks.forEach((l, i) => add({ kind: 'reach', x: l.x, y: l.y, dx: 20, dy: 30 }, `perdita ${i + 1}`));
   L.meters.forEach((m, i) => add({ kind: 'reach', x: m.x + 12, y: m.y + 12, dx: 22, dy: 30 }, `misuratore ${i + 1}`));
+  if (L.storage) { add({ kind: 'reach', x: L.storage.charge.x, y: L.storage.charge.y + 10, dx: 22, dy: 30 }, 'leva CARICA'); add({ kind: 'reach', x: L.storage.discharge.x, y: L.storage.discharge.y + 10, dx: 22, dy: 30 }, 'leva SCARICA'); }
   (L.spots ?? []).forEach((s, i) => add({ kind: 'reach', x: s.x, y: s.y - 10, dx: 26, dy: 22 }, `colonnina ${i + 1}`));
   if (phase === 'locked') {
     (L.components ?? []).forEach((c, i) => add({ kind: 'box', box: { x: c.x - 6, y: c.y - 7, w: 12, h: 14 } }, `componente ${i + 1}`));
     if (L.install) add({ kind: 'reach', x: L.install.x + 15, y: L.install.y + 18, dx: 22, dy: 30 }, 'quadro inverter');
-  } else if (!L.timed) add({ kind: 'box', box: L.door }, L.roof ? 'tetto' : 'porta');
+  } else if (!L.timed && !L.storage) add({ kind: 'box', box: L.door }, L.roof ? 'tetto' : 'porta');
   const ramps = g.ramps.map((r) => ({ ...r, locked: phase === 'locked' && !!r.gate }));
   const solids = g.solids.map((s) => ({ ...s, off: phase === 'locked' && !!s.gate }));
   const nav = new Nav(solids, ramps, L.width, L.viewHeight + 30, targets);

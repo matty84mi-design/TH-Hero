@@ -94,5 +94,12 @@ export const TXT = {
   helpOff: (n: string) => `${n} torna alla sua scrivania. Il caffè è dovuto.`,
   helpUsed: 'Il collega l\'hai già chiamato. In questo livello te la cavi da solo.',
   bottle: (n: number) => `Bottiglia di Tisi trovata: ${n} su 5. Tisi approva.`,
+  storageTrip: (kw: number, lim: number) => `${kw} kW su ${lim}: il contatore scatta. Scarica le batterie nei picchi.`,
+  storageFull: 'Batteria piena. Ora aspetta il momento giusto per scaricarla.',
+  storageEmpty: 'Batteria vuota: fino alla prossima carica, paghi tutto dalla rete.',
+  storageCharge: 'Batteria in carica: compri energia adesso. Speriamo costi poco.',
+  storageDischarge: 'Batteria in scarica: lo stabilimento usa l\'energia accumulata.',
+  storageIdle: 'Batteria a riposo. Né carica né scarica.',
+  startStorage: 'Una giornata in 2 minuti. Carica quando costa poco, scarica nei picchi.',
   quizTimeout: 'Tempo scaduto: il quadro si richiude. +200 € di indecisione.',
 };

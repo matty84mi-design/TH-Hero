@@ -4,6 +4,7 @@ import { icon } from './icons';
 import { $, euro, num } from '../util';
 import { toast } from './island';
 import { TXT } from './messages';
+import { clock, hourAt, priceAt } from '../entities/storage';
 
 // HUD nelle bande laterali: si aggiorna il DOM solo quando un valore cambia.
 const cache: Record<string, string> = {};
@@ -23,8 +24,11 @@ export function resetHud(g: Game) {
   for (const [id, k] of COUNTERS) $(id).style.display = t[k] ? '' : 'none';
   $('cD').style.display = g.dpi.length ? '' : 'none';
   $('cI').style.display = g.comps.length ? '' : 'none';
-  const timed = !!g.level.timed;
+  const timed = !!g.level.timed, storage = !!g.level.storage;
   document.documentElement.classList.toggle('timed', timed);
+  document.documentElement.classList.toggle('storage', storage);
+  $('timerLbl').textContent = storage ? 'ORE' : 'TURNO';
+  if (storage) { $('powMax').textContent = String(g.level.storage!.limit); const P = g.level.storage!.prices, mx = Math.max(...P); $('priceSpark').innerHTML = `<polyline points="${P.map((p, i) => `${(i / 23) * 100},${24 - (p / mx) * 22}`).join(' ')}" fill="none" stroke="#FF9F0A" stroke-width="1.6" vector-effect="non-scaling-stroke"/><line id="priceNowLine" x1="0" x2="0" y1="0" y2="26" stroke="#fff" stroke-width="1" vector-effect="non-scaling-stroke"/>`; }
   $('cC').style.display = timed ? '' : 'none'; $('cF').style.display = timed ? '' : 'none';
   if (timed) $('powMax').textContent = String(g.level.timed!.limit);
   const ic = $('cB').querySelector('i')!;
@@ -35,7 +39,8 @@ export function resetHud(g: Game) {
 const DARK_TEXT = new Set(['E', 'D', 'C']);
 
 export function updateHud(g: Game) {
-  const [l, c] = CLASSES[classIndex(g.fixed, g.total)];
+  // Livello 6: si parte in classe A e ogni scatto del contatore fa scendere di una
+  const [l, c] = CLASSES[g.bat ? Math.max(0, 6 - g.bat.trips) : classIndex(g.fixed, g.total)];
   if (l !== lastCls) {
     const el = $('cls'); el.textContent = l; el.style.background = c; el.style.color = DARK_TEXT.has(l) ? '#1A1A1A' : '#FFFFFF';
     if (lastCls && l !== 'G') toast('class', TXT.classUp(l));
@@ -52,6 +57,17 @@ export function updateHud(g: Game) {
   for (const [id, key] of COUNTERS) {
     const v = k[key], tot = t[key];
     if (tot) set(id, v + '/' + tot, () => { const e = $(id); e.querySelector('span')!.textContent = cache[id]; e.classList.toggle('done', v === tot); });
+  }
+  const SD = g.level.storage, b = g.bat;
+  if (SD && b) {
+    const h = hourAt(SD, g.time), m = Math.floor(h * 6);
+    set('timer', String(m), () => { $('timer').textContent = clock(h); $('timerBox').classList.toggle('low', h >= 22); const l = document.getElementById('priceNowLine'); if (l) { l.setAttribute('x1', String((h / 24) * 100)); l.setAttribute('x2', String((h / 24) * 100)); } });
+    const pr = Math.round(priceAt(SD, h));
+    set('price', String(pr), () => { $('priceNow').textContent = String(pr); const e = $('priceBox'); e.classList.toggle('cheap', pr < 70); e.classList.toggle('dear', pr > 140); });
+    const kw = Math.round(b.grid), st = kw > SD.limit ? 'over' : kw > SD.limit * 0.85 ? 'warn' : '';
+    set('pow', kw + st, () => { $('powNow').textContent = String(kw); $('powBar').style.width = Math.min(100, (kw / SD.limit) * 100) + '%'; const e = $('powBox'); e.classList.toggle('warn', st === 'warn'); e.classList.toggle('over', st === 'over'); });
+    const pct = Math.round((b.soc / SD.capacity) * 100);
+    set('bat', pct + b.mode, () => { $('batPct').textContent = pct + '%'; $('batFill').style.width = pct + '%'; const e = $('batMode'); e.textContent = b.mode === 'charge' ? 'IN CARICA' : b.mode === 'discharge' ? 'IN SCARICA' : 'A RIPOSO'; e.className = 'batMode ' + b.mode; });
   }
   const T = g.level.timed;
   if (T) {

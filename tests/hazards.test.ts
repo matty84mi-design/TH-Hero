@@ -6,8 +6,8 @@ import { updateEnemies } from '../src/entities/plug';
 
 describe('ostacoli e spine che saltano', () => {
   it('ogni livello ha più spine o ostacoli nuovi', () => {
-    expect(LEVELS.map((L) => L.enemies.length)).toEqual([7, 8, 2, 1, 7]);
-    expect(LEVELS.map((L) => (L.movers?.length ?? 0) + (L.vents?.length ?? 0))).toEqual([3, 2, 1, 1, 2]);
+    expect(LEVELS.map((L) => L.enemies.length)).toEqual([7, 8, 2, 1, 7, 3]);
+    expect(LEVELS.map((L) => (L.movers?.length ?? 0) + (L.vents?.length ?? 0))).toEqual([3, 2, 1, 1, 2, 1]);
   });
   it('il vapore: acceso, avviso prima di ripartire, spento', () => {
     const v = { x: 0, every: 3, on: 1, offset: 0 };

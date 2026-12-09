@@ -3,9 +3,13 @@ import level2 from './levels/level-2.json';
 import level3 from './levels/level-3.json';
 import level4 from './levels/level-4.json';
 import level5 from './levels/level-5.json';
+import level6 from './levels/level-6.json';
 import type { Game, LevelData, Solid } from './types';
 
-export const LEVELS: LevelData[] = [level1 as LevelData, level2 as LevelData, level3 as unknown as LevelData, level4 as unknown as LevelData, level5 as unknown as LevelData];
+/** Livelli senza porta della Direzione: finiscono a tempo (ricariche, giornata con l'accumulo). */
+export const noDoor = (L: LevelData) => !!(L.timed || L.storage);
+
+export const LEVELS: LevelData[] = [level1 as LevelData, level2 as LevelData, level3 as unknown as LevelData, level4 as unknown as LevelData, level5 as unknown as LevelData, level6 as unknown as LevelData];
 
 export function createGame(L: LevelData, char: string | null = null): Game {
   const solids: Solid[] = [{ x: 0, y: 0, w: L.width, h: 16 }];
@@ -13,7 +17,7 @@ export function createGame(L: LevelData, char: string | null = null): Game {
   const hasGate = !!L.ramps?.some((r) => r.gate) && !!(L.dpi?.length || L.components?.length);
   L.platforms.forEach(({ type, x, y, w, h, gate }) => solids.push({ x, y, w, h, t: type, oneWay: type === 'deck', gate, off: !!gate && hasGate }));
   // nei livelli a tempo la classe A arriva con l'obiettivo di auto cariche
-  const total = L.timed ? L.timed.goal : L.bulbs.length + L.panels.filter((p) => p.hot).length + L.leaks.length + L.meters.length + (L.roof?.rounds.length ?? 0) + (L.install ? 1 : 0) + (L.solar?.length ?? 0);
+  const total = L.storage ? 1 : L.timed ? L.timed.goal : L.bulbs.length + L.panels.filter((p) => p.hot).length + L.leaks.length + L.meters.length + (L.roof?.rounds.length ?? 0) + (L.install ? 1 : 0) + (L.solar?.length ?? 0);
   return {
     level: L, state: 'play', time: 0, bill: 0, fixed: 0, total, stomps: 0,
     thermal: false, batt: 100, cam: 0, camY: L.viewHeight, doorCd: 0,
@@ -31,7 +35,7 @@ export function createGame(L: LevelData, char: string | null = null): Game {
     reels: [], reelT: 1.5,
     boxes: (L.boxes ?? []).map((s) => ({ s, cycle: -1, landed: false })),
     roof: null, roofDone: 0,
-    sites: (L.solar ?? []).map((data) => ({ x: data.x, y: data.y, data, done: false })), solar: null, char, help: null, helpUsed: false, helpOpen: false, bottle: false, hits: 0, gateCd: 0, allDoneAt: 0, tut: null,
+    sites: (L.solar ?? []).map((data) => ({ x: data.x, y: data.y, data, done: false })), solar: null, bat: L.storage ? { mode: 'idle', soc: L.storage.capacity * L.storage.soc0, grid: 0, trips: 0, tripCd: 0, hourly: [] } : null, char, help: null, helpUsed: false, helpOpen: false, bottle: false, hits: 0, gateCd: 0, allDoneAt: 0, tut: null,
     comps: (L.components ?? []).map((c) => ({ ...c, got: false })), wire: null, installed: false,
     spots: (L.spots ?? []).map((s) => ({ ...s, car: -1, plugged: false })),
     cars: (L.cars ?? []).map((data) => ({ data, state: 'wait', spot: -1, battery: data.battery, left: data.stay, anim: 0, animT: 1, ok: false })),

@@ -1,4 +1,4 @@
-// Prova automatica: avvia il gioco in un browser, gioca i Livelli 1-5 fino alla fine e cerca errori in console.
+// Prova automatica: avvia il gioco in un browser, gioca i Livelli 1-6 fino alla fine e cerca errori in console.
 // Uso: npm run build && npm run smoke   (richiede Playwright installato)
 import { createRequire } from 'node:module';
 const { chromium, devices } = createRequire(import.meta.url)('playwright');
@@ -256,19 +256,54 @@ async function runSolar(name, ctxOpts) {
   const fix = await ev(() => { const g = window.__wattHero.game; return { fixed: g.fixed, total: g.total, bill: Math.round(g.bill) }; });
   await ev(async () => { const g = window.__wattHero.game; g.p.x = g.level.door.x + 8; g.p.y = 200; await new Promise((r) => setTimeout(r, 600)); });
   const state = await ev(() => window.__wattHero.game.state);
-  // ultimo livello: parte la premiazione, poi il riepilogo
-  const finale = { ceremony: await page.isVisible('#finale.show:not(.summary)') };
-  await page.waitForTimeout(3500);
-  await page.screenshot({ path: `${out}/${name}-5-premiazione.png` });
-  await page.click('#finSkip'); await page.waitForTimeout(300);
-  finale.summary = await page.isVisible('#finale.summary');
-  finale.title = await page.textContent('#finTitle');
-  finale.rows = await page.locator('.frow').count();
-  await page.screenshot({ path: `${out}/${name}-6-riepilogo.png` });
-  await page.click('#finMenu'); await page.waitForTimeout(300);
-  finale.menu = await page.isVisible('#menu.show') && !(await page.isVisible('#finale.show'));
+  const nextTxt = await page.textContent('#nextBtn');
+  await page.screenshot({ path: `${out}/${name}-5-fine.png` });
   await ctx.close();
-  return { ...res, ...fix, state, finale };
+  return { ...res, ...fix, state, nextTxt };
+}
+
+async function runStorage(name, ctxOpts) {
+  const ctx = await browser.newContext(ctxOpts);
+  const page = await ctx.newPage();
+  page.on('console', (m) => { if (m.type() === 'error' && !/fonts\.(googleapis|gstatic)/.test(m.text()) && !/Failed to load resource/.test(m.text())) errors.push(`[${name}] ${m.text()}`); });
+  page.on('pageerror', (e) => errors.push(`[${name}] ${e.message}`));
+  await page.goto('http://localhost:4173/'); await page.waitForTimeout(300); await page.keyboard.press('Enter'); await page.waitForTimeout(200); if (await page.isVisible('#pick.show')) await page.click('#pickGo');
+  await page.evaluate(() => { window.__wattHero.chooseLevel(5); window.__wattHero.start(5); });
+  const ev = (f, a) => page.evaluate(f, a);
+  const press = async (code) => { await page.keyboard.down(code); await page.waitForTimeout(60); await page.keyboard.up(code); await page.waitForTimeout(80); };
+  const goTo = (x, y) => ev(([x, y]) => { const g = window.__wattHero.game; g.p.x = x - 6; g.p.y = y; g.p.vx = g.p.vy = 0; g.p.inv = 2; }, [x, y]).then(() => page.waitForTimeout(250));
+  const S = await ev(() => window.__wattHero.game.level.storage);
+  const res = {};
+  await goTo(S.charge.x, S.charge.y + 2); await press('KeyE');
+  res.charge = await ev(() => window.__wattHero.game.bat.mode);
+  await page.waitForTimeout(1500);
+  res.socUp = await ev(() => window.__wattHero.game.bat.soc) > S.capacity * S.soc0;
+  await page.screenshot({ path: `${out}/${name}-1-carica.png` });
+  await goTo(S.discharge.x, S.discharge.y + 2); await press('KeyE');
+  res.discharge = await ev(() => window.__wattHero.game.bat.mode);
+  res.hud = await page.textContent('#batMode');
+  // il picco delle 18 senza batteria: scatto
+  await ev(() => { const g = window.__wattHero.game; g.bat.mode = 'idle'; g.time = g.level.storage.duration * 18 / 24; });
+  const b0 = await ev(() => window.__wattHero.game.bill); await page.waitForTimeout(400);
+  res.trips = await ev(() => window.__wattHero.game.bat.trips); res.tripCost = Math.round((await ev(() => window.__wattHero.game.bill)) - b0);
+  await page.screenshot({ path: `${out}/${name}-2-picco.png` });
+  // fine giornata: riepilogo con il grafico, poi la premiazione
+  await ev(() => { const g = window.__wattHero.game; g.time = g.level.storage.duration - 0.2; });
+  await page.waitForTimeout(800);
+  res.state = await ev(() => window.__wattHero.game.state);
+  res.chart = await page.isVisible('#end .dayChart');
+  res.nextTxt = await page.textContent('#nextBtn');
+  await page.screenshot({ path: `${out}/${name}-3-fine-giornata.png` });
+  await page.click('#nextBtn'); await page.waitForTimeout(400);
+  res.ceremony = await page.isVisible('#finale.show:not(.summary)');
+  await page.waitForTimeout(3000); await page.screenshot({ path: `${out}/${name}-4-premiazione.png` });
+  await page.click('#finSkip'); await page.waitForTimeout(300);
+  res.rows = await page.locator('.frow').count();
+  await page.screenshot({ path: `${out}/${name}-5-riepilogo.png` });
+  await page.click('#finMenu'); await page.waitForTimeout(300);
+  res.menu = await page.isVisible('#menu.show');
+  await ctx.close();
+  return res;
 }
 
 async function runTutorial(name, ctxOpts) {
@@ -324,9 +359,10 @@ const l3 = await runRoof('l3-iphone', { ...devices['iPhone 13 landscape'] });
 const l4 = await runGarage('l4-iphone', { ...devices['iPhone 13 landscape'] });
 const l5 = await runSolar('l5-iphone', { ...devices['iPhone 13 landscape'] });
 const l5pc = await runSolar('l5-pc', { viewport: { width: 1440, height: 860 } });
+const l6 = await runStorage('l6-iphone', { ...devices['iPhone 13 landscape'] });
 await browser.close(); server.close();
-console.log(JSON.stringify({ cover, tut, iphone, pc, l2, l3, l4, l5, l5pc, errors }, null, 2));
-const solarOk = [l5, l5pc].every((s) => s.yardCost >= 300 && s.yardCost < 800 /* 300 € + la bolletta che corre durante la caduta */ && s.opened === 3 && s.sunPhase && s.blockedDuringSun && s.wrongCost >= 300 && s.wrongCost < 340 && s.wrongStaysOpen && s.approved === 3 && s.fixed === 5 && s.state === 'win' && s.finale.ceremony && s.finale.summary && s.finale.rows === 5 && !!s.finale.title && s.finale.menu);
+console.log(JSON.stringify({ l6, cover, tut, iphone, pc, l2, l3, l4, l5, l5pc, errors }, null, 2));
+const solarOk = [l5, l5pc].every((s) => s.yardCost >= 300 && s.yardCost < 800 /* 300 € + la bolletta che corre durante la caduta */ && s.opened === 3 && s.sunPhase && s.blockedDuringSun && s.wrongCost >= 300 && s.wrongCost < 340 && s.wrongStaysOpen && s.approved === 3 && s.fixed === 5 && s.state === 'win' && s.nextTxt === 'Livello successivo');
 const S = tut.steps;
 const tutOk = S[0].show && S[0].hint === 'left,right' && S[1].hint === 'jump' && S[2].hint === 'act' && S[3].hint === 'thermal' && S[4].show && !S[5].show && S.slice(0, 4).every((x) => x.bill === 0) && tut.billRuns && !tut.again;
 const garageOk = l4.trip.blackout && l4.trip.cost >= 500 && l4.state === 'win' && l4.charged >= 8;
@@ -335,4 +371,4 @@ const w = l3.wire;
 const roofOk = w.opened && w.liveCost >= 300 && w.liveCost < 340 && w.wrongCost >= 300 && w.wrongCost < 340 && w.closed && l3.installed && l3.lockedBefore && l3.gear && !l3.locked && l3.reels > 0 && r.entered && r.hot0 === 3 && r.hot3 === 6 && r.irPhase0 === 'ir' && r.irPhase1 === 'ir' && r.tapPhase0 === 'tap' && r.tapPhase3 === 'tap' && r.wrongCost >= 300 && r.wrongCost < 340 && l3.state === 'win';
 const q = l2.quiz;
 const quizOk = q.opened === 3 && q.timeoutClosed && q.timeoutCost >= 200 && q.wrongStaysOpen && q.wrongCost >= 200 && q.wrongCost < 260 && q.allClosed;
-if (errors.length || iphone.state !== 'win' || pc.state !== 'win' || l2.state !== 'win' || !quizOk || !roofOk || !garageOk || !tutOk || !solarOk || !(cover.shown && cover.closed && cover.text === 'Tocca per iniziare' && cover.pick && cover.pickCount === 14 && cover.pickName === 'Luca' && cover.menu)) process.exit(1);
+if (errors.length || iphone.state !== 'win' || pc.state !== 'win' || l2.state !== 'win' || !quizOk || !roofOk || !garageOk || !tutOk || !solarOk || !(l6.charge === 'charge' && l6.socUp && l6.discharge === 'discharge' && l6.hud === 'IN SCARICA' && l6.trips >= 1 && l6.tripCost >= 500 && l6.state === 'win' && l6.chart && l6.nextTxt === 'Alla premiazione' && l6.ceremony && l6.rows === 6 && l6.menu) || !(cover.shown && cover.closed && cover.text === 'Tocca per iniziare' && cover.pick && cover.pickCount === 14 && cover.pickName === 'Luca' && cover.menu)) process.exit(1);

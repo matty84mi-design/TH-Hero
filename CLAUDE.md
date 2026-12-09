@@ -13,19 +13,19 @@ Documento di progetto: `PROGETTO.md`. Prototipo originale (riferimento, non tocc
 - `npm run balance -- 300` — giocatori simulati (principiante, medio, esperto): 300 partite per livello e bravura, risultati in `report/balance.json`
 - `npm run build && npm run pwa` — prova dell'app installabile: manifesto, service worker, gioco che parte offline
 - `npm run icons` — rigenera le icone in `public/icons/` (casco da cantiere con saetta)
-- `npm run build && npm run smoke` — prova nel browser: gioca i Livelli 1-5 fino alla fine (misuratori, inverter, rampe, tetto, turno delle ricariche, progetti con il sole, finale) e fallisce se ci sono errori in console (richiede Playwright)
+- `npm run build && npm run smoke` — prova nel browser: gioca i Livelli 1-6 fino alla fine (misuratori, inverter, rampe, tetto, turno delle ricariche, progetti con il sole, accumulo, finale) e fallisce se ci sono errori in console (richiede Playwright)
 
 ## Struttura
 - `src/main.ts` avvio, ridimensionamento, game loop · `src/game.ts` ordine di aggiornamento e camera
 - `src/input.ts` tastiera + touch · `src/physics.ts` collisioni AABB · `src/economy.ts` bolletta, classe, stelle
-- `src/entities/` player, movement (fisica pura del giocatore), bulb, panel, leak, meter (misuratori + lettura del quadro), warehouse (componenti, DPI, sbarra, bobine, pacchi), wiring (collegamenti dell'inverter), roof (memoria sul tetto), hazards (vapore, sedie, muletto, carrello, piccioni), garage (turno delle ricariche), solar (progetto con sole e ombre), plug (nemico), door, waste (bersaglio e riparazione)
+- `src/entities/` player, movement (fisica pura del giocatore), bulb, panel, leak, meter (misuratori + lettura del quadro), warehouse (componenti, DPI, sbarra, bobine, pacchi), wiring (collegamenti dell'inverter), roof (memoria sul tetto), hazards (vapore, sedie, muletto, carrello, piccioni), garage (turno delle ricariche), solar (progetto con sole e ombre), storage (giornata con l'accumulo, Livello 6), plug (nemico), door, waste (bersaglio e riparazione)
 - `src/dev/reachability.ts` esplora un livello con la fisica vera: lo usa il test dei salti · `src/dev/traps.ts` trova i punti senza ritorno
 - `src/dev/sim/` giocatori simulati: `nav.ts` mappa dei movimenti, `bot.ts` bot che gioca solo con i tasti · `src/dev/fakeDom.ts` browser finto per far girare la logica in Node
 - `src/entities/tutorial.ts` + `src/ui/coach.ts` tutorial del Livello 1 (prima partita; bolletta ferma)
 - `src/characters.ts` i 14 colleghi (aspetto, punto di forza, frasi) e il disegno SVG · `src/perks.ts` effetti dei punti di forza · `src/entities/help.ts` chiama un collega · `src/entities/cast.ts` cameo e bottiglie di Tisi · `src/ui/pick.ts` scelta del PM · `src/render/portraits.ts` SVG → immagini per il canvas
-- `src/render/` world, sprites, lighting, thermal, warehouse, garage, rooftops, hazards, atmos (luce e profondità), draw · `src/ui/` cover (copertina), hud, island, modals, messages, icons, solar, finale (premiazione e riepilogo) · `src/finale.ts` calcoli del riepilogo
+- `src/render/` world, sprites, lighting, thermal, warehouse, garage, rooftops, hazards, atmos (luce e profondità), storage, cast, draw · `src/ui/` cover (copertina), hud, island, modals, messages, icons, solar, finale (premiazione e riepilogo) · `src/finale.ts` calcoli del riepilogo
 - `public/` manifesto, service worker (`sw.js`, aggiorna `CACHE` se cambi la logica) e icone: solo nella build normale, non nella "single"
-- `src/levels/level-N.json` dati del livello (`theme`: factory | office | warehouse | garage | rooftops). Aggiungere un livello = aggiungere un JSON e registrarlo in `src/level.ts`
+- `src/levels/level-N.json` dati del livello (`theme`: factory | office | warehouse | garage | rooftops). Aggiungere un livello = aggiungere un JSON e registrarlo in `src/level.ts`. Livelli senza porta (`noDoor`): `timed` (ricariche) e `storage` (accumulo)
 - Dopo ogni modifica a un livello: `npm test` (il controllo dei salti dice cosa non si raggiunge)
 
 ## Regole

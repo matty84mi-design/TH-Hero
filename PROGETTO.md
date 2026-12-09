@@ -339,3 +339,19 @@ Dopo la copertina, la prima volta si sceglie il PM (si cambia dal menu, tasto ac
 - I record salvano con quale collega sono stati fatti.
 
 Bot (medio, 30 partite per livello): Mary e Luca abbassano la bolletta in tutti i livelli (Luca nel Livello 4: 11.036 € invece di 15.536 €). Occhio termico, Analista e Memoria non si vedono nei bot (loro non sono limitati da batteria, tempo di lettura e memoria): il vantaggio è per le persone. Marco nei bot va un po' peggio perché il bot calcola i salti con la spinta normale: non è un difetto del personaggio.
+
+## Livello 6 · Picco & Figli S.r.l. · Accumulo (v1.1, 9 dic 2026)
+
+Una giornata in 2 minuti (1 secondo = 12 minuti) in uno stabilimento con un accumulo da 600 kWh / 150 kW. Leva **CARICA** a sinistra, leva **SCARICA** a destra (circa 770 unità tra le due, con spine, muletto e casse in mezzo); tirare di nuovo la stessa leva mette la batteria a riposo.
+
+| Regola | Numeri |
+| --- | --- |
+| Prezzo | ora per ora: ~50 €/MWh di notte, 40 a mezzogiorno (sole), 250 alle 18 |
+| Carico | 160-460 kW; picchi alle 8 (420) e alle 17-20 (forno: 450-460) |
+| Contratto | 400 kW: se la rete lo supera, scatto = +500 € e 3 s di tregua |
+| Bolletta | energia presa dalla rete × prezzo dell'ora × 14 (la giornata vale un mese) |
+| Classe | si parte in A, ogni scatto fa scendere di una |
+| Vittoria | arrivare a mezzanotte sotto il budget; stelle dalla bolletta |
+
+Calibrazione (simulazione e bot, 10-30 partite): senza toccare le leve 15.118 € (si perde), piano perfetto senza spostamenti 9.771 €, esperto ~11.100 €, medio ~12.100 €, principiante ~13.400 €. Budget 15.000 €, 3 stelle sotto 11.400 €, 2 sotto 12.800 €. Il trucco da imparare: dopo aver caricato, andare alla leva SCARICA prima dei picchi.
+A fine giornata il riepilogo mostra il grafico: carico senza batteria, potenza presa dalla rete, prezzo, limite e ore di carica/scarica. Il Livello 6 è l'ultimo: dal riepilogo il tasto "Alla premiazione" porta al finale.

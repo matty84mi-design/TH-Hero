@@ -10,6 +10,7 @@ import { drawGarage, drawTickets } from './garage';
 import { drawSite } from './rooftops';
 import { drawHazards2 } from './hazards';
 import { drawCast } from './cast';
+import { drawStorage } from './storage';
 import { drawAtmosBack, drawAtmosLight, drawLightPools, drawVignette } from './atmos';
 import { drawConveyor, drawDpi, drawHazards, drawInverterSite, drawRamps } from './warehouse';
 
@@ -31,10 +32,11 @@ export function draw(s: Surface, g: Game, vp: Viewport, showPrompt: boolean) {
   drawPipes(ctx, g, vp);
   const office = g.level.theme === 'office';
   for (const b of g.bulbs) if (b.x > cx - 20 && b.x < cx + vp.viewW + 20) drawBulb(ctx, b, office);
-  if (!g.level.timed) drawDoor(ctx, g, vp, allFixed(g) || (!!g.level.roof && g.dpi.every((d) => d.got)));
+  if (!g.level.timed && !g.level.storage) drawDoor(ctx, g, vp, allFixed(g) || (!!g.level.roof && g.dpi.every((d) => d.got)));
   for (const q of g.panels) if (q.x > cx - 30 && q.x < cx + vp.viewW + 30) drawPanel(ctx, q, g.time);
   for (const m of g.meters) if (m.x > cx - 30 && m.x < cx + vp.viewW + 30) drawMeter(ctx, m, g.time);
   drawSolids(ctx, g, vp);
+  drawStorage(ctx, g);
   for (const o of g.sites) if (o.x > cx - 30 && o.x < cx + vp.viewW + 30) drawSite(ctx, o, g.time);
   if (g.ramps.length) { drawRamps(ctx, g); drawConveyor(ctx, g); if (g.comps.length) drawInverterSite(ctx, g); else drawDpi(ctx, g); drawHazards(ctx, g); }
   for (const e of g.enemies) if (!e.dead && e.x > cx - 20 && e.x < cx + vp.viewW + 20) drawPlug(ctx, e, g.time);

@@ -20,6 +20,7 @@ import { updateSolar } from './entities/solar';
 import { updateHazards } from './entities/hazards';
 import { updateHelp } from './entities/help';
 import { updateCast } from './entities/cast';
+import { updateStorage } from './entities/storage';
 import { updateFx } from './fx';
 import { billPaused, updateTutorial } from './entities/tutorial';
 
@@ -90,7 +91,9 @@ export function update(g: Game, dt: number, vp: Viewport, on: { win: () => void;
   updateEnemies(g, dt);
   updateHazards(g, dt);
   updateCast(g);
-  if (g.level.timed) {
+  if (g.level.storage) {
+    if (updateStorage(g, dt) === 'win') { on.win(); return; }
+  } else if (g.level.timed) {
     const r = updateGarage(g, dt);
     if (r === 'win') { on.win(); return; }
     if (r === 'lose') { on.lose(); return; }

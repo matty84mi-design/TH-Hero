@@ -10,7 +10,7 @@ describe('salti fattibili', () => {
       const r = analyzeLevel(L);
       const elenco = r.unreachable.map((s) => `${s.kind} #${s.index + 1} (x ${s.x}, y ${s.y})`).join(', ');
       expect(elenco, `irraggiungibili: ${elenco}`).toBe('');
-      if (!L.timed) expect(r.doorReachable, 'porta della Direzione irraggiungibile').toBe(true);
+      if (!L.timed && !L.storage) expect(r.doorReachable, 'porta della Direzione irraggiungibile').toBe(true);
     }, 60000);
   }
 });

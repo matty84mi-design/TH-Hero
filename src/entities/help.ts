@@ -13,6 +13,7 @@ import { TXT } from '../ui/messages';
 export function usefulForces(g: Game): Force[] {
   const L = g.level, out: Force[] = [];
   if (L.timed) out.push('mobilita', 'velocista');
+  if (L.storage) out.push('negoziatore', 'velocista', 'sicurezza');
   if (L.meters.length) out.push('analista');
   if (L.roof || L.solar) out.push('memoria');
   if (L.panels.some((p) => p.hot)) out.push('termico');

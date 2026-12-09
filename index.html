@@ -20,13 +20,14 @@
 <div id="app">
   <aside id="bandL" class="band">
     <div class="hudTop">
-      <div class="clsRow"><div id="cls" class="cls">G</div><div class="timerBox" id="timerBox"><span class="lbl">TURNO</span><span id="timer" class="num">2:00</span></div></div>
+      <div class="clsRow"><div id="cls" class="cls">G</div><div class="timerBox" id="timerBox"><span class="lbl" id="timerLbl">TURNO</span><span id="timer" class="num">2:00</span></div></div>
       <div class="billBox">
         <span class="lbl">BOLLETTA</span>
         <span id="bill" class="num">€ 0</span>
         <div class="bar"><i id="budgetBar"></i></div>
         <span id="budgetTxt" class="sub">budget</span>
       </div>
+      <div class="priceBox" id="priceBox"><span class="lbl">PREZZO</span><span class="num"><b id="priceNow">0</b> €/MWh</span><svg id="priceSpark" viewBox="0 0 100 26" preserveAspectRatio="none" aria-hidden="true"></svg></div>
       <div class="powBox" id="powBox"><span class="lbl">POTENZA</span><span class="num pow"><b id="powNow">0</b> / <span id="powMax">50</span> kW</span><div class="bar pbar"><i id="powBar"></i></div></div>
     </div>
     <div class="ctrl touchOnly">
@@ -96,6 +97,7 @@
       <div class="cnt" id="cI" style="--c:#FFD23A"><i data-icon="inverter" data-size="16"></i><span>0/4</span></div>
       <div class="cnt dpi" id="cD"><div class="dpiTop"><b>DPI</b><span>0/5</span></div><div class="dpiIc"><i data-k="casco" data-icon="helmet" data-size="13" data-stroke="2.4"></i><i data-k="imbracatura" data-icon="harness" data-size="13" data-stroke="2.4"></i><i data-k="guanti" data-icon="glove" data-size="13" data-stroke="2.4"></i><i data-k="scarpe" data-icon="boot" data-size="13" data-stroke="2.4"></i><i data-k="giacca" data-icon="jacket" data-size="13" data-stroke="2.4"></i></div></div>
       <div class="cnt" id="cR" style="--c:#FFD23A"><i data-icon="panel" data-size="16"></i><span>0/4</span></div>
+      <div class="cnt bat" id="cBat"><div class="batTop"><b>BATTERIA</b><span id="batPct">0%</span></div><div class="batBar"><i id="batFill"></i></div><span id="batMode" class="batMode"></span></div>
       <div class="cnt" id="cS" style="--c:#FFD23A"><i data-icon="sun" data-size="16"></i><span>0/3</span></div>
     </div>
     <div class="ctrl touchOnly right">
@@ -153,7 +155,7 @@
   <div id="coverArt"></div>
   <p class="coverClaim" id="coverClaim"></p>
   <div class="coverGo"><span class="onTouch" id="coverTap"></span><span class="onDesk" id="coverKey"></span></div>
-  <span class="coverVer">v1.0</span>
+  <span class="coverVer">v1.1</span>
 </div>
 <div class="modal" id="pick" role="dialog" aria-labelledby="pickTitle">
   <div class="pickWrap">

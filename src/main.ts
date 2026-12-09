@@ -10,7 +10,7 @@ import { hideModals, renderMenu, showLose, showModal, showWin } from './ui/modal
 import { bindQuiz, hideQuiz } from './ui/quiz';
 import { bindRoof, hideRoof } from './ui/roof';
 import { bindSolar, hideSolar } from './ui/solar';
-import { bindFinale, hideFinale } from './ui/finale';
+import { bindFinale, hideFinale, showFinale } from './ui/finale';
 import { initCover } from './ui/cover';
 import { bindPick, hidePick, pickOpen, renderWho, showPick } from './ui/pick';
 import { bindHelp, hideHelp, showHelp } from './ui/help';
@@ -76,7 +76,7 @@ function start(i = cur) {
   hideQuiz(); hideRoof(); hideSolar(); hideWiring(); hideCoach(); hideHelp(); resetHud(g); updateHud(g); hideModals();
   followCamera(g, 0, vp, true);
   if (cur === 0 && !tutorialDone()) { startTutorial(g); return; }
-  toast('start', g.level.theme === 'office' ? TXT.startOffice : g.level.theme === 'warehouse' ? (g.comps.length ? TXT.startInverter : TXT.startWarehouse) : g.level.timed ? TXT.startGarage : g.level.theme === 'rooftops' ? TXT.startRooftops : TXT.start);
+  toast('start', g.level.theme === 'office' ? TXT.startOffice : g.level.theme === 'warehouse' ? (g.comps.length ? TXT.startInverter : TXT.startWarehouse) : g.level.storage ? TXT.startStorage : g.level.timed ? TXT.startGarage : g.level.theme === 'rooftops' ? TXT.startRooftops : TXT.start);
 }
 function win() { g.state = 'win'; sfx.win(); silenceHiss(); showWin(g, cur + 1 < LEVELS.length); }
 function lose() { g.state = 'lose'; sfx.lose(); silenceHiss(); showLose(g); }
@@ -96,7 +96,7 @@ document.documentElement.classList.add(isTouch() ? 'touch' : 'desk');
 hydrateIcons();
 
 $('startBtn').onclick = () => start(); $('againBtn').onclick = () => start(); $('restartBtn').onclick = () => start();
-$('nextBtn').onclick = () => start(cur + 1);
+$('nextBtn').onclick = () => { if (cur + 1 < LEVELS.length) start(cur + 1); else { hideModals(); showFinale(); } };
 $('endMenuBtn').onclick = toMenu; $('pauseMenuBtn').onclick = toMenu;
 bindWiring({ iso: () => { if (g.state === 'play') toggleIso(g); }, cable: (i) => { if (g.state === 'play') selectCable(g, i); }, term: (i) => { if (g.state === 'play') selectTerminal(g, i); } });
 bindCoach(() => endTutorial(g));

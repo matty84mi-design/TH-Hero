@@ -4,6 +4,18 @@ export type Theme = 'factory' | 'office' | 'warehouse' | 'garage' | 'rooftops';
 /** Livello a tempo con ricariche (Livello 4). */
 export interface TimedData { duration: number; limit: number; goal: number; target: number; blackout: number; blackoutCost: number; missCost: number; rate: number }
 export interface SpotData { x: number; y: number; kw: number }
+/** Livello 6: giornata con accumulo. Prezzi €/MWh e carico kW ora per ora (24 valori). */
+export interface StorageData {
+  duration: number; capacity: number; power: number; efficiency: number; soc0: number; limit: number; tripCost: number; tripCooldown: number;
+  /** € in bolletta per ogni € reale di energia (la giornata vale un mese di bollette). */
+  scale: number;
+  prices: number[]; load: number[];
+  charge: { x: number; y: number }; discharge: { x: number; y: number }; container: { x: number; y: number; w: number; h: number };
+  furnace?: { x: number; y: number; from: number; to: number };
+}
+export type BatMode = 'idle' | 'charge' | 'discharge';
+/** Stato della giornata: soc in kWh, potenza dalla rete, scatti, campioni ora per ora per il grafico finale. */
+export interface Storage { mode: BatMode; soc: number; grid: number; trips: number; tripCd: number; hourly: { price: number; load: number; grid: number; mode: BatMode }[] }
 export interface CarData { t: number; battery: number; stay: number; color: string }
 
 /** Rampa inclinata, attraversabile da sotto. `gate` = chiusa finché non hai tutti i DPI. */
@@ -66,6 +78,7 @@ export interface LevelData {
   /** Tetto: mini-gioco di memoria con la termografia. La porta del livello porta qui. */
   roof?: RoofData;
   timed?: TimedData;
+  storage?: StorageData;
   /** Livello 5: tetti da progettare (sole e ombre). */
   solar?: SolarSiteData[];
   /** Colleghi in cameo: posizione e chi preferire (il primo che non è il giocatore). */
@@ -163,6 +176,8 @@ export interface Game {
   bottle: boolean;
   /** Progetto con il sole aperto (Livello 5), altrimenti null. */
   solar: Solar | null;
+  /** Livello 6: accumulo, altrimenti null. */
+  bat: Storage | null;
   comps: Comp[];
   wire: Wire | null;
   installed: boolean;

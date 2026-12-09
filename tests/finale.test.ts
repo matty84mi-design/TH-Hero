@@ -16,10 +16,11 @@ describe('finale', () => {
       3: { bill: 14000, time: 200, stars: 3, stomps: 2, enemies: 2 }, 4: { bill: 11000, time: 120, stars: 3, stomps: 1, enemies: 1, charged: 10, cars: 10 },
       5: { bill: 10000, time: 100, stars: 2, stomps: 7, enemies: 7 },
     };
-    const f = buildFinale(LEVELS, (id) => rec[id] ?? null);
+    const F5 = LEVELS.slice(0, 5); // i record dell'esempio coprono i primi 5 livelli
+    const f = buildFinale(F5, (id) => rec[id] ?? null);
     expect(f.stars).toBe(13); expect(f.title).toBe('PM dell\'anno');
     expect(f.bills).toBe(48000);
-    expect(f.saved).toBe(LEVELS.reduce((a, L) => a + L.budget, 0) - 48000);
+    expect(f.saved).toBe(F5.reduce((a, L) => a + L.budget, 0) - 48000);
     expect([f.stomps, f.enemies]).toEqual([23, 25]);
     expect(f.rows[3].result).toBe('10/10 auto');
     expect(f.hint).toBe('Mancano 2 stelle per «Leggenda dell\'efficienza». I livelli 2 e 5 ti aspettano.');

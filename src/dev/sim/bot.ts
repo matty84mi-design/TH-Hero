@@ -98,7 +98,8 @@ function run(L: LevelData, skill: Skill, seed: number, R: () => number, cap: num
     sites: g.sites.map((o) => add({ kind: 'reach', x: o.x, y: o.y + 8, dx: 22, dy: 30 })),
     comps: g.comps.map((c) => add({ kind: 'box', box: { x: c.x - 6, y: c.y - 7, w: 12, h: 14 } })),
     install: L.install ? add({ kind: 'reach', x: L.install.x + 15, y: L.install.y + 18, dx: 22, dy: 30 }) : -1,
-    door: L.timed ? -1 : add({ kind: 'box', box: L.door }),
+    door: L.timed || L.storage ? -1 : add({ kind: 'box', box: L.door }),
+    levers: L.storage ? [add({ kind: 'reach', x: L.storage.charge.x, y: L.storage.charge.y + 10, dx: 22, dy: 30 }), add({ kind: 'reach', x: L.storage.discharge.x, y: L.storage.discharge.y + 10, dx: 22, dy: 30 })] : [],
     spots: g.spots.map((s) => add({ kind: 'reach', x: s.x, y: s.y - 10, dx: 26, dy: 22 })),
   };
   const navFor = (locked: boolean) => {
@@ -115,7 +116,7 @@ function run(L: LevelData, skill: Skill, seed: number, R: () => number, cap: num
   // scoperta del livello: un bersaglio è "noto" dopo che è passato sullo schermo (±100 unità in orizzontale, ±80 in verticale)
   const known = new Set<number>(), center = (t: Target) => (t.kind === 'box' ? { x: t.box.x + t.box.w / 2, y: t.box.y + t.box.h / 2 } : { x: t.x, y: t.y });
   const look = () => targets.forEach((t, i) => { const c = center(t); if (Math.abs(c.x - g.p.x) < 100 && Math.abs(c.y - g.p.y) < 80) known.add(i); });
-  if (L.timed) targets.forEach((_, i) => known.add(i)); // il parcheggio si vede tutto e le auto sono annunciate
+  if (L.timed || L.storage) targets.forEach((_, i) => known.add(i)); // il parcheggio si vede tutto e le auto sono annunciate
   let thinking = 0;
   const decoys = new Set(g.panels.map((q, i) => (!q.hot && R() < skill.decoy ? i : -1)).filter((i) => i >= 0));
   const visitedDecoy = new Set<number>();
@@ -158,9 +159,25 @@ function run(L: LevelData, skill: Skill, seed: number, R: () => number, cap: num
       g.comps.forEach((c, i) => { if (!c.got) out.push({ t: T.comps[i], act: 'none', label: 'componente' }); });
       if (!out.length && !g.installed) out.push({ t: T.install, act: 'act', label: 'quadro inverter' });
     }
+    if (L.storage) return storageGoals();
     if (L.timed) return garageGoals();
     if (!out.length && T.door >= 0) out.push({ t: T.door, act: 'none', label: L.roof ? 'tetto' : 'porta' });
     return out;
+  }
+
+  /** Livello 6: quale leva tirare, secondo la bravura (l'esperto anticipa i picchi, il principiante reagisce tardi). */
+  function storageGoals(): Goal[] {
+    const S = L.storage!, b = g.bat!, h = (g.time / S.duration) * 24;
+    const lead = skill.name === 'esperto' ? 1.8 : skill.name === 'medio' ? 1.0 : 0.2; // ore di anticipo (negativo = ritardo)
+    const hh = h + lead;
+    let want: 'charge' | 'discharge' | 'idle' = 'idle';
+    if (hh < 5.5 || (hh >= 10.6 && hh < 14.8)) want = 'charge';
+    if ((hh >= 7.4 && hh < 9.7) || (hh >= 16.5 && hh < 20.5)) want = 'discharge';
+    if (skill.name === 'principiante' && hh >= 7 && hh < 12) want = 'idle'; // il picco del mattino non lo vede
+    if (want === 'charge' && b.soc > S.capacity * 0.97) want = 'idle';
+    if (want === 'discharge' && b.soc < 5) want = 'idle';
+    if (want === 'idle' || b.mode === want) return [];
+    return [{ t: T.levers[want === 'charge' ? 0 : 1], act: 'act', label: want === 'charge' ? 'leva carica' : 'leva scarica' }];
   }
 
   /** Livello 4: cosa fare con le auto, secondo la strategia. */
