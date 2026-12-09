@@ -355,3 +355,7 @@ Una giornata in 2 minuti (1 secondo = 12 minuti) in uno stabilimento con un accu
 
 Calibrazione (simulazione e bot, 10-30 partite): senza toccare le leve 15.118 € (si perde), piano perfetto senza spostamenti 9.771 €, esperto ~11.100 €, medio ~12.100 €, principiante ~13.400 €. Budget 15.000 €, 3 stelle sotto 11.400 €, 2 sotto 12.800 €. Il trucco da imparare: dopo aver caricato, andare alla leva SCARICA prima dei picchi.
 A fine giornata il riepilogo mostra il grafico: carico senza batteria, potenza presa dalla rete, prezzo, limite e ore di carica/scarica. Il Livello 6 è l'ultimo: dal riepilogo il tasto "Alla premiazione" porta al finale.
+
+## Livelli tutti aperti (fase di prova, 9 dic 2026)
+
+Per i test tutti i 6 livelli si giocano in qualunque ordine: `ALL_OPEN = true` in `src/storage.ts`. Lo sblocco in sequenza continua a essere salvato: rimettendo `false` torna a funzionare come prima.

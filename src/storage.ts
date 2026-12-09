@@ -11,6 +11,10 @@ function write(k: string, v: unknown) { try { localStorage.setItem(k, JSON.strin
 export const getBest = (level: number) => read<Best | null>(bestKey(level), null);
 export const setBest = (level: number, b: Best) => write(bestKey(level), b);
 /** Numero del livello più alto sbloccato (almeno 1). */
+/** Fase di prova: tutti i livelli aperti, in qualunque ordine. Rimettere false per lo sblocco in sequenza. */
+export const ALL_OPEN = true;
+/** Il livello si può giocare? (con ALL_OPEN sempre; altrimenti solo fino all'ultimo sbloccato) */
+export const levelOpen = (id: number) => ALL_OPEN || id <= getUnlocked();
 export const getUnlocked = () => Math.max(1, Number(read<number>(UNLOCK, 1)) || 1);
 const CHAR = 'wattHeroChar', BOTTLES = 'wattHeroBottles';
 /** Collega scelto (id) o null se non ancora scelto. */

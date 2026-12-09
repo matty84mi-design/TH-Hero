@@ -1,6 +1,6 @@
 import type { Game, LevelData } from '../types';
 import { catNames, counts, starsFor, totals, type Counts } from '../economy';
-import { getBest, getUnlocked, setBest, tutorialDone as getTutorialDone, unlock } from '../storage';
+import { getBest, levelOpen, setBest, tutorialDone as getTutorialDone, unlock } from '../storage';
 import { $, euro, fmtTime, num } from '../util';
 import { icon } from './icons';
 import { charById } from '../characters';
@@ -52,14 +52,14 @@ function missions(L: LevelData) {
 
 /** Riempie il menu per il livello scelto e i bottoni dei livelli. */
 export function renderMenu(levels: LevelData[], current: number, choose: (i: number) => void) {
-  const L = levels[current], unlocked = getUnlocked();
+  const L = levels[current];
   $('lvlName').textContent = `Livello ${L.id} · ${L.name}`;
   $('lvlMotto').textContent = L.motto;
   $('lvlBudget').textContent = num(L.budget) + ' €';
   $('lvlCount').textContent = `LIVELLO ${L.id} DI ${levels.length}`;
   missions(L);
   $('levels').innerHTML = levels.map((l, i) => {
-    const locked = l.id > unlocked;
+    const locked = !levelOpen(l.id);
     return `<button type="button" class="lvl${i === current ? ' on' : ''}" data-i="${i}" ${locked ? 'disabled' : ''} aria-pressed="${i === current}">${locked ? icon('lock', 14) : ''}<span>Livello ${l.id}</span></button>`;
   }).join('');
   $('levels').querySelectorAll<HTMLButtonElement>('button[data-i]').forEach((b) => (b.onclick = () => choose(Number(b.dataset.i))));
