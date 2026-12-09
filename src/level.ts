@@ -7,7 +7,7 @@ import type { Game, LevelData, Solid } from './types';
 
 export const LEVELS: LevelData[] = [level1 as LevelData, level2 as LevelData, level3 as unknown as LevelData, level4 as unknown as LevelData, level5 as unknown as LevelData];
 
-export function createGame(L: LevelData): Game {
+export function createGame(L: LevelData, char: string | null = null): Game {
   const solids: Solid[] = [{ x: 0, y: 0, w: L.width, h: 16 }];
   L.grounds.forEach(({ from, to }) => solids.push({ x: from, y: L.ground, w: to - from, h: 40, t: 'ground' }));
   const hasGate = !!L.ramps?.some((r) => r.gate) && !!(L.dpi?.length || L.components?.length);
@@ -31,7 +31,7 @@ export function createGame(L: LevelData): Game {
     reels: [], reelT: 1.5,
     boxes: (L.boxes ?? []).map((s) => ({ s, cycle: -1, landed: false })),
     roof: null, roofDone: 0,
-    sites: (L.solar ?? []).map((data) => ({ x: data.x, y: data.y, data, done: false })), solar: null, hits: 0, gateCd: 0, allDoneAt: 0, tut: null,
+    sites: (L.solar ?? []).map((data) => ({ x: data.x, y: data.y, data, done: false })), solar: null, char, help: null, helpUsed: false, helpOpen: false, bottle: false, hits: 0, gateCd: 0, allDoneAt: 0, tut: null,
     comps: (L.components ?? []).map((c) => ({ ...c, got: false })), wire: null, installed: false,
     spots: (L.spots ?? []).map((s) => ({ ...s, car: -1, plugged: false })),
     cars: (L.cars ?? []).map((data) => ({ data, state: 'wait', spot: -1, battery: data.battery, left: data.stay, anim: 0, animT: 1, ok: false })),

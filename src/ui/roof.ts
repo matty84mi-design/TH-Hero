@@ -31,7 +31,7 @@ export function renderRoof(g: Game) {
   $('roofIR').style.display = 'none';
   const cells: string[] = [];
   for (let i = 0; i < n; i++) {
-    const hot = ir && r.hot.includes(i), found = r.found.includes(i), wrong = r.wrong.includes(i);
+    const hot = (ir || (r.phase === 'tap' && (r.ghost ?? 0) > 0)) && r.hot.includes(i), found = r.found.includes(i), wrong = r.wrong.includes(i);
     const cls = found ? 'found' : wrong ? 'wrong' : hot ? 'hot' : '';
     const lab = found ? 'riparato' : wrong ? 'sano' : '';
     cells.push(`<button type="button" class="rp ${cls}" data-i="${i}" aria-label="Pannello ${i + 1}${lab ? ' ' + lab : ''}" ${r.phase !== 'tap' ? 'tabindex="-1"' : ''}>${found ? icon('check', 22, 3) : wrong ? icon('x', 20, 3) : ''}</button>`);

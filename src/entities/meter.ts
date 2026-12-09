@@ -7,6 +7,7 @@ import { MSG, TXT } from '../ui/messages';
 import { hideQuiz, renderQuiz, setQuizTimer } from '../ui/quiz';
 import { pick } from '../util';
 import { fixOne } from './waste';
+import { quizTime } from '../perks';
 
 /** Secondi per scegliere il circuito e costo di un errore (anche a tempo scaduto). */
 export const QUIZ_TIME = 10, WRONG_COST = 200;
@@ -15,7 +16,8 @@ const kw = (v: number) => v.toLocaleString('it-IT', { minimumFractionDigits: 1, 
 
 /** Apre la lettura del quadro. Il giocatore e le spine vampire si fermano, la bolletta no. */
 export function openQuiz(g: Game, m: Meter) {
-  g.quiz = { m, sel: 0, t: QUIZ_TIME, wrong: [] };
+  const t = quizTime(g, QUIZ_TIME);
+  g.quiz = { m, sel: 0, t, max: t, wrong: [] };
   clearHeld(); sfx.cam();
   renderQuiz(g.quiz);
 }
@@ -61,7 +63,7 @@ export function updateQuiz(g: Game, dt: number) {
     toast('timeout', TXT.quizTimeout);
     return;
   }
-  setQuizTimer(q.t / QUIZ_TIME);
+  setQuizTimer(q.t / q.max);
 }
 
 export function closeQuiz(g: Game) { g.quiz = null; hideQuiz(); }

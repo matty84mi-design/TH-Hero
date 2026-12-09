@@ -1,5 +1,6 @@
 import { LEVELS } from '../level';
-import { getBest } from '../storage';
+import { getBest, getBottles, getChar } from '../storage';
+import { charById, fullSvg } from '../characters';
 import { buildFinale } from '../finale';
 import { sfx } from '../audio';
 import { $, num } from '../util';
@@ -56,7 +57,7 @@ export function showFinale() {
     <rect x="250" y="236" width="352" height="20" rx="4" fill="#3A2A4A"/><rect x="250" y="236" width="352" height="4" fill="#5A4470"/>
     <rect x="386" y="196" width="80" height="42" rx="4" fill="#E8D7A0"/><text x="426" y="223" text-anchor="middle" font-family="Fredoka, system-ui" font-weight="700" font-size="20" fill="#7A5A18">1</text>
     <rect x="306" y="214" width="76" height="24" rx="4" fill="#C9CFDA"/><rect x="470" y="220" width="76" height="18" rx="4" fill="#C9A06A"/>
-    <g transform="translate(426 196) scale(1.55)"><g class="finHero">${HERO}</g></g>
+    <g transform="translate(426 196) scale(1.55)"><g class="finHero" transform="translate(-18 -62)">${fullSvg(charById(getChar()))}</g></g>
     <g transform="translate(461 130)">${TROPHY}</g>
     <g class="finBanner"><rect x="276" y="52" width="300" height="44" rx="22" fill="#FFD23A"/><text x="426" y="81" text-anchor="middle" font-family="Fredoka, system-ui" font-weight="700" font-size="22" fill="#1A1A1A">${f.title.toUpperCase()}</text></g>
     <path class="finCurL" d="M0 0H430Q410 200 380 393H0Z" fill="url(#finCur)"/><path class="finCurR" d="M852 0H422Q442 200 472 393H852Z" fill="url(#finCur)"/>
@@ -78,7 +79,8 @@ export function showSummary() {
   $('finLine').textContent = f.line;
   $('finTiles').innerHTML = `<div><b>${num(f.bills)} €</b><span>bollette totali</span></div>
     <div class="ok"><b>${num(f.saved)} €</b><span>risparmiati sul budget</span></div>
-    <div><b>${f.stomps === null ? '—' : `${f.stomps}/${f.enemies}`}</b><span>spine vampire staccate</span></div>`;
+    <div><b>${f.stomps === null ? '—' : `${f.stomps}/${f.enemies}`}</b><span>spine vampire staccate</span></div>
+    <div><b>${getBottles().length}/${LEVELS.length}</b><span>bottiglie di Tisi</span></div>`;
   $('finRows').innerHTML = f.rows.map((r) => `<div class="frow${r.done ? '' : ' no'}"><b>${r.id}</b><span>${r.name}</span>
     <span class="fst" aria-label="${r.stars} stelle su 3">${[0, 1, 2].map((i) => `<i class="${i < r.stars ? 'on' : ''}">${icon('star', 13, 1.8)}</i>`).join('')}</span><span class="fres">${r.result}</span></div>`).join('');
   $('finHint').textContent = f.hint;

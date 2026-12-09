@@ -1,3 +1,4 @@
+import { hitCost, smashes } from '../perks';
 import type { Game } from '../types';
 import { overlap } from '../physics';
 import { sfx } from '../audio';
@@ -25,13 +26,15 @@ export function updateEnemies(g: Game, dt: number) {
     }
     const eb = { x: e.x, y: e.y - e.hy, w: PLUG_W, h: PLUG_H };
     if (!overlap(p, eb)) continue;
-    if (p.vy > 40 && p.y + p.h - eb.y < 10) {
-      e.dead = true; g.stomps++; p.vy = -270; sfx.stomp();
+    if (smashes(g) || (p.vy > 40 && p.y + p.h - eb.y < 10)) {
+      const boss = smashes(g) && !(p.vy > 40 && p.y + p.h - eb.y < 10);
+      e.dead = true; g.stomps++; if (!boss) p.vy = -270; sfx.stomp();
       burst(g, e.x + 7, e.y + 6, '#e6e9f2', 18); floatText(g, e.x + 7, e.y - 6, '−50 W', '#c8d2ea');
       toast('stomp', pick(MSG.stomp));
     } else if (p.inv <= 0) {
-      g.bill += 300; p.inv = 1.3; p.vx = (p.x < e.x ? -1 : 1) * 170; p.vy = -190; sfx.hurt();
-      floatText(g, p.x + 6, p.y - 6, '+300 €', '#ff6b6b'); toast('bite', TXT.bite);
+      const cost = hitCost(g, 300);
+      g.bill += cost; p.inv = 1.3; p.vx = (p.x < e.x ? -1 : 1) * 170; p.vy = -190; sfx.hurt();
+      floatText(g, p.x + 6, p.y - 6, `+${cost} €`, '#ff6b6b'); toast('bite', TXT.bite(cost));
     }
   }
 }

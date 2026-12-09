@@ -6,6 +6,7 @@ import { pick } from '../util';
 import { MSG, TXT } from '../ui/messages';
 import { hideRoof, renderRoof } from '../ui/roof';
 import { fixOne } from './waste';
+import { ghostTime } from '../perks';
 
 // Tetto: mini-gioco di memoria. A inizio manche la termocamera si accende da sola per N secondi, poi tocchi i pannelli guasti.
 
@@ -60,8 +61,10 @@ export function updateRoof(g: Game, dt: number): boolean {
     if (r.t <= 0) startIR(g);
   } else if (r.phase === 'ir') {
     const before = Math.ceil(r.t); r.t -= dt;
-    if (r.t <= 0) { r.phase = 'tap'; sfx.cam(); renderRoof(g); }
+    if (r.t <= 0) { r.phase = 'tap'; r.ghost = ghostTime(g); sfx.cam(); renderRoof(g); }
     else if (Math.ceil(r.t) !== before) renderRoof(g);
+  } else if (r.phase === 'tap' && r.ghost && r.ghost > 0) {
+    r.ghost -= dt; if (r.ghost <= 0) renderRoof(g);
   } else if (r.phase === 'next') {
     r.t -= dt;
     if (r.t <= 0) {

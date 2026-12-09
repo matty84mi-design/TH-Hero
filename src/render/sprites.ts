@@ -1,4 +1,6 @@
 import type { Bulb, Enemy, Game, Meter, Panel } from '../types';
+import { charById, skinOf } from '../characters';
+import { headImage } from './portraits';
 import { circle, rect, rr, type Ctx } from './shapes';
 
 // Disegni vettoriali dal mockup. Le coordinate "arte" sono in pixel del mockup (1 unità di mondo = 3 px).
@@ -6,28 +8,40 @@ import { circle, rect, rr, type Ctx } from './shapes';
 const BOLT = new Path2D('M22 12l-6 10h5l-3 9 8-12h-5l3-7z');
 const WRENCH = new Path2D('M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17l3 3 5.3-5.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z');
 
-/** Il PM del Technical Hub: casco bianco, giacca tecnica, tablet. Box arte 36×62, piedi a y=62. */
+/** Scurisce un colore #rrggbb (per il braccio dietro). */
+function shade(hex: string, k = 0.78) {
+  const n = parseInt(hex.slice(1), 16), f = (v: number) => Math.round(v * k);
+  return '#' + [(n >> 16) & 255, (n >> 8) & 255, n & 255].map((v) => f(v).toString(16).padStart(2, '0')).join('');
+}
+
+/** Il PM di Technical Hub: casco bianco, giacca tecnica, tablet. Box arte 36×62, piedi a y=62. */
 export function drawPlayer(ctx: Ctx, g: Game) {
   const p = g.p;
   if (p.inv > 0 && Math.floor(g.time * 20) % 2) return;
   const run = p.onGround && Math.abs(p.vx) > 10 ? Math.floor(g.time * 12) % 2 : -1;
   const air = !p.onGround;
+  // collega scelto: colori, altezza e testa dal suo disegno; senza scelta (test) il PM standard
+  const ch = g.char ? charById(g.char) : null, hgt = ch?.height ?? 1;
   ctx.save();
   ctx.translate(p.x + 6, p.y + 20);
-  ctx.scale(p.face / 3, 1 / 3);
+  ctx.scale(p.face / 3, hgt / 3);
   ctx.translate(-18, -62);
 
   if (p.onGround) { ctx.globalAlpha = 0.35; ctx.fillStyle = '#000'; ctx.beginPath(); ctx.ellipse(18, 61.5, 13, 2.2, 0, 0, Math.PI * 2); ctx.fill(); ctx.globalAlpha = 1; }
 
   // DPI: senza livello con DPI (gear null) il PM ha il look standard con casco
-  const gear = g.gear, helmet = !gear || gear.casco, vest = !!gear?.giacca;
-  const jacket = vest ? '#FF7A1A' : '#34557D', jacketDark = vest ? '#E06A12' : '#2A4466';
-  const hand = gear?.guanti ? '#F2C230' : '#F0C29C';
+  // casco: col personaggio scelto solo dove servono i DPI (Livello 3), così si riconosce la faccia
+  const gear = g.gear, helmet = ch ? !!gear?.casco : !gear || gear.casco, vest = !!gear?.giacca || !!ch?.fluo;
+  const base = ch?.jacket ?? '#34557D';
+  const jacket = gear?.giacca ? '#FF7A1A' : base, jacketDark = gear?.giacca ? '#E06A12' : shade(base);
+  const skin = ch ? skinOf(ch)[0] : '#F0C29C';
+  const hand = gear?.guanti ? '#F2C230' : skin;
+  const sleeve = ch?.sleeves && !gear?.giacca ? skin : null;
   // braccio dietro
-  if (air) rr(ctx, 5, 17, 5, 15, 2.5, jacketDark); else rr(ctx, 6, 22 + (run === 1 ? 1 : 0), 5, 16, 2.5, jacketDark);
+  if (air) rr(ctx, 5, 17, 5, 15, 2.5, sleeve ?? jacketDark); else rr(ctx, 6, 22 + (run === 1 ? 1 : 0), 5, 16, 2.5, sleeve ?? jacketDark);
 
   // gambe
-  const pants = '#3A4150', knee = '#272C37', boot = gear && !gear.scarpe ? '#6B5A48' : '#1E2229';
+  const pants = '#3A4150', knee = '#272C37', boot = gear && !gear.scarpe ? '#6B5A48' : ch?.elegant ? '#121419' : '#1E2229';
   if (air) {
     rr(ctx, 11, 40, 6, 12, 2, pants); rr(ctx, 19, 38, 6, 12, 2, pants);
     rr(ctx, 9, 50, 9, 5, 2, boot); rr(ctx, 19, 48, 10, 5, 2, boot);
@@ -51,21 +65,26 @@ export function drawPlayer(ctx: Ctx, g: Game) {
   ctx.globalAlpha = 0.85;
   if (vest) { rect(ctx, 9, 29, 18, 2.2, '#E8F0FF'); rect(ctx, 9, 35, 18, 2.2, '#E8F0FF'); } else rect(ctx, 9, 33, 18, 2.5, '#C9D6E6');
   ctx.globalAlpha = 1;
-  if (!vest) rect(ctx, 17.5, 22, 1, 19, '#FF8A3D');
+  if (ch?.elegant && !gear?.giacca) { ctx.fillStyle = '#F4F6F8'; ctx.beginPath(); ctx.moveTo(15, 20); ctx.lineTo(18, 27); ctx.lineTo(21, 20); ctx.fill(); }
+  else if (!vest) rect(ctx, 17.5, 22, 1, 19, ch ? 'rgba(0,0,0,.18)' : '#FF8A3D');
+  if (ch?.build === 'belly') { ctx.fillStyle = jacket; ctx.beginPath(); ctx.ellipse(19, 35, 10, 7.5, 0, 0, Math.PI * 2); ctx.fill(); }
   rr(ctx, 13, 20, 10, 3, 1.5, jacketDark);
   if (gear?.imbracatura) {
     ctx.strokeStyle = '#F2C230'; ctx.lineWidth = 2.2; ctx.lineCap = 'round';
     ctx.beginPath(); ctx.moveTo(11, 21); ctx.lineTo(25, 40); ctx.moveTo(25, 21); ctx.lineTo(11, 40); ctx.moveTo(11, 44); ctx.lineTo(17, 44); ctx.moveTo(19, 44); ctx.lineTo(25, 44); ctx.stroke();
   }
-  rect(ctx, 16, 17, 5, 4, '#E2B08A');
-
-  // testa
-  rr(ctx, 12, 6, 13, 13, 5, '#F0C29C');
-  rr(ctx, 12, 8, 4, 7, 2, '#3A2A20');
-  rr(ctx, 12.5, 11, 2, 3, 1, '#E0AE86');
-  circle(ctx, 21.5, 11.8, 1.2, '#1B1B1B');
-  rr(ctx, 20, 9.3, 3.6, 1, 0.5, '#3A2A20');
-  rr(ctx, 20.5, 15.4, 3, 1, 0.5, '#B9786A');
+  // testa: disegno del collega (tre quarti), oppure il PM standard
+  const hd = ch ? headImage(ch.id, !helmet) : null;
+  if (hd?.img) ctx.drawImage(hd.img, hd.box.x, hd.box.y, hd.box.w, hd.box.h);
+  else {
+    rect(ctx, 16, 17, 5, 4, '#E2B08A');
+    rr(ctx, 12, 6, 13, 13, 5, '#F0C29C');
+    rr(ctx, 12, 8, 4, 7, 2, '#3A2A20');
+    rr(ctx, 12.5, 11, 2, 3, 1, '#E0AE86');
+    circle(ctx, 18, 11.8, 1.1, '#1B1B1B'); circle(ctx, 22, 11.8, 1.1, '#1B1B1B');
+    rr(ctx, 17, 9.3, 2.6, 0.9, 0.45, '#3A2A20'); rr(ctx, 21, 9.3, 2.6, 0.9, 0.45, '#3A2A20');
+    rr(ctx, 19.5, 15.4, 3, 1, 0.5, '#B9786A');
+  }
 
   // casco (con sottogola nel livello dei DPI), altrimenti capelli
   if (helmet) {
@@ -73,10 +92,10 @@ export function drawPlayer(ctx: Ctx, g: Game) {
     rr(ctx, 9, 8, 20, 2.6, 1.3, '#D3D9E1');
     rr(ctx, 17.5, 2.2, 2, 6, 1, '#FFFFFF');
     if (gear) { ctx.strokeStyle = '#3A4150'; ctx.lineWidth = 1.1; ctx.beginPath(); ctx.moveTo(12.5, 10.5); ctx.lineTo(12.5, 17); ctx.lineTo(23, 17); ctx.lineTo(23, 11); ctx.stroke(); }
-  } else { rr(ctx, 11.5, 4.5, 14, 6, 3, '#3A2A20'); rr(ctx, 11.5, 6, 5, 7, 2, '#3A2A20'); }
+  } else if (!hd?.img) { rr(ctx, 11.5, 4.5, 14, 6, 3, '#3A2A20'); rr(ctx, 11.5, 6, 5, 7, 2, '#3A2A20'); }
 
   // braccio davanti + tablet (in termocamera lo schermo diventa arancione)
-  rr(ctx, 25, 22, 5, 13, 2.5, jacket);
+  rr(ctx, 25, 22, 5, 13, 2.5, sleeve ?? jacket);
   rr(ctx, 23, 27, 11, 14, 1.8, '#1B2230');
   rr(ctx, 24.4, 28.4, 8.2, 11.2, 1, g.thermal ? '#FF9A3A' : '#5FD4FF');
   const bar = g.thermal ? '#7A2A00' : '#0A5E8C';
@@ -91,7 +110,7 @@ export function drawPlayer(ctx: Ctx, g: Game) {
     // luce di contorno sulla schiena e riflesso sul casco (grafica v0.8)
   ctx.globalAlpha = 0.55; ctx.strokeStyle = '#FFE2B0'; ctx.lineWidth = 1.6; ctx.lineCap = 'round';
   ctx.beginPath(); ctx.moveTo(8.5, 22); ctx.quadraticCurveTo(7, 32, 9, 42); ctx.stroke();
-  ctx.globalAlpha = 0.6; rr(ctx, 13, 3.2, 6, 1.6, 0.8, '#FFFFFF'); ctx.globalAlpha = 1;
+  if (helmet) { ctx.globalAlpha = 0.6; rr(ctx, 13, 3.2, 6, 1.6, 0.8, '#FFFFFF'); ctx.globalAlpha = 1; }
   ctx.restore();
 }
 

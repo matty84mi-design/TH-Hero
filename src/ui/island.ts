@@ -1,4 +1,5 @@
 import { icon } from './icons';
+import { SERIOUS } from './messages';
 import { $ } from '../util';
 
 // Dynamic Island usata come notifica: si apre, mostra il messaggio, si richiude.
@@ -30,9 +31,12 @@ const KINDS: Record<ToastKind, { ic: string; title: string; fg: string; bg: stri
   start: { ic: 'helmet', title: 'Turno iniziato', fg: '#7FC4FF', bg: '#16304A' },
 };
 
-let timer = 0;
+let timer = 0, serious = false;
+/** Con Marty i messaggi ironici diventano seri (dove c'è una versione seria). */
+export function setSerious(v: boolean) { serious = v; }
 export function toast(kind: ToastKind, msg: string, title?: string) {
   const k = KINDS[kind];
+  if (serious && SERIOUS[kind]) msg = SERIOUS[kind]!;
   const ic = $('isIc');
   ic.innerHTML = icon(k.ic, 19);
   ic.style.color = k.fg; ic.style.background = k.bg;

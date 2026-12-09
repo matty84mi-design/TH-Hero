@@ -1,7 +1,7 @@
 // Service worker di TH HERO: il gioco funziona anche senza rete dopo la prima apertura.
 // Pagina: prima la rete (così gli aggiornamenti arrivano subito), la copia salvata solo se offline.
 // File del gioco, icone e font: prima la copia salvata (i nomi cambiano a ogni versione, quindi non invecchiano).
-const CACHE = 'th-hero-v7';
+const CACHE = 'th-hero-v9';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/apple-touch-icon.png'];
 
 self.addEventListener('install', (e) => {

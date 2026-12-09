@@ -1,3 +1,4 @@
+import { hitCost, smashes } from '../perks';
 import type { Game, Reel } from '../types';
 import { overlap } from '../physics';
 import { sfx } from '../audio';
@@ -33,13 +34,17 @@ export function reelPos(g: Game, r: Reel) {
   return { x: ax + (bx - ax) * f, y: ay + (by - ay) * f - REEL_R, slope: (by - ay) / len, dir: Math.sign(bx - ax) || 1 };
 }
 
-function hit(g: Game, fromX: number, msg: string) {
+/** Ritorna true se il colpo è stato assorbito da Luca (l'oggetto si disintegra). */
+function hit(g: Game, fromX: number, msg: string): boolean {
   const p = g.p;
-  if (p.inv > 0) return;
-  g.bill += HIT_COST; g.hits++; p.inv = 1.3;
+  if (smashes(g)) { burst(g, fromX, p.y + 8, '#ffd23a', 16, 110); sfx.stomp(); return true; }
+  if (p.inv > 0) return false;
+  const cost = hitCost(g, HIT_COST);
+  g.bill += cost; g.hits++; p.inv = 1.3;
   p.vx = (p.x + 6 < fromX ? -1 : 1) * 160; p.vy = -200; sfx.hurt();
-  floatText(g, p.x + 6, p.y - 6, `+${HIT_COST} €`, '#ff6b6b');
+  floatText(g, p.x + 6, p.y - 6, `+${cost} €`, '#ff6b6b');
   toast('bite', msg, 'Colpito!');
+  return false;
 }
 
 export function updateWarehouse(g: Game, dt: number) {
@@ -88,7 +93,7 @@ function updateReels(g: Game, dt: number) {
     const n = reelPos(g, r);
     // contatto cerchio-rettangolo col giocatore
     const qx = Math.max(p.x, Math.min(n.x, p.x + p.w)), qy = Math.max(p.y, Math.min(n.y, p.y + p.h));
-    if (Math.hypot(n.x - qx, n.y - qy) < REEL_R - 0.5) hit(g, n.x, TXT.reelHit);
+    if (Math.hypot(n.x - qx, n.y - qy) < REEL_R - 0.5 && hit(g, n.x, TXT.reelHit)) r.d = total; // disintegrata da Luca
   }
   g.reels = g.reels.filter((r) => r.d < total);
 }
@@ -105,7 +110,7 @@ function updateBoxes(g: Game) {
   g.boxes.forEach((b, i) => {
     const s = b.s, cycle = Math.floor((g.time + s.offset) / s.every), ph = boxPhase(g, i);
     if (cycle !== b.cycle) { b.cycle = cycle; b.landed = false; }
-    if (ph.phase === 'fall' && overlap(g.p, { x: s.x - BOX_W / 2, y: ph.y, w: BOX_W, h: BOX_H })) hit(g, s.x, TXT.boxHit);
+    if (ph.phase === 'fall' && b.smashed !== b.cycle && overlap(g.p, { x: s.x - BOX_W / 2, y: ph.y, w: BOX_W, h: BOX_H }) && hit(g, s.x, TXT.boxHit)) b.smashed = b.cycle;
     if (ph.phase === 'wait' && !b.landed) {
       b.landed = true;
       if (b.cycle >= 0 && g.time > 0.5) burst(g, s.x, s.land - 2, '#c89a5b', 12, 70);

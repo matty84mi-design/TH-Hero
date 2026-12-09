@@ -7,11 +7,13 @@ import { MSG, TXT } from '../ui/messages';
 import { hideSolar, renderSolar, renderSun } from '../ui/solar';
 import { pick, num } from '../util';
 import { fixOne } from './waste';
+import { ghostTime } from '../perks';
 
 // Livello 5: progetto di un impianto. Il sole attraversa il cielo in SUN_TIME secondi e le ombre di camini,
 // antenne e alberi passano sulla griglia del tetto. Poi si posano i pannelli (tutti sulla stessa falda)
 // e si conferma: serve almeno il PASS della produzione migliore possibile.
 
+export const sunTime = (_g: Game) => SUN_TIME;
 export const SUN_TIME = 6, PASS = 0.9, WRONG_PROJECT = 300, DONE_DELAY = 1.6;
 /** kWh all'anno di un pannello in pieno sole sulla falda sud; la falda nord rende NORTH. */
 export const KWH = 450, NORTH = 0.6;
@@ -151,7 +153,9 @@ export function updateSolar(g: Game, dt: number) {
   const p = g.solar; if (!p) return;
   if (p.phase === 'sun') {
     p.t += dt;
-    if (p.t >= SUN_TIME) { p.phase = 'place'; renderSolar(g); } else renderSun(g);
+    if (p.t >= sunTime(g)) { p.phase = 'place'; p.ghost = ghostTime(g); renderSolar(g); } else renderSun(g);
+  } else if (p.phase === 'place' && p.ghost && p.ghost > 0) {
+    p.ghost -= dt; renderSun(g);
   } else if (p.phase === 'done') {
     p.t -= dt;
     if (p.t <= 0) closeSolar(g);

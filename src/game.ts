@@ -1,6 +1,7 @@
 import type { Game, Viewport } from './types';
 import { edge, clearEdges } from './input';
 import { billRate } from './economy';
+import { billMul, thermalDrain } from './perks';
 import { sfx } from './audio';
 import { clamp } from './util';
 import { toast } from './ui/island';
@@ -17,19 +18,24 @@ import { updateRoof } from './entities/roof';
 import { updateGarage } from './entities/garage';
 import { updateSolar } from './entities/solar';
 import { updateHazards } from './entities/hazards';
+import { updateHelp } from './entities/help';
+import { updateCast } from './entities/cast';
 import { updateFx } from './fx';
 import { billPaused, updateTutorial } from './entities/tutorial';
 
 /** Un passo di logica. Stesso ordine del prototipo. */
 export function update(g: Game, dt: number, vp: Viewport, on: { win: () => void; lose: () => void }) {
+  // pannello "Chiama un collega" aperto: tutto fermo, bolletta compresa
+  if (g.helpOpen) { clearEdges(); return; }
   g.time += dt;
+  updateHelp(g, dt);
   if (g.allDoneAt && g.time >= g.allDoneAt) { g.allDoneAt = 0; toast('trophy', TXT.allDone); }
 
   // Lettura del quadro aperta: tutto fermo tranne bolletta, timer, luci e particelle.
   if (g.quiz) {
     clearEdges();
     updateQuiz(g, dt);
-    g.bill += billRate(g.level, g.fixed, g.total) * dt;
+    g.bill += billRate(g.level, g.fixed, g.total) * billMul(g) * dt;
     if (g.bill >= g.level.budget) { on.lose(); return; }
     updateBulbs(g); updateFx(g, dt);
     return;
@@ -38,7 +44,7 @@ export function update(g: Game, dt: number, vp: Viewport, on: { win: () => void;
   // Collegamenti dell'inverter aperti: fermo tutto tranne la bolletta
   if (g.wire) {
     clearEdges();
-    g.bill += billRate(g.level, g.fixed, g.total) * dt;
+    g.bill += billRate(g.level, g.fixed, g.total) * billMul(g) * dt;
     if (g.bill >= g.level.budget) { on.lose(); return; }
     updateFx(g, dt);
     return;
@@ -48,7 +54,7 @@ export function update(g: Game, dt: number, vp: Viewport, on: { win: () => void;
   if (g.solar) {
     clearEdges();
     updateSolar(g, dt);
-    g.bill += billRate(g.level, g.fixed, g.total) * dt;
+    g.bill += billRate(g.level, g.fixed, g.total) * billMul(g) * dt;
     if (g.bill >= g.level.budget) { on.lose(); return; }
     updateFx(g, dt);
     return;
@@ -58,7 +64,7 @@ export function update(g: Game, dt: number, vp: Viewport, on: { win: () => void;
   if (g.roof) {
     clearEdges();
     if (updateRoof(g, dt)) { g.roof = null; on.win(); return; }
-    g.bill += billRate(g.level, g.fixed, g.total) * dt;
+    g.bill += billRate(g.level, g.fixed, g.total) * billMul(g) * dt;
     if (g.bill >= g.level.budget) { on.lose(); return; }
     updateFx(g, dt);
     return;
@@ -74,7 +80,7 @@ export function update(g: Game, dt: number, vp: Viewport, on: { win: () => void;
     else if (g.thermal) { g.thermal = false; sfx.cam(); }
     else { toast('battery', TXT.battEmpty); sfx.no(); }
   }
-  if (g.thermal) { g.batt -= 11 * dt; if (g.batt <= 0) { g.batt = 0; g.thermal = false; toast('battery', TXT.battOut); } }
+  if (g.thermal) { g.batt -= thermalDrain(g) * dt; if (g.batt <= 0) { g.batt = 0; g.thermal = false; toast('battery', TXT.battOut); } }
   else g.batt = Math.min(100, g.batt + 9 * dt);
 
   if (edge.act) doAction(g);
@@ -83,13 +89,14 @@ export function update(g: Game, dt: number, vp: Viewport, on: { win: () => void;
 
   updateEnemies(g, dt);
   updateHazards(g, dt);
+  updateCast(g);
   if (g.level.timed) {
     const r = updateGarage(g, dt);
     if (r === 'win') { on.win(); return; }
     if (r === 'lose') { on.lose(); return; }
   } else if (updateDoor(g, dt)) { on.win(); return; }
 
-  if (!billPaused(g)) g.bill += billRate(g.level, g.fixed, g.total) * dt;
+  if (!billPaused(g)) g.bill += billRate(g.level, g.fixed, g.total) * billMul(g) * dt;
   if (g.bill >= g.level.budget) { on.lose(); return; }
 
   updateBulbs(g);
@@ -116,7 +123,10 @@ export function followCamera(g: Game, dt: number, vp: Viewport, instant = false)
 
 /** Nel menu la camera scorre piano sul livello. */
 export function menuCamera(g: Game, dt: number, vp: Viewport) {
+  // pannello "Chiama un collega" aperto: tutto fermo, bolletta compresa
+  if (g.helpOpen) { clearEdges(); return; }
   g.time += dt;
+  updateHelp(g, dt);
   g.cam = (Math.sin(g.time * 0.15) * 0.5 + 0.5) * Math.min(900, Math.max(0, g.level.width - vp.viewW));
   g.camY = camYRange(g, vp)[1];
   updateBulbs(g);

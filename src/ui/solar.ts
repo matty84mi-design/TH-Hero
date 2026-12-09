@@ -1,7 +1,7 @@
 import type { Game, ShadeObstacle, SolarSiteData } from '../types';
 import { $, num } from '../util';
 import { icon } from './icons';
-import { NORTH, RIDGE, SUN_TIME, blocked, canPlace, cellYields, faldaOf, rowY, shadowOffset, targetProduction } from '../entities/solar';
+import { NORTH, RIDGE, sunTime, blocked, canPlace, cellYields, faldaOf, rowY, shadowOffset, targetProduction } from '../entities/solar';
 
 // Schermata del progetto (Livello 5): il tetto visto dall'alto, il sole che passa e le ombre. Le bande laterali restano visibili.
 
@@ -96,9 +96,16 @@ export function renderSolar(g: Game) {
 
 /** Solo il sole e le ombre: si aggiorna a ogni fotogramma mentre il sole passa. */
 export function renderSun(g: Game) {
-  const p = g.solar!, S = p.site.data, sun = p.phase === 'sun', s = Math.min(1, p.t / SUN_TIME);
+  const p = g.solar!, S = p.site.data, sun = p.phase === 'sun', s = Math.min(1, p.t / sunTime(g));
   const shade = $('solarSvg').querySelector('#solarShade'), dot = $('solarSvg').querySelector('#solarSunDot');
   if (!shade || !dot) return;
+  const ghost = p.phase === 'place' && (p.ghost ?? 0) > 0;
+  if (ghost) {
+    // Memoria: le ombre della giornata restano visibili e svaniscono piano
+    const a = Math.min(1, (p.ghost ?? 0) / 3) * 0.16;
+    shade.innerHTML = [0.1, 0.3, 0.5, 0.7, 0.9].map((t) => S.obstacles.map((o) => `<path d="${shadowPath(S, o, t)}" fill="#05060A" opacity="${a.toFixed(3)}"/>`).join('')).join('');
+    dot.innerHTML = ''; $('solarClock').textContent = ''; return;
+  }
   if (!sun) { shade.innerHTML = ''; dot.innerHTML = ''; $('solarClock').textContent = ''; return; }
   // il sole sull'arco: da sinistra (est) a destra (ovest)
   const x = -1.5 + s * (S.cols + 3), yy = -0.45 - 5.3 * s * (1 - s); // stessa curva dell'arco tratteggiato

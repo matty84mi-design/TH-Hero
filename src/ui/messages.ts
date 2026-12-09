@@ -39,6 +39,13 @@ export const COVER = {
   key: 'Premi un tasto per iniziare',
 };
 
+/** Versioni serie dei messaggi, per Marty. */
+export const SERIOUS: Partial<Record<string, string>> = {
+  bulb: 'Lampadina LED installata.', panel: 'Morsetto serrato.', leak: 'Perdita chiusa.', meter: 'Circuito staccato.', stomp: 'Spina scollegata.',
+  tube: 'Pannello LED installato.', roof: 'Pannelli verificati.', sun: 'Progetto approvato.', car: 'Ricarica completata.', bite: 'Colpo: costo in bolletta.',
+  oil: 'Caduta: costo in bolletta.', yard: 'Caduta: costo in bolletta.', class: 'Classe energetica aggiornata.', start: 'Al lavoro.',
+};
+
 export const TXT = {
   start: 'Prima lampadina: proprio qui davanti.',
   startOffice: 'Primo tubo al neon: sopra la reception. Il primo quadro è subito dopo.',
@@ -50,7 +57,7 @@ export const TXT = {
   battEmpty: 'Termocamera scarica: aspetta qualche secondo.',
   battOut: 'Batteria della termocamera esaurita. Si ricarica da sola.',
   oil: "Tuffo nella vasca dell'olio. +500 € di fermo macchina.",
-  bite: 'Una spina vampira ti ha morso: +300 € in bolletta.',
+  bite: (c: number) => `Una spina vampira ti ha morso: +${c} € in bolletta.`,
   door: (missing: string) => `«Ancora sprechi! Mancano ${missing}.»`,
   classUp: (l: string) => `L'azienda sale in classe ${l}!`,
   wrongCircuit: (name: string) => `«${name}» serve davvero. Hai spento la cosa sbagliata: +200 €.`,
@@ -83,5 +90,9 @@ export const TXT = {
     pigeon: 'Piccione in faccia. Il tetto è suo da prima che arrivassi tu. +300 €.',
   } as Record<'chair' | 'forklift' | 'cart' | 'pigeon', string>,
   steam: 'Getto di vapore: il tubo perde da anni, e adesso anche tu. +300 €.',
+  helpOn: (n: string, f: string) => `${n} ti dà una mano per 20 secondi: ${f}.`,
+  helpOff: (n: string) => `${n} torna alla sua scrivania. Il caffè è dovuto.`,
+  helpUsed: 'Il collega l\'hai già chiamato. In questo livello te la cavi da solo.',
+  bottle: (n: number) => `Bottiglia di Tisi trovata: ${n} su 5. Tisi approva.`,
   quizTimeout: 'Tempo scaduto: il quadro si richiude. +200 € di indecisione.',
 };

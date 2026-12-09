@@ -12,18 +12,24 @@ import { bindRoof, hideRoof } from './ui/roof';
 import { bindSolar, hideSolar } from './ui/solar';
 import { bindFinale, hideFinale } from './ui/finale';
 import { initCover } from './ui/cover';
+import { bindPick, hidePick, pickOpen, renderWho, showPick } from './ui/pick';
+import { bindHelp, hideHelp, showHelp } from './ui/help';
+import { callHelp, canCallHelp } from './entities/help';
+import { preload } from './render/portraits';
+import { setSerious } from './ui/island';
 import { cellYields, confirmSolar, faldaOf, replaySun, tapCell } from './entities/solar';
 import { startIR, tapPanel } from './entities/roof';
 import { bindWiring, hideWiring } from './ui/wiring';
 import { selectCable, selectTerminal, toggleIso } from './entities/wiring';
 import { confirmCircuit, moveSelection, selectCircuit } from './entities/meter';
-import { getUnlocked, setTutorialDone, tutorialDone } from './storage';
+import { getChar, getUnlocked, setTutorialDone, tutorialDone } from './storage';
 import { endTutorial, startTutorial } from './entities/tutorial';
 import { bindCoach, hideCoach } from './ui/coach';
 import { hydrateIcons, icon } from './ui/icons';
 import { toast } from './ui/island';
 import { TXT } from './ui/messages';
 import { $, isTouch } from './util';
+import { CHARACTERS } from './characters';
 
 /** Quante unità di mondo devono stare almeno sullo schermo (zoom circa 2x rispetto al prototipo 480×270). */
 const MIN_VIEW_H = 120, MIN_VIEW_W = 200;
@@ -32,7 +38,7 @@ const GAME_SPEED = 0.9;
 
 /** Livello scelto nel menu (indice in LEVELS): parte dall'ultimo sbloccato. */
 let cur = Math.min(getUnlocked(), LEVELS.length) - 1;
-let g: Game = createGame(LEVELS[cur]); g.state = 'menu';
+let g: Game = createGame(LEVELS[cur], getChar()); g.state = 'menu';
 
 const cv = $<HTMLCanvasElement>('game');
 const surface: Surface = (() => {
@@ -55,18 +61,19 @@ function resize() {
 }
 
 function chooseLevel(i: number) {
-  cur = i; g = createGame(LEVELS[cur]); g.state = 'menu';
-  renderMenu(LEVELS, cur, chooseLevel); resetHud(g); updateHud(g);
+  cur = i; g = createGame(LEVELS[cur], getChar()); g.state = 'menu';
+  renderMenu(LEVELS, cur, chooseLevel); renderWho(); resetHud(g); updateHud(g);
 }
 function toMenu() {
-  hideQuiz(); hideRoof(); hideSolar(); hideWiring(); hideCoach(); hideModals(); hideFinale(); silenceHiss();
+  hideQuiz(); hideRoof(); hideSolar(); hideWiring(); hideCoach(); hideModals(); hideFinale(); hideHelp(); hidePick(); silenceHiss();
   chooseLevel(cur); showModal('menu');
 }
 function start(i = cur) {
   initAudio();
   cur = Math.min(i, LEVELS.length - 1);
-  g = createGame(LEVELS[cur]);
-  hideQuiz(); hideRoof(); hideSolar(); hideWiring(); hideCoach(); resetHud(g); updateHud(g); hideModals();
+  g = createGame(LEVELS[cur], getChar());
+  setSerious(g.char === 'marty'); // Marty odia le battute: messaggi seri
+  hideQuiz(); hideRoof(); hideSolar(); hideWiring(); hideCoach(); hideHelp(); resetHud(g); updateHud(g); hideModals();
   followCamera(g, 0, vp, true);
   if (cur === 0 && !tutorialDone()) { startTutorial(g); return; }
   toast('start', g.level.theme === 'office' ? TXT.startOffice : g.level.theme === 'warehouse' ? (g.comps.length ? TXT.startInverter : TXT.startWarehouse) : g.level.timed ? TXT.startGarage : g.level.theme === 'rooftops' ? TXT.startRooftops : TXT.start);
@@ -108,7 +115,17 @@ $('muteBtn').onclick = mute; $('menuMute').onclick = mute;
 bindInput({ pause: togglePause, mute, firstTouch: initAudio });
 
 // copertina: il primo tocco attiva anche l'audio e porta il focus sul tasto per iniziare
-initCover(() => { initAudio(); $('startBtn').focus(); });
+initCover(() => { initAudio(); if (!getChar()) showPick(); else $('startBtn').focus(); });
+bindPick(() => { chooseLevel(cur); $('startBtn').focus(); });
+const openHelp = () => {
+  if (g.state !== 'play') return;
+  if (!canCallHelp(g)) { if (g.helpUsed) toast('boss', TXT.helpUsed, 'Chiama un collega'); return; }
+  g.helpOpen = true; showHelp(g);
+};
+bindHelp({ pick: (id) => { callHelp(g, id); hideHelp(); }, close: () => { g.helpOpen = false; hideHelp(); } });
+$('helpBtn').addEventListener('pointerdown', (e) => { e.preventDefault(); openHelp(); });
+addEventListener('keydown', (e) => { if (e.code === 'KeyC' && !e.repeat && !pickOpen()) openHelp(); });
+CHARACTERS.forEach((c) => preload(c.id));
 
 new ResizeObserver(resize).observe($('stage'));
 addEventListener('resize', resize);

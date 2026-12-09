@@ -17,6 +17,7 @@ function spotsOf(L: LevelData) {
   L.panels.forEach((p, i) => { if (p.hot) s.push({ kind: 'quadro', index: i, x: p.x + 12, y: p.y + 12, dx: 22, dy: 30 }); });
   L.leaks.forEach((l, i) => s.push({ kind: 'perdita', index: i, x: l.x, y: l.y, dx: 20, dy: 30 }));
   L.meters.forEach((m, i) => s.push({ kind: 'misuratore', index: i, x: m.x + 12, y: m.y + 12, dx: 22, dy: 30 }));
+  if (L.bottle) s.push({ kind: 'bottiglia di Tisi', index: 0, x: L.bottle.x, y: L.bottle.y - 5, dx: 9, dy: 15 });
   (L.solar ?? []).forEach((o, i) => s.push({ kind: 'progetto', index: i, x: o.x, y: o.y + 8, dx: 22, dy: 30 }));
   (L.spots ?? []).forEach((sp, i) => s.push({ kind: 'colonnina', index: i, x: sp.x, y: sp.y - 10, dx: 26, dy: 22 }));
   if (L.components?.length) {

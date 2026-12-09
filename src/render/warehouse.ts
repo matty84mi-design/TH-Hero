@@ -80,6 +80,7 @@ export function drawHazards(ctx: Ctx, g: Game) {
         ctx.beginPath(); ctx.ellipse(s.x, s.land, 9, 2, 0, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
       }
     }
+    if (b.smashed === b.cycle && ph.phase === 'fall') return; // disintegrato da Luca
     const wob = ph.phase === 'warn' ? Math.sin(g.time * 40) * 0.8 : 0;
     const y = ph.phase === 'fall' ? ph.y : s.top;
     ctx.save(); ctx.translate(s.x + wob, y + BOX_H / 2); if (ph.phase === 'fall') ctx.rotate(Math.sin(y * 0.1) * 0.15);

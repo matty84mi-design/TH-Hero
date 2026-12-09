@@ -4,6 +4,7 @@ import { getBest, getUnlocked, setBest, tutorialDone as getTutorialDone, unlock 
 import { $, euro, fmtTime, num } from '../util';
 import { icon } from './icons';
 import { showFinale } from './finale';
+import { charById } from '../characters';
 
 export const MODALS = ['menu', 'pause', 'end'] as const;
 export function hideModals() { MODALS.forEach((m) => $(m).classList.remove('show')); }
@@ -69,14 +70,15 @@ export function showWin(g: Game, hasNext: boolean) {
   const L = g.level, bill = Math.floor(g.bill), stars = starsFor(bill, L, g.charged);
   unlock(L.id + 1);
   $('endT').textContent = 'CLASSE A!';
-  $('endS').textContent = 'Il Direttore ti stringe la mano. Il CFO, per la prima volta, sorride.';
+  const ch = g.char ? charById(g.char) : null;
+  $('endS').textContent = ch ? `${ch.name}: «${ch.win}»` : 'Il Direttore ti stringe la mano. Il CFO, per la prima volta, sorride.';
   $('endStars').innerHTML = starsHtml(stars);
   $('endStats').innerHTML = stats(g);
   $('endP').innerHTML = `Hai risparmiato <b>${euro(L.budget - bill)}</b> sul budget. ${stars < 3 ? (L.timed ? `Per le 3 stelle tutte le ${g.cars.length} auto devono partire cariche.` : `Per le 3 stelle chiudi sotto i ${num(L.stars.three)} €: ripara prima, salta meglio.`) : 'Efficienza da manuale.'}<br>${hasNext ? `<b>Prossimo livello:</b> ${L.next}` : `<b>${L.next}</b>`}`;
   $('nextBtn').style.display = hasNext ? '' : 'none';
   // record: prima contano le stelle, a parità di stelle la bolletta più bassa
   const b = getBest(L.id);
-  if (!b || stars > b.stars || (stars === b.stars && bill < b.bill)) setBest(L.id, { bill, time: Math.floor(g.time), stars, stomps: g.stomps, enemies: g.enemies.length, charged: g.charged, cars: g.cars.length });
+  if (!b || stars > b.stars || (stars === b.stars && bill < b.bill)) setBest(L.id, { bill, time: Math.floor(g.time), stars, stomps: g.stomps, enemies: g.enemies.length, charged: g.charged, cars: g.cars.length, char: g.char ?? undefined });
   showBest(L.id);
   if (!hasNext) { showFinale(); return; } // ultimo livello: premiazione e riepilogo
   showModal('end');

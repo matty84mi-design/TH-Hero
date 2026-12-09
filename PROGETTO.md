@@ -315,3 +315,27 @@ Il record di un livello ora conta prima le stelle e, a parità di stelle, la bol
 ## Copertina (3 dic 2026)
 
 A ogni apertura del gioco: logo TH HERO con saetta, la frase «Aiuta il PM di Technical Hub ad efficientare le aziende dei clienti.», il PM in primo piano che saluta, la città di notte con i luoghi dei livelli (fabbrica, uffici, magazzino con pannelli, hotel), stelle e finestre che si accendono. «Tocca per iniziare» su telefono, «Premi un tasto per iniziare» su PC; il tocco apre il menu dei livelli e attiva l'audio.
+
+## Personaggi: i 14 colleghi (v1.0, 9 dic 2026)
+
+Dopo la copertina, la prima volta si sceglie il PM (si cambia dal menu, tasto accanto a "Inizia il turno"). Nomi e soprannomi nel codice con l'ok dei colleghi (repository pubblico). Disegni di tre quarti generati da `src/characters.ts`.
+
+| Collega | Punto di forza | Effetto |
+| --- | --- | --- |
+| Matty, Tisi | Occhio termico | batteria della termocamera doppia |
+| Sanju | Velocista | +12% velocità |
+| Gigi, Marty | Mobilità | auto cariche il 15% più in fretta |
+| Pier, Jack | Memoria | punti caldi (tetto) e ombre (progetti) restano visibili 3 s in più, in trasparenza |
+| Mary, Rick | Negoziatore | bolletta -10% |
+| Giò | Sicurezza | colpi a metà prezzo (150 €) |
+| Raf, Tonia | Analista | 15 s per leggere i quadri invece di 10 |
+| Marco | Saltatore | salto +10% |
+| Luca | Il Capo | +12% velocità; spine, ostacoli, bobine e pacchi si disintegrano al contatto (non il vapore) |
+
+- **Chiama un collega** (tasto AIUTO, su PC C): una volta per livello, gratis; 3 suggeriti per il livello o tutti; per 20 s presta il suo punto di forza e corre dietro al giocatore. Pannello aperto = gioco fermo.
+- **Cameo**: 1-2 colleghi per livello con un consiglio a fumetto (mai il personaggio che gioca).
+- **Bottiglie di Tisi**: una per livello, nascosta in alto; nel riepilogo finale "bottiglie di Tisi n/5".
+- **Frasi di vittoria** di ogni collega; con **Marty** i messaggi ironici diventano seri.
+- I record salvano con quale collega sono stati fatti.
+
+Bot (medio, 30 partite per livello): Mary e Luca abbassano la bolletta in tutti i livelli (Luca nel Livello 4: 11.036 € invece di 15.536 €). Occhio termico, Analista e Memoria non si vedono nei bot (loro non sono limitati da batteria, tempo di lettura e memoria): il vantaggio è per le persone. Marco nei bot va un po' peggio perché il bot calcola i salti con la spinta normale: non è un difetto del personaggio.

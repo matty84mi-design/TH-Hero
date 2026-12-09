@@ -36,6 +36,8 @@ await page.reload();
 await page.waitForTimeout(1200);
 const offline = await page.evaluate(() => ({ menu: !!document.querySelector('#menu.show'), game: typeof window.__wattHero === 'object' }));
 await page.tap('#cover'); // chiude la copertina
+await page.waitForTimeout(200);
+if (await page.isVisible('#pick.show')) await page.click('#pickGo');
 await page.click('#startBtn');
 await page.waitForTimeout(800);
 offline.playing = await page.evaluate(() => window.__wattHero.game.state === 'play');

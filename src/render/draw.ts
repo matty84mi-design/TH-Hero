@@ -9,6 +9,7 @@ import { drawThermal } from './thermal';
 import { drawGarage, drawTickets } from './garage';
 import { drawSite } from './rooftops';
 import { drawHazards2 } from './hazards';
+import { drawCast } from './cast';
 import { drawAtmosBack, drawAtmosLight, drawLightPools, drawVignette } from './atmos';
 import { drawConveyor, drawDpi, drawHazards, drawInverterSite, drawRamps } from './warehouse';
 
@@ -39,6 +40,7 @@ export function draw(s: Surface, g: Game, vp: Viewport, showPrompt: boolean) {
   for (const e of g.enemies) if (!e.dead && e.x > cx - 20 && e.x < cx + vp.viewW + 20) drawPlug(ctx, e, g.time);
   if (g.level.timed) drawGarage(ctx, g);
   drawHazards2(ctx, g, vp);
+  drawCast(ctx, g, vp);
   drawPlayer(ctx, g);
   for (const q of g.parts) { ctx.globalAlpha = Math.min(1, q.t * 2); circle(ctx, q.x, q.y, q.sz * 0.6, q.c); }
   ctx.globalAlpha = 1;

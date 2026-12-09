@@ -1,7 +1,8 @@
 import type { Box, Game, Mover, MoverKind, VentData } from '../types';
 import { overlap } from '../physics';
 import { sfx } from '../audio';
-import { floatText } from '../fx';
+import { burst, floatText } from '../fx';
+import { hitCost, smashes } from '../perks';
 import { toast } from '../ui/island';
 import { TXT } from '../ui/messages';
 
@@ -25,13 +26,17 @@ export function ventState(v: VentData, t: number): 'on' | 'warn' | 'off' {
 }
 export const ventBox = (g: Game, v: VentData): Box => ({ x: v.x - VENT_W / 2, y: g.level.ground - VENT_H, w: VENT_W, h: VENT_H });
 
-function hit(g: Game, fromX: number, msg: string) {
+/** true se Luca l'ha disintegrato. */
+function hit(g: Game, fromX: number, msg: string, smashable = true): boolean {
   const p = g.p;
-  if (p.inv > 0) return;
-  g.bill += HAZARD_COST; g.hits++; p.inv = 1.3;
+  if (smashable && smashes(g)) { burst(g, fromX, p.y + 8, '#ffd23a', 18, 120); sfx.stomp(); return true; }
+  if (p.inv > 0) return false;
+  const cost = hitCost(g, HAZARD_COST);
+  g.bill += cost; g.hits++; p.inv = 1.3;
   p.vx = (p.x + 6 < fromX ? -1 : 1) * 160; p.vy = -200; sfx.hurt();
-  floatText(g, p.x + 6, p.y - 6, `+${HAZARD_COST} €`, '#ff6b6b');
+  floatText(g, p.x + 6, p.y - 6, `+${cost} €`, '#ff6b6b');
   toast('bite', msg, 'Colpito!');
+  return false;
 }
 
 export function updateHazards(g: Game, dt: number) {
@@ -43,7 +48,8 @@ export function updateHazards(g: Game, dt: number) {
     if (m.x + w > d.max) { m.x = d.max - w; m.dir = -1; }
     // il piccione vola a onde: scende fino all'altezza della testa e risale
     if (d.kind === 'pigeon') m.y = d.y + Math.sin(m.t * 2.4) * 13;
-    if (overlap(g.p, moverBox(m))) hit(g, m.x + w / 2, TXT.hazard[d.kind]);
+    if (overlap(g.p, moverBox(m)) && hit(g, m.x + w / 2, TXT.hazard[d.kind])) m.gone = true;
   }
-  for (const v of g.level.vents ?? []) if (ventState(v, g.time) === 'on' && overlap(g.p, ventBox(g, v))) hit(g, v.x, TXT.steam);
+  for (const v of g.level.vents ?? []) if (ventState(v, g.time) === 'on' && overlap(g.p, ventBox(g, v))) hit(g, v.x, TXT.steam, false); // il vapore non si disintegra
+  g.movers = g.movers.filter((m) => !m.gone);
 }

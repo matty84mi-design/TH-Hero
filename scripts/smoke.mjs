@@ -21,7 +21,7 @@ async function run(name, ctxOpts, level = 0) {
   const page = await ctx.newPage();
   page.on('console', (m) => { if (m.type() === 'error' && !/fonts\.(googleapis|gstatic)/.test(m.text()) && !/Failed to load resource/.test(m.text())) errors.push(`[${name}] ${m.text()}`); });
   page.on('pageerror', (e) => errors.push(`[${name}] ${e.message}`));
-  await page.goto('http://localhost:4173/'); await page.waitForTimeout(300); await page.keyboard.press('Enter'); // chiude la copertina
+  await page.goto('http://localhost:4173/'); await page.waitForTimeout(300); await page.keyboard.press('Enter'); await page.waitForTimeout(200); if (await page.isVisible('#pick.show')) await page.click('#pickGo'); // copertina e scelta del PM
   await page.waitForTimeout(800);
   if (level) await page.evaluate((i) => window.__wattHero.chooseLevel(i), level);
   await page.screenshot({ path: `${out}/${name}-1-menu.png` });
@@ -82,7 +82,7 @@ async function runRoof(name, ctxOpts) {
   const page = await ctx.newPage();
   page.on('console', (m) => { if (m.type() === 'error' && !/fonts\.(googleapis|gstatic)/.test(m.text()) && !/Failed to load resource/.test(m.text())) errors.push(`[${name}] ${m.text()}`); });
   page.on('pageerror', (e) => errors.push(`[${name}] ${e.message}`));
-  await page.goto('http://localhost:4173/'); await page.waitForTimeout(300); await page.keyboard.press('Enter'); // chiude la copertina
+  await page.goto('http://localhost:4173/'); await page.waitForTimeout(300); await page.keyboard.press('Enter'); await page.waitForTimeout(200); if (await page.isVisible('#pick.show')) await page.click('#pickGo'); // copertina e scelta del PM
   await page.waitForTimeout(800);
   await page.evaluate(() => { window.__wattHero.chooseLevel(2); });
   await page.screenshot({ path: `${out}/${name}-1-menu.png` });
@@ -157,7 +157,7 @@ async function runGarage(name, ctxOpts) {
   const page = await ctx.newPage();
   page.on('console', (m) => { if (m.type() === 'error' && !/fonts\.(googleapis|gstatic)/.test(m.text()) && !/Failed to load resource/.test(m.text())) errors.push(`[${name}] ${m.text()}`); });
   page.on('pageerror', (e) => errors.push(`[${name}] ${e.message}`));
-  await page.goto('http://localhost:4173/'); await page.waitForTimeout(300); await page.keyboard.press('Enter'); // chiude la copertina
+  await page.goto('http://localhost:4173/'); await page.waitForTimeout(300); await page.keyboard.press('Enter'); await page.waitForTimeout(200); if (await page.isVisible('#pick.show')) await page.click('#pickGo'); // copertina e scelta del PM
   await page.waitForTimeout(800);
   await page.evaluate(() => window.__wattHero.chooseLevel(3));
   await page.screenshot({ path: `${out}/${name}-1-menu.png` });
@@ -207,7 +207,7 @@ async function runSolar(name, ctxOpts) {
   const page = await ctx.newPage();
   page.on('console', (m) => { if (m.type() === 'error' && !/fonts\.(googleapis|gstatic)/.test(m.text()) && !/Failed to load resource/.test(m.text())) errors.push(`[${name}] ${m.text()}`); });
   page.on('pageerror', (e) => errors.push(`[${name}] ${e.message}`));
-  await page.goto('http://localhost:4173/'); await page.waitForTimeout(300); await page.keyboard.press('Enter'); // chiude la copertina
+  await page.goto('http://localhost:4173/'); await page.waitForTimeout(300); await page.keyboard.press('Enter'); await page.waitForTimeout(200); if (await page.isVisible('#pick.show')) await page.click('#pickGo'); // copertina e scelta del PM
   await page.waitForTimeout(800);
   await page.evaluate(() => { window.__wattHero.chooseLevel(4); window.__wattHero.start(4); });
   const ev = (f, a) => page.evaluate(f, a);
@@ -282,7 +282,15 @@ async function runTutorial(name, ctxOpts) {
   await page.screenshot({ path: `${out}/${name}-0-copertina.png` });
   await page.tap('#cover');
   await page.waitForTimeout(200);
-  cover.closed = !(await page.isVisible('#cover.show')) && (await page.isVisible('#menu.show'));
+  cover.closed = !(await page.isVisible('#cover.show'));
+  // prima apertura: si sceglie il PM
+  cover.pick = await page.isVisible('#pick.show');
+  cover.pickCount = await page.locator('#pickGrid .pk').count();
+  await page.click('#pickGrid .pk[data-id="luca"]'); await page.waitForTimeout(100);
+  cover.pickName = await page.textContent('#pickName');
+  await page.screenshot({ path: `${out}/${name}-0b-scelta.png` });
+  await page.click('#pickGrid .pk[data-id="matty"]'); await page.click('#pickGo'); await page.waitForTimeout(200);
+  cover.menu = await page.isVisible('#menu.show') && (await page.textContent('#whoName')) === 'Matty';
   await page.waitForTimeout(800);
   await page.click('#startBtn');
   await page.waitForTimeout(300);
@@ -327,4 +335,4 @@ const w = l3.wire;
 const roofOk = w.opened && w.liveCost >= 300 && w.liveCost < 340 && w.wrongCost >= 300 && w.wrongCost < 340 && w.closed && l3.installed && l3.lockedBefore && l3.gear && !l3.locked && l3.reels > 0 && r.entered && r.hot0 === 3 && r.hot3 === 6 && r.irPhase0 === 'ir' && r.irPhase1 === 'ir' && r.tapPhase0 === 'tap' && r.tapPhase3 === 'tap' && r.wrongCost >= 300 && r.wrongCost < 340 && l3.state === 'win';
 const q = l2.quiz;
 const quizOk = q.opened === 3 && q.timeoutClosed && q.timeoutCost >= 200 && q.wrongStaysOpen && q.wrongCost >= 200 && q.wrongCost < 260 && q.allClosed;
-if (errors.length || iphone.state !== 'win' || pc.state !== 'win' || l2.state !== 'win' || !quizOk || !roofOk || !garageOk || !tutOk || !solarOk || !(cover.shown && cover.closed && cover.text === 'Tocca per iniziare')) process.exit(1);
+if (errors.length || iphone.state !== 'win' || pc.state !== 'win' || l2.state !== 'win' || !quizOk || !roofOk || !garageOk || !tutOk || !solarOk || !(cover.shown && cover.closed && cover.text === 'Tocca per iniziare' && cover.pick && cover.pickCount === 14 && cover.pickName === 'Luca' && cover.menu)) process.exit(1);

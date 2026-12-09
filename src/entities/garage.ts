@@ -1,3 +1,4 @@
+import { chargeMul } from '../perks';
 import type { Game } from '../types';
 import { sfx } from '../audio';
 import { burst, floatText } from '../fx';
@@ -92,7 +93,7 @@ export function updateGarage(g: Game, dt: number): 'win' | 'lose' | null {
     for (const s of g.spots) {
       if (!s.plugged || s.car < 0) continue;
       const c = g.cars[s.car];
-      if (c.state === 'park' && c.battery < 100) c.battery = Math.min(100, c.battery + s.kw * T.rate * dt);
+      if (c.state === 'park' && c.battery < 100) c.battery = Math.min(100, c.battery + s.kw * T.rate * chargeMul(g) * dt);
     }
   }
   // partenze

@@ -21,12 +21,13 @@ export function stepPlayer(p: Player, c: Controls, dt: number, solids: Solid[], 
   const ax = (c.right ? 1 : 0) - (c.left ? 1 : 0);
   if (ax) { p.vx += ax * (p.onGround ? 1100 : 750) * dt; p.face = ax as 1 | -1; }
   else { const fr = (p.onGround ? 950 : 220) * dt; p.vx = Math.abs(p.vx) <= fr ? 0 : p.vx - Math.sign(p.vx) * fr; }
-  p.vx = clamp(p.vx, -125, 125);
+  const vmax = 125 * (p.spd ?? 1);
+  p.vx = clamp(p.vx, -vmax, vmax);
   p.coyote = p.onGround ? 0.1 : p.coyote - dt;
   p.jbuf = c.jumpPressed ? 0.12 : p.jbuf - dt;
   let jumped = false;
   if (p.jbuf > 0 && p.coyote > 0) {
-    p.vy = -370; p.jbuf = 0; p.coyote = 0; jumped = true;
+    p.vy = -370 * (p.jmp ?? 1); p.jbuf = 0; p.coyote = 0; jumped = true;
     if (wasRamp?.jumpOff) p.drop = wasRamp; // saltando da questa rampa la si lascia
   }
   p.vy += (p.vy < 0 && !c.jump ? 2400 : 980) * dt; if (p.vy > 520) p.vy = 520;

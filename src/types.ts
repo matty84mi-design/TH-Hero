@@ -68,6 +68,10 @@ export interface LevelData {
   timed?: TimedData;
   /** Livello 5: tetti da progettare (sole e ombre). */
   solar?: SolarSiteData[];
+  /** Colleghi in cameo: posizione e chi preferire (il primo che non è il giocatore). */
+  cameos?: { x: number; y: number; ids: string[] }[];
+  /** Bottiglia di Tisi nascosta. */
+  bottle?: { x: number; y: number };
   spots?: SpotData[];
   cars?: CarData[];
 }
@@ -76,7 +80,7 @@ export type MoverKind = 'chair' | 'forklift' | 'cart' | 'pigeon';
 /** `y` = bordo alto (per il piccione: quota media del volo). */
 export interface MoverData { kind: MoverKind; min: number; max: number; y: number; speed: number }
 export interface VentData { x: number; every: number; on: number; offset: number }
-export interface Mover { data: MoverData; x: number; y: number; dir: 1 | -1; t: number }
+export interface Mover { data: MoverData; x: number; y: number; dir: 1 | -1; t: number; gone?: boolean }
 
 export interface Box { x: number; y: number; w: number; h: number }
 export interface Solid extends Box { t?: PlatformType | 'ground'; oneWay?: boolean; gate?: boolean; off?: boolean }
@@ -86,6 +90,8 @@ export interface Player extends Box {
   coyote: number; jbuf: number; inv: number; act: number;
   /** Rampa da ignorare dopo esserci saltati giù (finché non si tocca un'altra superficie). */
   drop?: Ramp | null;
+  /** Moltiplicatori dei punti di forza (velocità massima, spinta del salto); 1 se assenti. */
+  spd?: number; jmp?: number;
   /** Rampa su cui si sta camminando adesso. */
   onRamp?: Ramp | null;
 }
@@ -93,7 +99,7 @@ export interface Bulb { x: number; y: number; led: boolean; fl: number; seed: nu
 export interface Panel { x: number; y: number; hot: boolean; fixed: boolean }
 export interface Leak { x: number; y: number; fixed: boolean; t: number }
 export interface Meter { x: number; y: number; data: MeterData; fixed: boolean }
-export interface Quiz { m: Meter; sel: number; t: number; wrong: number[] }
+export interface Quiz { m: Meter; sel: number; t: number; max: number; wrong: number[] }
 export interface Dpi { kind: DpiKind; x: number; y: number; got: boolean }
 export interface Reel { d: number; v: number; ang: number }
 export interface Spot { x: number; y: number; kw: number; car: number; plugged: boolean }
@@ -101,11 +107,13 @@ export interface Car { data: CarData; state: 'wait' | 'in' | 'park' | 'out' | 'g
 export interface Comp { kind: CompKind; x: number; y: number; got: boolean }
 /** Collegamenti: conn[cavo] = morsetto collegato (-1 = libero); order = ordine dei morsetti a schermo. */
 export interface Wire { sel: number; conn: number[]; order: number[]; iso: boolean }
-export interface BoxState { s: BoxSpawner; cycle: number; landed: boolean }
+/** smashed: ciclo in cui Luca ha disintegrato il pacco (non si disegna più fino al prossimo). */
+export interface BoxState { s: BoxSpawner; cycle: number; landed: boolean; smashed?: number }
 export interface SolarSite { x: number; y: number; data: SolarSiteData; done: boolean }
 /** Progetto aperto: 'sun' = il sole attraversa il cielo (t in secondi), 'place' = si posano i pannelli, 'done' = superato. */
-export interface Solar { site: SolarSite; phase: 'sun' | 'place' | 'done'; t: number; placed: number[]; tries: number; last: number | null }
-export interface Roof { round: number; phase: 'ready' | 'ir' | 'tap' | 'next'; t: number; hot: number[]; found: number[]; wrong: number[] }
+export interface Solar { site: SolarSite; phase: 'sun' | 'place' | 'done'; t: number; placed: number[]; tries: number; last: number | null; ghost?: number }
+/** ghost: secondi in cui i punti caldi restano visibili in trasparenza (Memoria). */
+export interface Roof { round: number; phase: 'ready' | 'ir' | 'tap' | 'next'; t: number; hot: number[]; found: number[]; wrong: number[]; ghost?: number }
 /** hy/hv: altezza e velocità del saltello (0 = a terra), hcd: attesa prima del prossimo. */
 export interface Enemy { type: 'plug'; x: number; y: number; min: number; max: number; dir: 1 | -1; dead: boolean; hop: boolean; hy: number; hv: number; hcd: number }
 export interface Particle { x: number; y: number; vx: number; vy: number; t: number; c: string; g: number; sz: number }
@@ -144,6 +152,15 @@ export interface Game {
   boxes: BoxState[];
   roof: Roof | null;
   sites: SolarSite[];
+  /** Personaggio scelto (id in characters.ts), null nei test e nei bot: nessun bonus. */
+  char: string | null;
+  /** Collega chiamato in aiuto: id e secondi rimasti. */
+  help: { id: string; t: number } | null;
+  helpUsed: boolean;
+  /** Pannello "Chiama un collega" aperto: tutto fermo. */
+  helpOpen: boolean;
+  /** Bottiglia di Tisi del livello presa in questa partita. */
+  bottle: boolean;
   /** Progetto con il sole aperto (Livello 5), altrimenti null. */
   solar: Solar | null;
   comps: Comp[];

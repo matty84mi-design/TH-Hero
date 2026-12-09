@@ -69,15 +69,15 @@ type Goal = { t: number; act: 'act' | 'thermal' | 'none'; label: string; onFail?
 
 const navCache = new Map<string, Nav>();
 
-export function playGame(L: LevelData, skill: Skill, seed: number, capSeconds = 420): GameResult {
+export function playGame(L: LevelData, skill: Skill, seed: number, capSeconds = 420, char: string | null = null): GameResult {
   const R = rng(seed);
   const realRandom = Math.random;
   Math.random = R; // anche il gioco (guasti del tetto, morsetti, messaggi) usa lo stesso seme
-  try { return run(L, skill, seed, R, capSeconds); } finally { Math.random = realRandom; }
+  try { return run(L, skill, seed, R, capSeconds, char); } finally { Math.random = realRandom; }
 }
 
-function run(L: LevelData, skill: Skill, seed: number, R: () => number, cap: number): GameResult {
-  const g = createGame(L); g.state = 'play';
+function run(L: LevelData, skill: Skill, seed: number, R: () => number, cap: number, char: string | null): GameResult {
+  const g = createGame(L, char); g.state = 'play';
   const vp: Viewport = { cssW: 600, cssH: 390, dpr: 1, scale: 3, viewW: 200, viewH: 130 };
   const on = { win: () => { g.state = 'win'; }, lose: () => { g.state = 'lose'; } };
   clearHeld();

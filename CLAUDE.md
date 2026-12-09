@@ -22,6 +22,7 @@ Documento di progetto: `PROGETTO.md`. Prototipo originale (riferimento, non tocc
 - `src/dev/reachability.ts` esplora un livello con la fisica vera: lo usa il test dei salti · `src/dev/traps.ts` trova i punti senza ritorno
 - `src/dev/sim/` giocatori simulati: `nav.ts` mappa dei movimenti, `bot.ts` bot che gioca solo con i tasti · `src/dev/fakeDom.ts` browser finto per far girare la logica in Node
 - `src/entities/tutorial.ts` + `src/ui/coach.ts` tutorial del Livello 1 (prima partita; bolletta ferma)
+- `src/characters.ts` i 14 colleghi (aspetto, punto di forza, frasi) e il disegno SVG · `src/perks.ts` effetti dei punti di forza · `src/entities/help.ts` chiama un collega · `src/entities/cast.ts` cameo e bottiglie di Tisi · `src/ui/pick.ts` scelta del PM · `src/render/portraits.ts` SVG → immagini per il canvas
 - `src/render/` world, sprites, lighting, thermal, warehouse, garage, rooftops, hazards, atmos (luce e profondità), draw · `src/ui/` cover (copertina), hud, island, modals, messages, icons, solar, finale (premiazione e riepilogo) · `src/finale.ts` calcoli del riepilogo
 - `public/` manifesto, service worker (`sw.js`, aggiorna `CACHE` se cambi la logica) e icone: solo nella build normale, non nella "single"
 - `src/levels/level-N.json` dati del livello (`theme`: factory | office | warehouse | garage | rooftops). Aggiungere un livello = aggiungere un JSON e registrarlo in `src/level.ts`
@@ -33,5 +34,6 @@ Documento di progetto: `PROGETTO.md`. Prototipo originale (riferimento, non tocc
 - Stile: vettoriale flat iOS (decisione v0.2, sostituisce la pixel art). Niente emoji nell'interfaccia: icone SVG a tratto in `src/ui/icons.ts`.
 - Unità di mondo del prototipo (livello alto 270, terreno a 240). Lo zoom mostra almeno 200×120 unità: personaggio grande.
 - HUD e tasti stanno nelle bande laterali: niente deve coprire l'area di gioco tranne la Dynamic Island temporanea.
+- Bot e test giocano senza personaggio (nessun bonus): i numeri di bilanciamento restano quelli di Fase 2. `playGame(..., char)` prova un collega.
 - Fisica: stessi numeri del prototipo (eccezione voluta: `GAME_SPEED = 0.9` in `src/main.ts`). Budget e stelle sono quelli di Fase 2, approvati il 20 nov 2026 dai dati dei bot (`report/`): non cambiarli senza dirlo, e dopo una modifica rifai `npm run balance`.
 - Prima di dire "fatto": `npm run build`, `npm test`, `npm run smoke`.

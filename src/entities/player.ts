@@ -1,6 +1,7 @@
 import type { Game } from '../types';
 import { inp, edge } from '../input';
 import { stepPlayer } from './movement';
+import { jumpMul, speedMul } from '../perks';
 import { sfx } from '../audio';
 import { floatText } from '../fx';
 import { toast } from '../ui/island';
@@ -9,6 +10,7 @@ import { TXT } from '../ui/messages';
 /** Movimento del giocatore (vedi movement.ts) + caduta nelle vasche. */
 export function updatePlayer(g: Game, dt: number, worldBottom: number) {
   const p = g.p;
+  p.spd = speedMul(g); p.jmp = jumpMul(g);
   if (stepPlayer(p, { left: !!inp.left, right: !!inp.right, jump: !!inp.jump, jumpPressed: !!edge.jump }, dt, g.solids, g.level.width, g.ramps)) sfx.jump();
   if (p.onGround) { g.safe.x = p.x; g.safe.y = p.y; }
   p.inv = Math.max(0, p.inv - dt); p.act = Math.max(0, p.act - dt);
