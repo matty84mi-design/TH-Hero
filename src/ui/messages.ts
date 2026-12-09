@@ -30,6 +30,7 @@ export const MSG = {
   tube: ['Pannello LED montato: addio ronzio del neon.', 'Il neon tremolava dal 1998. Ora c\'è luce vera, a metà potenza.', 'Stessa luce, metà dei watt e nessun mal di testa da sfarfallio.'],
   meter: ['Circuito staccato. Ora il quadro consuma solo quello che serve.', 'Misurare per credere: lo spreco era lì, in bella vista sul display.', 'Un kW in meno di notte sono migliaia di € in meno all\'anno.'],
   solar: ['Niente ombre sui pannelli: il cliente risparmia, il camino resta dov\'è.', 'Progetto firmato. Il sole lavora, il geometra applaude.', 'Stringa tutta su una falda: l\'inverter ringrazia.'],
+  pitch: ['Firmato. Mary avrebbe chiuso prima, ma va bene così.', 'Il cliente annuisce: è la soluzione giusta e lo sa.', 'Stretta di mano. Il CFO del cliente, per la prima volta, sorride.'],
   stomp: ['Spina vampira staccata! Ora dorme davvero.', 'Niente più succhiotti di corrente notturni.', 'Lucina rossa dello stand-by spenta per sempre.'],
 };
 
@@ -101,5 +102,8 @@ export const TXT = {
   storageDischarge: 'Batteria in scarica: lo stabilimento usa l\'energia accumulata.',
   storageIdle: 'Batteria a riposo. Né carica né scarica.',
   startStorage: 'Una giornata in 2 minuti. Carica quando costa poco, scarica nei picchi.',
+  wrongPitch: (s: string) => `«${s}? Non c'entra niente col mio problema.» Il cliente si irrigidisce: +200 €.`,
+  pitchTimeout: 'Il cliente guarda l\'orologio e se ne va a un\'altra riunione. +200 €.',
+  startPitch: 'Quattro clienti, quattro problemi. Ascolta bene e proponi la soluzione giusta.',
   quizTimeout: 'Tempo scaduto: il quadro si richiude. +200 € di indecisione.',
 };

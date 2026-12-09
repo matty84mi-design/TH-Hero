@@ -4,12 +4,13 @@ import level3 from './levels/level-3.json';
 import level4 from './levels/level-4.json';
 import level5 from './levels/level-5.json';
 import level6 from './levels/level-6.json';
+import level7 from './levels/level-7.json';
 import type { Game, LevelData, Solid } from './types';
 
 /** Livelli senza porta della Direzione: finiscono a tempo (ricariche, giornata con l'accumulo). */
 export const noDoor = (L: LevelData) => !!(L.timed || L.storage);
 
-export const LEVELS: LevelData[] = [level1 as LevelData, level2 as LevelData, level3 as unknown as LevelData, level4 as unknown as LevelData, level5 as unknown as LevelData, level6 as unknown as LevelData];
+export const LEVELS: LevelData[] = [level1 as LevelData, level2 as LevelData, level3 as unknown as LevelData, level4 as unknown as LevelData, level5 as unknown as LevelData, level6 as unknown as LevelData, level7 as unknown as LevelData];
 
 export function createGame(L: LevelData, char: string | null = null): Game {
   const solids: Solid[] = [{ x: 0, y: 0, w: L.width, h: 16 }];

@@ -33,7 +33,8 @@ export interface SolarSiteData { x: number; y: number; name: string; cols: numbe
 
 /** Un circuito mostrato nella lettura del quadro. `waste` = quello da staccare. */
 export interface Circuit { name: string; sub: string; kw: number; icon: string; waste?: boolean }
-export interface MeterData { x: number; y: number; zone: string; time: string; question: string; circuits: Circuit[] }
+/** `pitch`: riunione con un cliente (Livello 7): le righe sono soluzioni da proporre, senza kW; `limit` = secondi di pazienza. */
+export interface MeterData { x: number; y: number; zone: string; time: string; question: string; circuits: Circuit[]; pitch?: boolean; limit?: number; client?: string }
 
 export interface LevelData {
   id: number;

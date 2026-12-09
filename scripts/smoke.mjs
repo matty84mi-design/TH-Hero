@@ -1,4 +1,4 @@
-// Prova automatica: avvia il gioco in un browser, gioca i Livelli 1-6 fino alla fine e cerca errori in console.
+// Prova automatica: avvia il gioco in un browser, gioca i Livelli 1-7 fino alla fine e cerca errori in console.
 // Uso: npm run build && npm run smoke   (richiede Playwright installato)
 import { createRequire } from 'node:module';
 const { chromium, devices } = createRequire(import.meta.url)('playwright');
@@ -294,6 +294,31 @@ async function runStorage(name, ctxOpts) {
   res.chart = await page.isVisible('#end .dayChart');
   res.nextTxt = await page.textContent('#nextBtn');
   await page.screenshot({ path: `${out}/${name}-3-fine-giornata.png` });
+  await ctx.close();
+  return res;
+}
+
+async function runPitch(name, ctxOpts) {
+  const ctx = await browser.newContext(ctxOpts);
+  const page = await ctx.newPage();
+  page.on('pageerror', (e) => errors.push(`[${name}] ${e.message}`));
+  await page.goto('http://localhost:4173/'); await page.waitForTimeout(300); await page.keyboard.press('Enter'); await page.waitForTimeout(200); if (await page.isVisible('#pick.show')) await page.click('#pickGo');
+  await page.evaluate(() => { window.__wattHero.chooseLevel(6); window.__wattHero.start(6); });
+  const ev = (f, a) => page.evaluate(f, a);
+  const press = async (code) => { await page.keyboard.down(code); await page.waitForTimeout(60); await page.keyboard.up(code); await page.waitForTimeout(80); };
+  const res = {};
+  const ms = await ev(() => window.__wattHero.game.meters.map((m) => [m.x, m.y, m.data.circuits.findIndex((c) => c.waste)]));
+  for (const [n, [x, y, right]] of ms.entries()) {
+    await ev(([x, y]) => { const g = window.__wattHero.game; g.p.x = x + 6; g.p.y = y; g.p.vx = g.p.vy = 0; g.p.inv = 2; }, [x, y]); await page.waitForTimeout(250);
+    await press('KeyE');
+    if (n === 0) { res.open = await page.isVisible('#quiz.show.pitch'); res.go = await page.textContent('#quizGo'); res.noKw = !(await page.isVisible('#quiz .qkw')); await page.screenshot({ path: `${out}/${name}-1-riunione.png` }); const b0 = await ev(() => window.__wattHero.game.bill); await page.click(`#quizRows button[data-i="${right === 0 ? 1 : 0}"]`); await page.click('#quizGo'); await page.waitForTimeout(150); res.wrongCost = Math.round((await ev(() => window.__wattHero.game.bill)) - b0); }
+    await page.click(`#quizRows button[data-i="${right}"]`); await page.click('#quizGo'); await page.waitForTimeout(200);
+  }
+  res.fixed = await ev(() => window.__wattHero.game.fixed);
+  await page.screenshot({ path: `${out}/${name}-2-firmati.png` });
+  await ev(async () => { const g = window.__wattHero.game; g.p.x = g.level.door.x + 8; g.p.y = 200; await new Promise((r) => setTimeout(r, 600)); });
+  res.state = await ev(() => window.__wattHero.game.state);
+  res.nextTxt = await page.textContent('#nextBtn');
   await page.click('#nextBtn'); await page.waitForTimeout(400);
   res.ceremony = await page.isVisible('#finale.show:not(.summary)');
   await page.waitForTimeout(3000); await page.screenshot({ path: `${out}/${name}-4-premiazione.png` });
@@ -360,8 +385,9 @@ const l4 = await runGarage('l4-iphone', { ...devices['iPhone 13 landscape'] });
 const l5 = await runSolar('l5-iphone', { ...devices['iPhone 13 landscape'] });
 const l5pc = await runSolar('l5-pc', { viewport: { width: 1440, height: 860 } });
 const l6 = await runStorage('l6-iphone', { ...devices['iPhone 13 landscape'] });
+const l7 = await runPitch('l7-iphone', { ...devices['iPhone 13 landscape'] });
 await browser.close(); server.close();
-console.log(JSON.stringify({ l6, cover, tut, iphone, pc, l2, l3, l4, l5, l5pc, errors }, null, 2));
+console.log(JSON.stringify({ l6, l7, cover, tut, iphone, pc, l2, l3, l4, l5, l5pc, errors }, null, 2));
 const solarOk = [l5, l5pc].every((s) => s.yardCost >= 300 && s.yardCost < 800 /* 300 € + la bolletta che corre durante la caduta */ && s.opened === 3 && s.sunPhase && s.blockedDuringSun && s.wrongCost >= 300 && s.wrongCost < 340 && s.wrongStaysOpen && s.approved === 3 && s.fixed === 5 && s.state === 'win' && s.nextTxt === 'Livello successivo');
 const S = tut.steps;
 const tutOk = S[0].show && S[0].hint === 'left,right' && S[1].hint === 'jump' && S[2].hint === 'act' && S[3].hint === 'thermal' && S[4].show && !S[5].show && S.slice(0, 4).every((x) => x.bill === 0) && tut.billRuns && !tut.again;
@@ -371,4 +397,4 @@ const w = l3.wire;
 const roofOk = w.opened && w.liveCost >= 300 && w.liveCost < 340 && w.wrongCost >= 300 && w.wrongCost < 340 && w.closed && l3.installed && l3.lockedBefore && l3.gear && !l3.locked && l3.reels > 0 && r.entered && r.hot0 === 3 && r.hot3 === 6 && r.irPhase0 === 'ir' && r.irPhase1 === 'ir' && r.tapPhase0 === 'tap' && r.tapPhase3 === 'tap' && r.wrongCost >= 300 && r.wrongCost < 340 && l3.state === 'win';
 const q = l2.quiz;
 const quizOk = q.opened === 3 && q.timeoutClosed && q.timeoutCost >= 200 && q.wrongStaysOpen && q.wrongCost >= 200 && q.wrongCost < 260 && q.allClosed;
-if (errors.length || iphone.state !== 'win' || pc.state !== 'win' || l2.state !== 'win' || !quizOk || !roofOk || !garageOk || !tutOk || !solarOk || !(l6.charge === 'charge' && l6.socUp && l6.discharge === 'discharge' && l6.hud === 'IN SCARICA' && l6.trips >= 1 && l6.tripCost >= 500 && l6.state === 'win' && l6.chart && l6.nextTxt === 'Alla premiazione' && l6.ceremony && l6.rows === 6 && l6.menu) || !(cover.shown && cover.closed && cover.text === 'Tocca per iniziare' && cover.pick && cover.pickCount === 14 && cover.pickName === 'Luca' && cover.menu)) process.exit(1);
+if (errors.length || iphone.state !== 'win' || pc.state !== 'win' || l2.state !== 'win' || !quizOk || !roofOk || !garageOk || !tutOk || !solarOk || !(l6.charge === 'charge' && l6.socUp && l6.discharge === 'discharge' && l6.hud === 'IN SCARICA' && l6.trips >= 1 && l6.tripCost >= 500 && l6.state === 'win' && l6.chart && l6.nextTxt === 'Livello successivo') || !(l7.open && l7.go === 'Proponi' && l7.noKw && l7.wrongCost >= 200 && l7.wrongCost < 260 && l7.fixed === 4 && l7.state === 'win' && l7.nextTxt === 'Alla premiazione' && l7.ceremony && l7.rows === 7 && l7.menu) || !(cover.shown && cover.closed && cover.text === 'Tocca per iniziare' && cover.pick && cover.pickCount === 14 && cover.pickName === 'Luca' && cover.menu)) process.exit(1);

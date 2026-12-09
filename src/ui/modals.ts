@@ -44,7 +44,8 @@ function missions(L: LevelData) {
     : ['bulb', '#FFD27A', '#3A3018', `${L.bulbs.length} lampadine`, 'Cambiale con le LED.']);
   if (hot) tiles.push(['flame', '#FF9F45', '#3D2414', `${hot} quadri caldi`, `Li smaschera solo la termocamera.${decoys ? ` ${decoys === 1 ? 'Uno è sano' : `${decoys} sono sani`}: non smontarli.` : ''}`]);
   if (L.leaks.length) tiles.push(['wind', '#7FE3FF', '#14323D', `${L.leaks.length} perdite d'aria`, 'Segui il sibilo e tappale.']);
-  if (L.meters.length) tiles.push(['gauge', '#7FC4FF', '#16304A', `${L.meters.length} misuratori`, 'Leggi il quadro e stacca il circuito che spreca. Hai 10 secondi.']);
+  if (L.meters.some((m) => m.pitch)) tiles.push(['boss', '#FFD27A', '#3A3018', `${L.meters.length} clienti`, `Ascolta l'obiezione e proponi la soluzione giusta. Pazienza: ${L.meters[0].limit ?? 20} secondi.`]);
+  else if (L.meters.length) tiles.push(['gauge', '#7FC4FF', '#16304A', `${L.meters.length} misuratori`, 'Leggi il quadro e stacca il circuito che spreca. Hai 10 secondi.']);
   if (L.enemies.length) tiles.push(['plug', '#D4DCF0', '#2A2E40', 'Spine vampire', 'Succhiano corrente. Saltagli sopra: se ti mordono, +300 €.']);
   $('mis').style.setProperty('--cols', String(Math.min(4, tiles.length)));
   $('mis').innerHTML = tiles.slice(0, 4).map(([ic, c, b, t, s]) => `<div><i style="--c:${c};--b:${b}">${icon(ic, 17)}</i><b>${t}</b><span>${s}</span></div>`).join('');

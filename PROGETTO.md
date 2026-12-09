@@ -359,3 +359,17 @@ A fine giornata il riepilogo mostra il grafico: carico senza batteria, potenza p
 ## Livelli tutti aperti (fase di prova, 9 dic 2026)
 
 Per i test tutti i 6 livelli si giocano in qualunque ordine: `ALL_OPEN = true` in `src/storage.ts`. Lo sblocco in sequenza continua a essere salvato: rimettendo `false` torna a funzionare come prima.
+
+## Livello 7 · Consorzio Clienti Difficili · Trattativa (v1.2, 9 dic 2026)
+
+Proposto con i livelli 7-10 (mockup sulla tavola); scelto per primo e messo come Livello 7, l'ultimo prima della premiazione. Uffici con 4 sale riunioni: a ogni tavolo il cliente fa un'obiezione e si sceglie la soluzione giusta tra 4. Stesso pannello della lettura dei quadri (Livello 2), senza kW, con le spiegazioni sotto ogni proposta.
+
+| Cliente | Obiezione | Soluzione giusta |
+| --- | --- | --- |
+| Forni Rossi | penali quando parte il forno | accumulo con taglio dei picchi |
+| Logistica Nord | tetto a sud, lavorano di giorno | fotovoltaico in autoconsumo |
+| Magazzini Bui | luci accese di notte dove non passa nessuno | LED con sensori di presenza |
+| Uffici Verdi | ricarica delle auto con il contatore al limite | colonnine con gestione dinamica dei carichi |
+
+Pazienza 20 s (Analista: 25 s); proposta sbagliata o pazienza finita = +200 €. Poi la porta d'uscita. Bot (40 partite): esperto ~4.900 €, medio ~7.000 €, principiante ~9.800 €. Budget 12.000 €, 3 stelle sotto 5.200 €, 2 sotto 7.600 €.
+Analista ora vale "+5 secondi" ovunque (quadri 10 → 15, clienti 20 → 25). Restano da sviluppare: Cantina (Tisi e Tonia), Cabina (Giò), Sala monitoraggio (Raf e Jack).

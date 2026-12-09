@@ -20,7 +20,7 @@ export const FORCES: Record<Force, { name: string; desc: string; color: string; 
   memoria: { name: 'Memoria', desc: 'Punti caldi e ombre restano visibili 3 secondi in più', color: '#BF5AF2', icon: 'panel' },
   negoziatore: { name: 'Negoziatore', desc: 'La bolletta corre il 10% più piano', color: '#FFD23A', icon: 'tag' },
   sicurezza: { name: 'Sicurezza', desc: 'Ogni colpo costa la metà: 150 €', color: '#FF453A', icon: 'helmet' },
-  analista: { name: 'Analista', desc: '15 secondi per leggere i quadri invece di 10', color: '#64D2FF', icon: 'gauge' },
+  analista: { name: 'Analista', desc: '5 secondi in più per leggere quadri e clienti', color: '#64D2FF', icon: 'gauge' },
   saltatore: { name: 'Saltatore', desc: 'Salta il 10% più in alto', color: '#FF9F0A', icon: 'up' },
   capo: { name: 'Il Capo', desc: 'Veloce, e spine e ostacoli si disintegrano al contatto', color: '#FFD23A', icon: 'bolt' },
 };

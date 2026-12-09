@@ -415,3 +415,9 @@ html.storage .cnt.bat { display: flex; }
 .batMode { font-size: 10px; font-weight: 800; letter-spacing: .4px; color: #9AA6BF; } .batMode.charge { color: #34C759; } .batMode.discharge { color: #FF9F0A; }
 
 .dayChart { display: block; width: 100%; max-height: 32vh; margin-top: 8px; font-family: Inter, system-ui, sans-serif; }
+
+/* Livello 7: riunioni con i clienti (stesso pannello dei quadri, senza kW) */
+#quiz.pitch .qbar, #quiz.pitch .qkw { display: none; }
+#quiz.pitch .qrow { height: auto; min-height: 42px; padding: 5px 12px; }
+#quiz.pitch .qname { width: auto; flex: 1; }
+#quiz.pitch .qname span { white-space: normal; overflow: visible; }

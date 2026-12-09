@@ -1,0 +1,451 @@
+{
+  "id": 7,
+  "name": "Consorzio Clienti Difficili",
+  "motto": "«Ci pensiamo e le facciamo sapere»",
+  "theme": "office",
+  "next": "Hai finito tutti i livelli. Per ora: l'ufficio tecnico sta già disegnando il prossimo.",
+  "width": 3600,
+  "ground": 240,
+  "viewHeight": 270,
+  "budget": 12000,
+  "stars": {
+    "three": 5200,
+    "two": 7600
+  },
+  "bill": {
+    "base": 20,
+    "waste": 160
+  },
+  "start": {
+    "x": 40,
+    "y": 200
+  },
+  "grounds": [
+    {
+      "from": 0,
+      "to": 3600
+    }
+  ],
+  "pits": [],
+  "platforms": [
+    {
+      "type": "counter",
+      "x": 150,
+      "y": 206,
+      "w": 80,
+      "h": 34
+    },
+    {
+      "type": "shelf",
+      "x": 250,
+      "y": 170,
+      "w": 64,
+      "h": 8
+    },
+    {
+      "type": "desk",
+      "x": 570,
+      "y": 214,
+      "w": 96,
+      "h": 26
+    },
+    {
+      "type": "cabinet",
+      "x": 700,
+      "y": 192,
+      "w": 28,
+      "h": 48
+    },
+    {
+      "type": "bookcase",
+      "x": 760,
+      "y": 150,
+      "w": 40,
+      "h": 90
+    },
+    {
+      "type": "shelf",
+      "x": 830,
+      "y": 122,
+      "w": 80,
+      "h": 8
+    },
+    {
+      "type": "desk",
+      "x": 1110,
+      "y": 214,
+      "w": 96,
+      "h": 26
+    },
+    {
+      "type": "desk",
+      "x": 1420,
+      "y": 214,
+      "w": 160,
+      "h": 26
+    },
+    {
+      "type": "shelf",
+      "x": 1480,
+      "y": 160,
+      "w": 60,
+      "h": 8
+    },
+    {
+      "type": "cabinet",
+      "x": 1930,
+      "y": 192,
+      "w": 28,
+      "h": 48
+    },
+    {
+      "type": "server",
+      "x": 1980,
+      "y": 150,
+      "w": 40,
+      "h": 90
+    },
+    {
+      "type": "server",
+      "x": 2060,
+      "y": 150,
+      "w": 40,
+      "h": 90
+    },
+    {
+      "type": "server",
+      "x": 2140,
+      "y": 180,
+      "w": 40,
+      "h": 60
+    },
+    {
+      "type": "counter",
+      "x": 2560,
+      "y": 206,
+      "w": 96,
+      "h": 34
+    },
+    {
+      "type": "shelf",
+      "x": 2690,
+      "y": 165,
+      "w": 70,
+      "h": 8
+    },
+    {
+      "type": "cabinet",
+      "x": 2860,
+      "y": 192,
+      "w": 32,
+      "h": 48
+    },
+    {
+      "type": "cabinet",
+      "x": 3205,
+      "y": 192,
+      "w": 28,
+      "h": 48
+    },
+    {
+      "type": "bookcase",
+      "x": 3250,
+      "y": 150,
+      "w": 40,
+      "h": 90
+    },
+    {
+      "type": "cabinet",
+      "x": 802,
+      "y": 192,
+      "w": 26,
+      "h": 48
+    },
+    {
+      "type": "cabinet",
+      "x": 2022,
+      "y": 192,
+      "w": 36,
+      "h": 48
+    },
+    {
+      "type": "cabinet",
+      "x": 3292,
+      "y": 192,
+      "w": 28,
+      "h": 48
+    }
+  ],
+  "signs": [
+    {
+      "x": 48,
+      "text": "CONSORZIO CLIENTI DIFFICILI"
+    },
+    {
+      "x": 440,
+      "text": "SALA A"
+    },
+    {
+      "x": 1290,
+      "text": "SALA B"
+    },
+    {
+      "x": 2440,
+      "text": "SALA C"
+    },
+    {
+      "x": 2960,
+      "text": "DIREZIONE"
+    },
+    {
+      "x": 3180,
+      "text": "USCITA >"
+    }
+  ],
+  "door": {
+    "x": 3460,
+    "y": 192,
+    "w": 32,
+    "h": 48
+  },
+  "bulbs": [],
+  "panels": [],
+  "leaks": [],
+  "meters": [
+    {
+      "x": 470,
+      "y": 206,
+      "zone": "Forni Rossi S.p.A. · Sala riunioni A",
+      "time": "09:30",
+      "question": "«Paghiamo penali ogni volta che parte il forno: la potenza va oltre il contratto.»",
+      "circuits": [
+        {
+          "name": "Fotovoltaico sul tetto",
+          "sub": "produce di giorno, ma il forno parte la sera",
+          "kw": 0,
+          "icon": "sun"
+        },
+        {
+          "name": "Accumulo con taglio dei picchi",
+          "sub": "la batteria copre il forno quando parte",
+          "kw": 0,
+          "icon": "battery",
+          "waste": true
+        },
+        {
+          "name": "Lampade LED",
+          "sub": "risparmio vero, ma non sui picchi",
+          "kw": 0,
+          "icon": "bulb"
+        },
+        {
+          "name": "Cambiare fornitore",
+          "sub": "il contratto da 400 kW resta",
+          "kw": 0,
+          "icon": "tag"
+        }
+      ],
+      "pitch": true,
+      "limit": 20
+    },
+    {
+      "x": 1330,
+      "y": 206,
+      "zone": "Logistica Nord S.r.l. · Sala riunioni B",
+      "time": "11:00",
+      "question": "«Abbiamo un tetto enorme esposto a sud e lavoriamo solo di giorno.»",
+      "circuits": [
+        {
+          "name": "Fotovoltaico in autoconsumo",
+          "sub": "produce proprio quando consumate",
+          "kw": 0,
+          "icon": "sun",
+          "waste": true
+        },
+        {
+          "name": "Colonnine di ricarica",
+          "sub": "utili, ma non è il vostro problema",
+          "kw": 0,
+          "icon": "car"
+        },
+        {
+          "name": "Accumulo da solo",
+          "sub": "senza produzione non risparmia molto",
+          "kw": 0,
+          "icon": "battery"
+        },
+        {
+          "name": "Rifasamento",
+          "sub": "riguarda l'energia reattiva",
+          "kw": 0,
+          "icon": "gauge"
+        }
+      ],
+      "pitch": true,
+      "limit": 20
+    },
+    {
+      "x": 2470,
+      "y": 206,
+      "zone": "Magazzini Bui S.p.A. · Sala riunioni C",
+      "time": "14:30",
+      "question": "«Le luci del magazzino restano accese tutta la notte, anche dove non passa nessuno.»",
+      "circuits": [
+        {
+          "name": "Termografia dei quadri",
+          "sub": "trova i punti caldi, non le luci accese",
+          "kw": 0,
+          "icon": "camera"
+        },
+        {
+          "name": "LED con sensori di presenza",
+          "sub": "luce solo dove e quando serve",
+          "kw": 0,
+          "icon": "bulb",
+          "waste": true
+        },
+        {
+          "name": "Fotovoltaico",
+          "sub": "di notte non produce",
+          "kw": 0,
+          "icon": "sun"
+        },
+        {
+          "name": "Contratto biorario",
+          "sub": "paghi meno, ma sprechi uguale",
+          "kw": 0,
+          "icon": "clock"
+        }
+      ],
+      "pitch": true,
+      "limit": 20
+    },
+    {
+      "x": 3010,
+      "y": 206,
+      "zone": "Uffici Verdi S.r.l. · Direzione",
+      "time": "17:00",
+      "question": "«I dipendenti vogliono ricaricare l'auto in azienda, ma il contatore è già al limite.»",
+      "circuits": [
+        {
+          "name": "Aumentare la potenza a 3 volte",
+          "sub": "costoso e spesso non serve",
+          "kw": 0,
+          "icon": "bolt"
+        },
+        {
+          "name": "Vietare le auto elettriche",
+          "sub": "i dipendenti non ringraziano",
+          "kw": 0,
+          "icon": "x"
+        },
+        {
+          "name": "Colonnine con gestione dinamica",
+          "sub": "dividono la potenza disponibile tra le auto",
+          "kw": 0,
+          "icon": "car",
+          "waste": true
+        },
+        {
+          "name": "Lampade LED",
+          "sub": "risparmio vero, ma non è il punto",
+          "kw": 0,
+          "icon": "bulb"
+        }
+      ],
+      "pitch": true,
+      "limit": 20
+    }
+  ],
+  "enemies": [
+    {
+      "type": "plug",
+      "x": 420,
+      "y": 222,
+      "min": 410,
+      "max": 540
+    },
+    {
+      "type": "plug",
+      "x": 1000,
+      "y": 222,
+      "min": 930,
+      "max": 1090
+    },
+    {
+      "type": "plug",
+      "x": 1700,
+      "y": 222,
+      "min": 1610,
+      "max": 1770,
+      "hop": true
+    },
+    {
+      "type": "plug",
+      "x": 2300,
+      "y": 222,
+      "min": 2240,
+      "max": 2440
+    },
+    {
+      "type": "plug",
+      "x": 3000,
+      "y": 222,
+      "min": 2910,
+      "max": 3090
+    },
+    {
+      "type": "plug",
+      "x": 3340,
+      "y": 222,
+      "min": 3300,
+      "max": 3400
+    },
+    {
+      "type": "plug",
+      "x": 1850,
+      "y": 222,
+      "min": 1800,
+      "max": 1920
+    },
+    {
+      "type": "plug",
+      "x": 2700,
+      "y": 222,
+      "min": 2660,
+      "max": 2840,
+      "hop": true
+    }
+  ],
+  "movers": [
+    {
+      "kind": "chair",
+      "min": 1220,
+      "max": 1410,
+      "y": 224,
+      "speed": 55
+    },
+    {
+      "kind": "chair",
+      "min": 2440,
+      "max": 2555,
+      "y": 224,
+      "speed": 48
+    }
+  ],
+  "cameos": [
+    {
+      "x": 240,
+      "y": 240,
+      "ids": [
+        "mary",
+        "rick",
+        "luca"
+      ]
+    }
+  ],
+  "bottle": {
+    "x": 870,
+    "y": 122
+  }
+}

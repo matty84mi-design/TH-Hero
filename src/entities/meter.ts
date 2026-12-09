@@ -16,7 +16,7 @@ const kw = (v: number) => v.toLocaleString('it-IT', { minimumFractionDigits: 1, 
 
 /** Apre la lettura del quadro. Il giocatore e le spine vampire si fermano, la bolletta no. */
 export function openQuiz(g: Game, m: Meter) {
-  const t = quizTime(g, QUIZ_TIME);
+  const t = quizTime(g, m.data.limit ?? QUIZ_TIME);
   g.quiz = { m, sel: 0, t, max: t, wrong: [] };
   clearHeld(); sfx.cam();
   renderQuiz(g.quiz);
@@ -42,14 +42,14 @@ export function confirmCircuit(g: Game) {
     const m = q.m; closeQuiz(g);
     m.fixed = true; fixOne(g); sfx.big();
     burst(g, m.x + 12, m.y + 8, '#7fc4ff', 20, 100);
-    floatText(g, m.x + 12, m.y - 6, `−${kw(c.kw)} kW`, '#7fe3ff');
-    toast('meter', pick(MSG.meter));
+    floatText(g, m.x + 12, m.y - 6, m.data.pitch ? 'Firmato!' : `−${kw(c.kw)} kW`, '#7fe3ff');
+    toast('meter', pick(m.data.pitch ? MSG.pitch : MSG.meter), m.data.pitch ? 'Contratto firmato' : undefined);
     return;
   }
   if (q.wrong.includes(q.sel)) return;
   q.wrong.push(q.sel); g.bill += WRONG_COST; sfx.hurt();
   floatText(g, g.p.x + 6, g.p.y - 6, `+${WRONG_COST} €`, '#ff6b6b');
-  toast('wrong', TXT.wrongCircuit(c.name));
+  toast('wrong', q.m.data.pitch ? TXT.wrongPitch(c.name) : TXT.wrongCircuit(c.name), q.m.data.pitch ? 'Proposta sbagliata' : undefined);
   // dopo un errore nessuna riga resta selezionata: un secondo tocco non deve pagare un circuito non scelto
   q.sel = -1; renderQuiz(q);
 }
@@ -60,7 +60,7 @@ export function updateQuiz(g: Game, dt: number) {
   if (q.t <= 0) {
     closeQuiz(g); g.bill += WRONG_COST; sfx.no();
     floatText(g, g.p.x + 6, g.p.y - 6, `+${WRONG_COST} €`, '#ff6b6b');
-    toast('timeout', TXT.quizTimeout);
+    toast('timeout', q.m.data.pitch ? TXT.pitchTimeout : TXT.quizTimeout);
     return;
   }
   setQuizTimer(q.t / q.max);

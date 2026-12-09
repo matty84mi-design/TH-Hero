@@ -31,7 +31,12 @@ export function bindQuiz(h: QuizHandlers) {
 }
 
 export function renderQuiz(q: Quiz) {
-  const d = q.m.data, max = Math.max(...d.circuits.map((c) => c.kw));
+  const d = q.m.data, max = Math.max(...d.circuits.map((c) => c.kw), 0.001), pitch = !!d.pitch;
+  $('quiz').classList.toggle('pitch', pitch);
+  const badge = document.querySelector('#quiz .qbadge'); if (badge) badge.innerHTML = icon(pitch ? 'boss' : 'gauge', 19);
+  const clk = document.querySelector('#quiz .qclock svg'); if (clk) clk.outerHTML = icon(pitch ? 'clock' : 'moon', 14);
+  $('quizGo').querySelector('span')!.textContent = pitch ? 'Proponi' : 'Stacca circuito';
+  $('quizNote').textContent = pitch ? `Il cliente ha ${q.max} secondi di pazienza · proposta sbagliata = +200 €` : 'La bolletta non si ferma mentre leggi · errore = +200 €';
   $('quizZone').textContent = d.zone;
   $('quizQ').textContent = d.question;
   $('quizTime').textContent = d.time;
@@ -39,7 +44,7 @@ export function renderQuiz(q: Quiz) {
     const wrong = q.wrong.includes(i), sel = i === q.sel && !wrong;
     return `<button type="button" class="qrow${sel ? ' sel' : ''}${wrong ? ' wrong' : ''}" data-i="${i}" ${wrong ? 'disabled' : ''} aria-pressed="${sel}">
       <span class="qic">${icon(wrong ? 'x' : c.icon, 16)}</span>
-      <span class="qname"><b>${c.name}</b><span>${wrong ? 'Non era questo: +200 €' : c.sub}</span></span>
+      <span class="qname"><b>${c.name}</b><span>${wrong ? (pitch ? 'Bocciata: +200 €' : 'Non era questo: +200 €') : c.sub}</span></span>
       <span class="qbar"><i style="width:${Math.max(4, (c.kw / max) * 100)}%"></i></span>
       <span class="qkw">${kw(c.kw)}</span></button>`;
   }).join('');

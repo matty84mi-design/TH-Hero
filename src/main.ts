@@ -76,7 +76,7 @@ function start(i = cur) {
   hideQuiz(); hideRoof(); hideSolar(); hideWiring(); hideCoach(); hideHelp(); resetHud(g); updateHud(g); hideModals();
   followCamera(g, 0, vp, true);
   if (cur === 0 && !tutorialDone()) { startTutorial(g); return; }
-  toast('start', g.level.theme === 'office' ? TXT.startOffice : g.level.theme === 'warehouse' ? (g.comps.length ? TXT.startInverter : TXT.startWarehouse) : g.level.storage ? TXT.startStorage : g.level.timed ? TXT.startGarage : g.level.theme === 'rooftops' ? TXT.startRooftops : TXT.start);
+  toast('start', g.level.theme === 'office' ? TXT.startOffice : g.level.theme === 'warehouse' ? (g.comps.length ? TXT.startInverter : TXT.startWarehouse) : g.level.meters.some((m) => m.pitch) ? TXT.startPitch : g.level.storage ? TXT.startStorage : g.level.timed ? TXT.startGarage : g.level.theme === 'rooftops' ? TXT.startRooftops : TXT.start);
 }
 function win() { g.state = 'win'; sfx.win(); silenceHiss(); showWin(g, cur + 1 < LEVELS.length); }
 function lose() { g.state = 'lose'; sfx.lose(); silenceHiss(); showLose(g); }

@@ -137,3 +137,22 @@ describe('avvisi', () => {
     for (const L of LEVELS) { const g = createGame(L); for (let t = 0; t < 30; t += 0.5) { menuCamera(g, 0.5, vp); expect(g.cam).toBeLessThanOrEqual(Math.max(0, L.width - vp.viewW) + 0.001); } }
   });
 });
+
+describe('Livello 7: riunioni con i clienti', () => {
+  const L7 = LEVELS[6];
+  it('4 clienti, ognuno con una sola soluzione giusta e 20 secondi di pazienza', () => {
+    expect(L7.meters).toHaveLength(4);
+    for (const m of L7.meters) { expect(m.pitch).toBe(true); expect(m.limit).toBe(20); expect(m.circuits.filter((c) => c.waste)).toHaveLength(1); }
+  });
+  it('proposta sbagliata = +200 €, giusta = contratto firmato; Raf ha 5 secondi in più', () => {
+    const g = createGame(L7), m = g.meters[0], right = m.data.circuits.findIndex((c) => c.waste);
+    openQuiz(g, m); expect(g.quiz!.t).toBe(20);
+    selectCircuit(g, right === 0 ? 1 : 0); confirmCircuit(g); expect(g.bill).toBe(200);
+    selectCircuit(g, right); confirmCircuit(g); expect(m.fixed).toBe(true); expect(g.fixed).toBe(1);
+    const r = createGame(L7, 'raf'); openQuiz(r, r.meters[1]); expect(r.quiz!.t).toBe(25);
+  });
+  it('se finisce la pazienza il cliente se ne va: +200 €', () => {
+    const g = createGame(L7); openQuiz(g, g.meters[2]); updateQuiz(g, 21);
+    expect(g.quiz).toBeNull(); expect(g.bill).toBe(200);
+  });
+});

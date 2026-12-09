@@ -32,7 +32,7 @@ export const catNames = (g: Game): Record<keyof Counts, [string, string]> => ({
   b: g.level.theme === 'office' ? ['tubo al neon', 'tubi al neon'] : ['lampadina', 'lampadine'],
   p: ['quadro', 'quadri'],
   l: ['perdita', 'perdite'],
-  m: ['misuratore', 'misuratori'],
+  m: g.level.meters.some((x) => x.pitch) ? ['cliente', 'clienti'] : ['misuratore', 'misuratori'],
   r: ['manche sul tetto', 'manche sul tetto'],
   s: ['progetto', 'progetti'],
 });

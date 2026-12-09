@@ -14,7 +14,8 @@ export function usefulForces(g: Game): Force[] {
   const L = g.level, out: Force[] = [];
   if (L.timed) out.push('mobilita', 'velocista');
   if (L.storage) out.push('negoziatore', 'velocista', 'sicurezza');
-  if (L.meters.length) out.push('analista');
+  if (L.meters.some((m) => m.pitch)) out.push('analista', 'negoziatore');
+  else if (L.meters.length) out.push('analista');
   if (L.roof || L.solar) out.push('memoria');
   if (L.panels.some((p) => p.hot)) out.push('termico');
   if (L.enemies.length || L.movers?.length || L.reels) out.push('sicurezza');

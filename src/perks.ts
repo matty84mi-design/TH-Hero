@@ -21,7 +21,8 @@ export const jumpMul = (g: Game) => (has(g, 'saltatore') ? Math.sqrt(1.1) : 1);
 export const thermalDrain = (g: Game) => (has(g, 'termico') ? 5.5 : 11);
 /** Memoria: dopo la termografia o il sole, i punti caldi e le ombre restano visibili in trasparenza per qualche secondo (senza attese in più). */
 export const ghostTime = (g: Game) => (has(g, 'memoria') ? 3 : 0);
-export const quizTime = (g: Game, base: number) => (has(g, 'analista') ? 15 : base);
+/** Analista: 5 secondi in più per leggere (quadri 10 → 15, riunioni 20 → 25). */
+export const quizTime = (g: Game, base: number) => (has(g, 'analista') ? base + 5 : base);
 export const hitCost = (g: Game, base: number) => (has(g, 'sicurezza') ? Math.round(base / 2) : base);
 export const chargeMul = (g: Game) => (has(g, 'mobilita') ? 1.15 : 1);
 export const billMul = (g: Game) => (has(g, 'negoziatore') ? 0.9 : 1);

@@ -33,6 +33,7 @@ export function resetHud(g: Game) {
   if (timed) $('powMax').textContent = String(g.level.timed!.limit);
   const ic = $('cB').querySelector('i')!;
   ic.innerHTML = icon(g.level.theme === 'office' ? 'tube' : 'bulb', 16);
+  $('cM').querySelector('i')!.innerHTML = icon(g.level.meters.some((m) => m.pitch) ? 'boss' : 'gauge', 16);
   $('cB').style.setProperty('--c', g.level.theme === 'office' ? '#E6FFB8' : '#FFD27A');
 }
 

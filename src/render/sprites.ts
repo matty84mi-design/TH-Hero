@@ -177,7 +177,26 @@ export function drawBulb(ctx: Ctx, b: Bulb, office = false) {
 }
 
 /** Quadro di zona con il misuratore: display con i kW e un mini grafico. */
+/** Tavolo della riunione con il cliente (Livello 7). x,y come i quadri: 24×34, base a y+34. */
+function drawMeeting(ctx: Ctx, m: Meter, time: number) {
+  const { x, y } = m, by = y + 34;
+  // cliente dietro il tavolo: giacca, testa, sopracciglio scettico (sorride a contratto firmato)
+  rr(ctx, x + 2, by - 24, 12, 14, 4, m.fixed ? '#2E6B45' : '#4A3A6A');
+  rr(ctx, x + 4, by - 33, 9, 9, 3.5, '#F0C29C'); rr(ctx, x + 4, by - 34, 9, 3, 1.5, '#6B6B70');
+  circle(ctx, x + 7, by - 29, 0.7, '#1B1B1B'); circle(ctx, x + 10.5, by - 29, 0.7, '#1B1B1B');
+  ctx.strokeStyle = '#3A2A20'; ctx.lineWidth = 0.6; ctx.beginPath();
+  if (m.fixed) { ctx.moveTo(x + 7, by - 26.5); ctx.quadraticCurveTo(x + 8.8, by - 25, x + 10.5, by - 26.5); }
+  else { ctx.moveTo(x + 6, by - 31 - Math.sin(time * 3) * 0.4); ctx.lineTo(x + 8, by - 30.6); ctx.moveTo(x + 7.2, by - 26); ctx.lineTo(x + 10.4, by - 26); }
+  ctx.stroke();
+  // tavolo
+  rr(ctx, x - 6, by - 12, 36, 3, 1, '#C9B79A'); rect(ctx, x - 4, by - 9, 2, 9, '#8A7A60'); rect(ctx, x + 26, by - 9, 2, 9, '#8A7A60');
+  rr(ctx, x + 15, by - 16, 7, 4, 0.6, '#E8EEF5'); // contratto
+  if (m.fixed) { ctx.strokeStyle = '#34C759'; ctx.lineWidth = 0.8; ctx.beginPath(); ctx.moveTo(x + 16.5, by - 14); ctx.lineTo(x + 18, by - 12.8); ctx.lineTo(x + 20.5, by - 15.2); ctx.stroke(); }
+  else circle(ctx, x + 23, by - 37, 1.6, Math.floor(time * 3) % 2 ? '#FFB340' : '#7A5520');
+}
+
 export function drawMeter(ctx: Ctx, m: Meter, time: number) {
+  if (m.data.pitch) { drawMeeting(ctx, m, time); return; }
   const { x, y } = m;
   const total = m.data.circuits.reduce((a, c) => a + (m.fixed && c.waste ? 0 : c.kw), 0);
   rr(ctx, x, y, 24, 34, 2.5, '#5F6A7A');
