@@ -84,8 +84,6 @@ export interface LevelData {
   solar?: SolarSiteData[];
   /** Colleghi in cameo: posizione e chi preferire (il primo che non è il giocatore). */
   cameos?: { x: number; y: number; ids: string[] }[];
-  /** Bottiglia di Tisi nascosta. */
-  bottle?: { x: number; y: number };
   spots?: SpotData[];
   cars?: CarData[];
 }
@@ -173,8 +171,6 @@ export interface Game {
   helpUsed: boolean;
   /** Pannello "Chiama un collega" aperto: tutto fermo. */
   helpOpen: boolean;
-  /** Bottiglia di Tisi del livello presa in questa partita. */
-  bottle: boolean;
   /** Progetto con il sole aperto (Livello 5), altrimenti null. */
   solar: Solar | null;
   /** Livello 6: accumulo, altrimenti null. */

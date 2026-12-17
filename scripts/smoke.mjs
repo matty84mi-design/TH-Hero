@@ -283,8 +283,8 @@ async function runStorage(name, ctxOpts) {
   res.discharge = await ev(() => window.__wattHero.game.bat.mode);
   res.hud = await page.textContent('#batMode');
   // il picco delle 18 senza batteria: scatto
-  await ev(() => { const g = window.__wattHero.game; g.bat.mode = 'idle'; g.time = g.level.storage.duration * 18 / 24; });
-  const b0 = await ev(() => window.__wattHero.game.bill); await page.waitForTimeout(400);
+  const b0 = await ev(() => { const g = window.__wattHero.game; g.bat.mode = 'idle'; g.bat.tripCd = 0; g.time = g.level.storage.duration * 18 / 24; return g.bill; });
+  await page.waitForTimeout(400);
   res.trips = await ev(() => window.__wattHero.game.bat.trips); res.tripCost = Math.round((await ev(() => window.__wattHero.game.bill)) - b0);
   await page.screenshot({ path: `${out}/${name}-2-picco.png` });
   // fine giornata: riepilogo con il grafico, poi la premiazione

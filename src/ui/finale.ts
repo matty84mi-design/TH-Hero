@@ -1,5 +1,5 @@
 import { LEVELS } from '../level';
-import { getBest, getBottles, getChar } from '../storage';
+import { getBest, getChar } from '../storage';
 import { charById, fullSvg } from '../characters';
 import { buildFinale } from '../finale';
 import { sfx } from '../audio';
@@ -79,8 +79,7 @@ export function showSummary() {
   $('finLine').textContent = f.line;
   $('finTiles').innerHTML = `<div><b>${num(f.bills)} €</b><span>bollette totali</span></div>
     <div class="ok"><b>${num(f.saved)} €</b><span>risparmiati sul budget</span></div>
-    <div><b>${f.stomps === null ? '—' : `${f.stomps}/${f.enemies}`}</b><span>spine vampire staccate</span></div>
-    <div><b>${getBottles().length}/${LEVELS.length}</b><span>bottiglie di Tisi</span></div>`;
+    <div><b>${f.stomps === null ? '—' : `${f.stomps}/${f.enemies}`}</b><span>spine vampire staccate</span></div>`;
   $('finRows').innerHTML = f.rows.map((r) => `<div class="frow${r.done ? '' : ' no'}"><b>${r.id}</b><span>${r.name}</span>
     <span class="fst" aria-label="${r.stars} stelle su 3">${[0, 1, 2].map((i) => `<i class="${i < r.stars ? 'on' : ''}">${icon('star', 13, 1.8)}</i>`).join('')}</span><span class="fres">${r.result}</span></div>`).join('');
   $('finHint').textContent = f.hint;

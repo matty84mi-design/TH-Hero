@@ -47,7 +47,7 @@ export const CHARACTERS: Character[] = [
   { id: 'jack', name: 'Jack', force: 'memoria', expert: 'computer e programmazione', skin: 'chiara', hair: 'short', hc: '#9A9AA0', beard: null, jacket: '#3A4150',
     quote: '«64 GB di RAM. Non dimentico niente.»', win: 'Compilato al primo colpo.', tip: 'Memorizza i pannelli caldi: dopo 3 secondi spariscono.' },
   { id: 'tisi', name: 'Tisi', force: 'termico', expert: 'vini e diagnosi energetica', skin: 'chiara', hair: 'buzz', hc: '#8A7A6A', beard: null, jacket: '#7A1F3A', height: 0.88, build: 'belly',
-    quote: '«Prima la diagnosi. Poi il Barolo.»', win: 'Si brinda. Con moderazione.', tip: 'C\'è una bottiglia nascosta in ogni livello. Cercala.' },
+    quote: '«Prima la diagnosi. Poi il Barolo.»', win: 'Si brinda. Con moderazione.', tip: 'Prima di spendere, misura. Poi spendi bene.' },
   { id: 'luca', name: 'Luca', force: 'capo', expert: 'tutto: è il capo', skin: 'chiara', hair: 'short', hc: '#8E8E94', beard: null, jacket: '#1B2440', build: 'muscle', elegant: true, glasses: true,
     quote: '«Carico a bomba. Andiamo.»', win: 'Esplosivo. Prossima azienda.', tip: 'Velocità, ragazzi. Il cliente aspetta.' },
   { id: 'rick', name: 'Rick', force: 'negoziatore', expert: 'energia, batterie e processi', skin: 'chiara', hair: 'wavy', hc: '#141414', beard: null, jacket: '#2C3E50', elegant: true,

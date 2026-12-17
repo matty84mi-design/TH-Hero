@@ -61,7 +61,7 @@ export function renderMenu(levels: LevelData[], current: number, choose: (i: num
   missions(L);
   $('levels').innerHTML = levels.map((l, i) => {
     const locked = !levelOpen(l.id);
-    return `<button type="button" class="lvl${i === current ? ' on' : ''}" data-i="${i}" ${locked ? 'disabled' : ''} aria-pressed="${i === current}">${locked ? icon('lock', 14) : ''}<span>Livello ${l.id}</span></button>`;
+    return `<button type="button" class="lvl${i === current ? ' on' : ''}" data-i="${i}" ${locked ? 'disabled' : ''} aria-pressed="${i === current}">${locked ? icon('lock', 14) : ''}<span><span class="lw">Livello </span>${l.id}</span></button>`;
   }).join('');
   $('levels').querySelectorAll<HTMLButtonElement>('button[data-i]').forEach((b) => (b.onclick = () => choose(Number(b.dataset.i))));
   showBest(L.id);
@@ -101,14 +101,14 @@ export function dayChart(g: Game) {
   const line = (vals: number[], f: (v: number) => number) => vals.map((v, i) => `${x(i).toFixed(1)},${f(v).toFixed(1)}`).join(' ');
   const grid = S.load.map((l, i) => H[i]?.grid ?? l);
   const bars = S.load.map((_, i) => `<rect x="${(x(i) - 5).toFixed(1)}" y="${Ht + 6}" width="10" height="6" rx="1.5" fill="${H[i]?.mode === 'charge' ? '#34C759' : H[i]?.mode === 'discharge' ? '#FF9F0A' : '#2A3248'}"/>`).join('');
-  return `<svg class="dayChart" viewBox="-6 -4 ${W + 12} ${Ht + 26}" role="img" aria-label="Grafico della giornata: carico senza batteria, potenza dalla rete, prezzo e limite del contratto">
-    <rect x="-6" y="-4" width="${W + 12}" height="${Ht + 26}" rx="8" fill="#151B2C"/>
+  return `<svg class="dayChart" viewBox="-6 -4 ${W + 12} ${Ht + 36}" role="img" aria-label="Grafico della giornata: carico senza batteria, potenza dalla rete, prezzo e limite del contratto">
+    <rect x="-6" y="-4" width="${W + 12}" height="${Ht + 36}" rx="8" fill="#151B2C"/>
     <line x1="0" x2="${W}" y1="${y(S.limit)}" y2="${y(S.limit)}" stroke="#FF453A" stroke-dasharray="4 3" stroke-width="1"/>
     <polyline points="${line(S.prices, (p) => Ht - (p / pm) * Ht * 0.85)}" fill="none" stroke="#FF9F0A" stroke-width="1.2" opacity=".7"/>
     <polyline points="${line(S.load, y)}" fill="none" stroke="#9AA6BF" stroke-width="1.2" stroke-dasharray="3 2"/>
     <polyline points="${line(grid, y)}" fill="none" stroke="#7FC4FF" stroke-width="2"/>${bars}
     <text x="0" y="${Ht + 21}" font-size="7" fill="#9AA6BF">0:00</text><text x="${W}" y="${Ht + 21}" font-size="7" fill="#9AA6BF" text-anchor="end">24:00</text>
-    <text x="${W / 2}" y="${Ht + 21}" font-size="7" fill="#9AA6BF" text-anchor="middle">blu: dalla rete · grigio: senza batteria · arancio: prezzo · verde/arancio: carica/scarica</text></svg>`;
+    <text x="${W / 2}" y="${Ht + 30}" font-size="7" fill="#9AA6BF" text-anchor="middle">blu: dalla rete · grigio: senza batteria · arancio: prezzo · verde/arancio: carica/scarica</text></svg>`;
 }
 
 export function showLose(g: Game) {

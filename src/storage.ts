@@ -16,13 +16,10 @@ export const ALL_OPEN = true;
 /** Il livello si può giocare? (con ALL_OPEN sempre; altrimenti solo fino all'ultimo sbloccato) */
 export const levelOpen = (id: number) => ALL_OPEN || id <= getUnlocked();
 export const getUnlocked = () => Math.max(1, Number(read<number>(UNLOCK, 1)) || 1);
-const CHAR = 'wattHeroChar', BOTTLES = 'wattHeroBottles';
+const CHAR = 'wattHeroChar';
 /** Collega scelto (id) o null se non ancora scelto. */
 export const getChar = () => read<string | null>(CHAR, null);
 export const setChar = (id: string) => write(CHAR, id);
-/** Bottiglie di Tisi trovate: numeri dei livelli. */
-export const getBottles = () => read<number[]>(BOTTLES, []);
-export const addBottle = (level: number) => { const b = getBottles(); if (!b.includes(level)) write(BOTTLES, [...b, level].sort()); };
 const TUT = 'wattHeroTutorial';
 export const tutorialDone = () => read<boolean>(TUT, false);
 export const setTutorialDone = (v = true) => write(TUT, v);

@@ -36,7 +36,7 @@ export function createGame(L: LevelData, char: string | null = null): Game {
     reels: [], reelT: 1.5,
     boxes: (L.boxes ?? []).map((s) => ({ s, cycle: -1, landed: false })),
     roof: null, roofDone: 0,
-    sites: (L.solar ?? []).map((data) => ({ x: data.x, y: data.y, data, done: false })), solar: null, bat: L.storage ? { mode: 'idle', soc: L.storage.capacity * L.storage.soc0, grid: 0, trips: 0, tripCd: 0, hourly: [] } : null, char, help: null, helpUsed: false, helpOpen: false, bottle: false, hits: 0, gateCd: 0, allDoneAt: 0, tut: null,
+    sites: (L.solar ?? []).map((data) => ({ x: data.x, y: data.y, data, done: false })), solar: null, bat: L.storage ? { mode: 'idle', soc: L.storage.capacity * L.storage.soc0, grid: 0, trips: 0, tripCd: 0, hourly: [] } : null, char, help: null, helpUsed: false, helpOpen: false, hits: 0, gateCd: 0, allDoneAt: 0, tut: null,
     comps: (L.components ?? []).map((c) => ({ ...c, got: false })), wire: null, installed: false,
     spots: (L.spots ?? []).map((s) => ({ ...s, car: -1, plugged: false })),
     cars: (L.cars ?? []).map((data) => ({ data, state: 'wait', spot: -1, battery: data.battery, left: data.stay, anim: 0, animT: 1, ok: false })),

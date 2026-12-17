@@ -94,7 +94,6 @@ export const TXT = {
   helpOn: (n: string, f: string) => `${n} ti dà una mano per 20 secondi: ${f}.`,
   helpOff: (n: string) => `${n} torna alla sua scrivania. Il caffè è dovuto.`,
   helpUsed: 'Il collega l\'hai già chiamato. In questo livello te la cavi da solo.',
-  bottle: (n: number) => `Bottiglia di Tisi trovata: ${n} su 5. Tisi approva.`,
   storageTrip: (kw: number, lim: number) => `${kw} kW su ${lim}: il contatore scatta. Scarica le batterie nei picchi.`,
   storageFull: 'Batteria piena. Ora aspetta il momento giusto per scaricarla.',
   storageEmpty: 'Batteria vuota: fino alla prossima carica, paghi tutto dalla rete.',

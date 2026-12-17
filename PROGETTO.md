@@ -65,76 +65,19 @@ Il cuore del gioco è un contatore: la bolletta sale ogni secondo, e sale tanto 
 - Stelle: 3 sotto 14.000 €, 2 sotto 21.000 €, 1 altrimenti.
 - Classe energetica: G→B in proporzione agli sprechi risolti, A solo a 15/15.
 
-## Livelli
+## Livelli (consegna v1.2)
 
-Ogni livello aggiunge una meccanica nuova e tiene quelle già imparate. I livelli dal 2 in poi sono proposte: nomi e ordine da confermare.
+| # | Azienda (inventata) | Meccanica |
+| --- | --- | --- |
+| 1 | Spreconi S.p.A. (fabbrica) | LED, termografia dei quadri, perdite d'aria, tutorial |
+| 2 | Open Space Infinito S.p.A. (uffici) | tubi al neon, termografia, lettura dei quadri |
+| 3 | Logistica Lumaca S.r.l. (magazzino) | inverter, DPI, rampe, tetto a memoria |
+| 4 | Hotel Sciupone (parcheggio) | turno delle ricariche con il contatore |
+| 5 | Tetti Ombrosi S.r.l. (quartiere) | progetto fotovoltaico con sole e ombre |
+| 6 | Picco & Figli S.r.l. (stabilimento) | giornata con l'accumulo |
+| 7 | Consorzio Clienti Difficili (uffici) | trattativa con i clienti |
 
-| # | Azienda (inventata) | Meccanica nuova | Idea di gioco |
-| --- | --- | --- | --- |
-| 1 | Spreconi S.p.A. (fabbrica) | LED, termografia quadri, perdite d'aria | Fatto nel prototipo |
-| 2 | Caseificio Sprecone | Meter sui quadri | Posizioni i meter e scopri dove va l'energia: si sbloccano i consumi nascosti |
-| 3 | Logistica Lumaca (magazzino) | Pannelli solari sul tetto | Sezione verticale: sali sul tetto e monti i pannelli; il vento e le nuvole riducono la produzione |
-| 4 | Hotel Sciupone | Colonnine di ricarica | Colleghi le colonnine e porti le auto elettriche a caricare prima che i clienti ripartano |
-| 5 | Boss: Sede del Gruppo Spreconi | Tutte | Livello lungo con tutte le meccaniche e il CFO come boss finale |
-
-## Architettura tecnica
-
-Proposta: Vite + TypeScript con Canvas 2D, senza motore di gioco. Il prototipo funziona già così; il lavoro è dividerlo in moduli e spostare i livelli in file di dati.
-
-&#91;embedded content: architettura · game loop, 3 sistemi di logica, 3 uscite\]
-
-Ogni modulo fa una cosa sola: aggiungere un livello significa aggiungere un file JSON, non toccare il motore.
-
-```
-watt-hero/
-  index.html
-  src/
-    main.ts            avvio, ridimensionamento, game loop
-    input.ts           tastiera + touch
-    physics.ts         movimento, collisioni
-    entities/          player, bulb, panel, leak, ghost, door
-    economy.ts         bolletta, classe energetica, stelle
-    render/            world, lighting, thermal, sprites
-    ui/                hud, island, modals (DOM)
-    audio.ts           WebAudio
-    levels/            level-1.json, level-2.json ...
-  CLAUDE.md            regole del progetto per Claude Code
-```
-
-- **Pubblicazione**: GitHub Pages o Vercel, link da girare ai colleghi.
-- **Salvataggi**: localStorage finché il gioco è per una persona; una classifica condivisa richiede un database (es. Supabase, già collegato al tuo account).
-
-## Backlog per fasi
-
-Si procede una fase alla volta: ogni fase finisce con una versione giocabile pubblicata.
-
-**Fase 1: rifondazione (nessuna funzione nuova)**
-
-- [ ] Creare il repository e il progetto Vite + TypeScript
-- [ ] Dividere `watt-hero.html` nei moduli dell'architettura, con lo stesso comportamento
-- [ ] Spostare il Livello 1 in `levels/level-1.json` (piattaforme, sprechi, nemici, cartelli)
-- [ ] Scrivere `CLAUDE.md` con regole di stile, comandi e struttura
-- [ ] Pubblicare su GitHub Pages
-
-**Fase 2: bilanciamento del Livello 1**
-
-- [ ] Aggiungere uno script di test che verifichi che ogni salto e ogni spreco sono raggiungibili
-- [ ] Far giocare 3 colleghi e annotare dove si bloccano e con che bolletta finiscono
-- [ ] Regolare budget, soglie delle stelle e velocità della bolletta sui dati raccolti
-- [ ] Aggiungere schermata di tutorial di 20 secondi all'inizio
-
-**Fase 3: contenuti**
-
-- [ ] Livello 2 con i meter sui quadri
-- [ ] Livello 3 con i pannelli solari
-- [ ] Livello 4 con le colonnine di ricarica
-- [ ] Mappa dei livelli con selezione e livelli sbloccati
-
-**Fase 4: condivisione (solo se il gioco piace)**
-
-- [ ] Classifica tra colleghi con database
-- [ ] Versione installabile su iPhone (PWA)
-- [ ] Versione per clienti e fiere, con i servizi veri al posto delle battute
+Dopo il Livello 7: premiazione e riepilogo. Il dettaglio di ogni livello è nelle sezioni datate più sotto.
 
 ## Criteri di accettazione
 
@@ -147,45 +90,6 @@ Una fase è chiusa solo quando tutti i criteri della lista sono veri e verificat
 - [ ] Dopo la Fase 1 il comportamento è identico al prototipo (stesse posizioni, stessi numeri)
 - [ ] Ogni livello nuovo si aggiunge con un file JSON e al massimo una meccanica nuova nel codice
 - [ ] Grafica, nomi e suoni sono tutti originali (nessun elemento Nintendo)
-
-## Decisioni aperte
-
-| Decisione | Opzioni | Proposta | Quando serve |
-| --- | --- | --- | --- |
-| Motore di gioco | Canvas puro / Phaser | Canvas puro: il prototipo esiste già; Phaser solo se servono fisica o tilemap complesse | Prima della Fase 1 |
-| Editor dei livelli | JSON a mano / Tiled | JSON a mano per i primi 3 livelli, Tiled se diventano di più | Fase 3 |
-| Uso di un marchio aziendale | No / sì | No finché è un gioco tra colleghi; per i clienti serve l'ok di marketing e comunicazione | Fase 4 |
-| Musica di sottofondo | Nessuna / chiptune originale | Da decidere dopo i test con i colleghi | Fase 2 |
-| Classifica condivisa | No / Supabase | Solo se i colleghi giocano più di una volta | Fase 4 |
-
-## Prompt per Claude Code
-
-Metti nella cartella del progetto questo documento (esportato in Markdown come `PROGETTO.md`) e il file `watt-hero.html`, poi incolla il prompt.
-
-| Fase | Modello | Effort | Perché |
-| --- | --- | --- | --- |
-| 1 Rifondazione | Opus 5.5 | Medio | Dividere 600 righe senza cambiare il comportamento richiede attenzione |
-| 2 Bilanciamento | Sonnet 5.5 | Medio | Modifiche piccole su numeri e test |
-| 3 Nuovi livelli | Opus 5.5 | Medio | Ogni meccanica nuova è progettazione di gioco |
-| 4 Classifica, PWA | Sonnet 5.5 | Medio | Lavoro standard e ben documentato |
-
-Fable non serve in nessuna fase.
-
-```text
-Leggi PROGETTO.md e watt-hero.html.
-watt-hero.html è il prototipo funzionante di Watt Hero, Livello 1.
-
-Obiettivo: esegui SOLO la Fase 1 del backlog (rifondazione).
-1. Crea un progetto Vite + TypeScript con la struttura di cartelle indicata in "Architettura tecnica".
-2. Porta il codice del prototipo nei moduli, senza cambiare comportamento, numeri, testi o grafica.
-3. Sposta i dati del Livello 1 in src/levels/level-1.json.
-4. Scrivi CLAUDE.md con: comandi (dev, build, test), struttura, regole (niente elementi Nintendo, testi in italiano, pixel art 480x270).
-5. Configura la pubblicazione su GitHub Pages.
-
-Prima di scrivere codice mostrami il piano dei file e aspetta il mio ok.
-Alla fine verifica che il gioco si avvii senza errori in console e che il Livello 1 sia identico al prototipo.
-Non iniziare la Fase 2.
-```
 
 ## Decisioni prese (v0.2, 18 nov 2026)
 
@@ -250,7 +154,6 @@ Dal link di GitHub Pages, su iPhone: Safari → Condividi → Aggiungi alla sche
 - **Tutorial (Fase 2, fatto):** prima partita del Livello 1, 4 passi (muoviti, salta, ripara, termocamera) che avanzano quando li fai; tasto illuminato; bolletta ferma; "Salta tutorial" e "Rivedi il tutorial" nel menu. Il riquadro sta in alto, al posto della Dynamic Island.
 - **Giocatori simulati** (`npm run balance`): principiante, medio, esperto giocano solo con i tasti. Limite: sono più bravi delle persone (sanno i comandi e calcolano la strada); le proposte vanno confermate con 3 colleghi.
 - **Controllo trappole** (`npm run traps`, anche in `npm test`): da ogni punto raggiungibile si deve poter finire il livello. Ha trovato 3 punti senza ritorno nel Livello 2 e una scorciatoia senza DPI nel Livello 3: corretti.
-- **Proposte di bilanciamento:** in `report/proposals.json` e nel rapporto.
 
 ## Fase 2 applicata (20 nov 2026)
 
@@ -334,7 +237,6 @@ Dopo la copertina, la prima volta si sceglie il PM (si cambia dal menu, tasto ac
 
 - **Chiama un collega** (tasto AIUTO, su PC C): una volta per livello, gratis; 3 suggeriti per il livello o tutti; per 20 s presta il suo punto di forza e corre dietro al giocatore. Pannello aperto = gioco fermo.
 - **Cameo**: 1-2 colleghi per livello con un consiglio a fumetto (mai il personaggio che gioca).
-- **Bottiglie di Tisi**: una per livello, nascosta in alto; nel riepilogo finale "bottiglie di Tisi n/5".
 - **Frasi di vittoria** di ogni collega; con **Marty** i messaggi ironici diventano seri.
 - I record salvano con quale collega sono stati fatti.
 
@@ -362,7 +264,7 @@ Per i test tutti i 6 livelli si giocano in qualunque ordine: `ALL_OPEN = true` i
 
 ## Livello 7 · Consorzio Clienti Difficili · Trattativa (v1.2, 9 dic 2026)
 
-Proposto con i livelli 7-10 (mockup sulla tavola); scelto per primo e messo come Livello 7, l'ultimo prima della premiazione. Uffici con 4 sale riunioni: a ogni tavolo il cliente fa un'obiezione e si sceglie la soluzione giusta tra 4. Stesso pannello della lettura dei quadri (Livello 2), senza kW, con le spiegazioni sotto ogni proposta.
+Ultimo livello prima della premiazione. Uffici con 4 sale riunioni: a ogni tavolo il cliente fa un'obiezione e si sceglie la soluzione giusta tra 4. Stesso pannello della lettura dei quadri (Livello 2), senza kW, con le spiegazioni sotto ogni proposta.
 
 | Cliente | Obiezione | Soluzione giusta |
 | --- | --- | --- |
@@ -372,4 +274,8 @@ Proposto con i livelli 7-10 (mockup sulla tavola); scelto per primo e messo come
 | Uffici Verdi | ricarica delle auto con il contatore al limite | colonnine con gestione dinamica dei carichi |
 
 Pazienza 20 s (Analista: 25 s); proposta sbagliata o pazienza finita = +200 €. Poi la porta d'uscita. Bot (40 partite): esperto ~4.900 €, medio ~7.000 €, principiante ~9.800 €. Budget 12.000 €, 3 stelle sotto 5.200 €, 2 sotto 7.600 €.
-Analista ora vale "+5 secondi" ovunque (quadri 10 → 15, clienti 20 → 25). Restano da sviluppare: Cantina (Tisi e Tonia), Cabina (Giò), Sala monitoraggio (Raf e Jack).
+Analista ora vale "+5 secondi" ovunque (quadri 10 → 15, clienti 20 → 25).
+
+## Consegna (17 dic 2026)
+
+Tolto tutto ciò che non era sviluppato: proposte di livelli non fatti (Cantina, Cabina, Sala monitoraggio, Studio Tecnico), rapporto notturno con le idee, script delle proposte, bottiglie di Tisi. Menu iniziale, scelta del PM, fine livello e riepilogo finale ridimensionati per iPhone in orizzontale.
