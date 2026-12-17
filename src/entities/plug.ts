@@ -1,4 +1,4 @@
-import { hitCost, smashes } from '../perks';
+import { battleCry, hitCost, smashes } from '../perks';
 import type { Game } from '../types';
 import { overlap } from '../physics';
 import { sfx } from '../audio';
@@ -29,6 +29,7 @@ export function updateEnemies(g: Game, dt: number) {
     if (smashes(g) || (p.vy > 40 && p.y + p.h - eb.y < 10)) {
       const boss = smashes(g) && !(p.vy > 40 && p.y + p.h - eb.y < 10);
       e.dead = true; g.stomps++; if (!boss) p.vy = -270; sfx.stomp();
+      if (boss) battleCry(g);
       burst(g, e.x + 7, e.y + 6, '#e6e9f2', 18); floatText(g, e.x + 7, e.y - 6, '−50 W', '#c8d2ea');
       toast('stomp', pick(MSG.stomp));
     } else if (p.inv <= 0) {

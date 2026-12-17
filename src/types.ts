@@ -171,6 +171,8 @@ export interface Game {
   helpUsed: boolean;
   /** Pannello "Chiama un collega" aperto: tutto fermo. */
   helpOpen: boolean;
+  /** Prossimo momento utile per la frase di battaglia di Luca. */
+  cryAt?: number;
   /** Progetto con il sole aperto (Livello 5), altrimenti null. */
   solar: Solar | null;
   /** Livello 6: accumulo, altrimenti null. */

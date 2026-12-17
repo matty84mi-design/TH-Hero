@@ -225,15 +225,15 @@ Dopo la copertina, la prima volta si sceglie il PM (si cambia dal menu, tasto ac
 
 | Collega | Punto di forza | Effetto |
 | --- | --- | --- |
-| Matty, Tisi | Occhio termico | batteria della termocamera doppia |
+| Matty | Occhio termico | batteria della termocamera doppia |
 | Sanju | Velocista | +12% velocità |
-| Gigi, Marty | Mobilità | auto cariche il 15% più in fretta |
+| Gigi, Marty, Tisi | Mobilità | auto cariche il 15% più in fretta |
 | Pier, Jack | Memoria | punti caldi (tetto) e ombre (progetti) restano visibili 3 s in più, in trasparenza |
 | Mary, Rick | Negoziatore | bolletta -10% |
 | Giò | Sicurezza | colpi a metà prezzo (150 €) |
 | Raf, Tonia | Analista | 15 s per leggere i quadri invece di 10 |
 | Marco | Saltatore | salto +10% |
-| Luca | Il Capo | +12% velocità; spine, ostacoli, bobine e pacchi si disintegrano al contatto (non il vapore) |
+| Luca | Esplosivo | +12% velocità; spine, ostacoli, bobine e pacchi si disintegrano al contatto (non il vapore) |
 
 - **Chiama un collega** (tasto AIUTO, su PC C): una volta per livello, gratis; 3 suggeriti per il livello o tutti; per 20 s presta il suo punto di forza e corre dietro al giocatore. Pannello aperto = gioco fermo.
 - **Cameo**: 1-2 colleghi per livello con un consiglio a fumetto (mai il personaggio che gioca).
@@ -279,3 +279,7 @@ Analista ora vale "+5 secondi" ovunque (quadri 10 → 15, clienti 20 → 25).
 ## Consegna (17 dic 2026)
 
 Tolto tutto ciò che non era sviluppato: proposte di livelli non fatti (Cantina, Cabina, Sala monitoraggio, Studio Tecnico), rapporto notturno con le idee, script delle proposte, bottiglie di Tisi. Menu iniziale, scelta del PM, fine livello e riepilogo finale ridimensionati per iPhone in orizzontale.
+
+## Personaggi rivisti uno per uno (17 dic 2026)
+
+Matty: frase «La termocamera non mente.» · Tisi: punto di forza Mobilità (non più Occhio termico) · Luca: niente scritta né nome "capo"; punto di forza "Esplosivo" (stessi effetti) e frase di battaglia «Io non dormo mai!» all'inizio di ogni livello e quando disintegra spine e ostacoli. Gli altri 11 confermati così.

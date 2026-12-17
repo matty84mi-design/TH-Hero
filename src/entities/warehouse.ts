@@ -1,4 +1,4 @@
-import { hitCost, smashes } from '../perks';
+import { battleCry, hitCost, smashes } from '../perks';
 import type { Game, Reel } from '../types';
 import { overlap } from '../physics';
 import { sfx } from '../audio';
@@ -37,7 +37,7 @@ export function reelPos(g: Game, r: Reel) {
 /** Ritorna true se il colpo è stato assorbito da Luca (l'oggetto si disintegra). */
 function hit(g: Game, fromX: number, msg: string): boolean {
   const p = g.p;
-  if (smashes(g)) { burst(g, fromX, p.y + 8, '#ffd23a', 16, 110); sfx.stomp(); return true; }
+  if (smashes(g)) { burst(g, fromX, p.y + 8, '#ffd23a', 16, 110); sfx.stomp(); battleCry(g); return true; }
   if (p.inv > 0) return false;
   const cost = hitCost(g, HIT_COST);
   g.bill += cost; g.hits++; p.inv = 1.3;

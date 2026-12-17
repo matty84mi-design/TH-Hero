@@ -14,6 +14,12 @@ export function has(g: Game, f: Force): boolean {
 }
 /** Luca (o Luca chiamato in aiuto): spine e ostacoli si disintegrano al contatto. */
 export const smashes = (g: Game) => has(g, 'capo');
+/** Frase di battaglia sopra la testa quando Luca disintegra qualcosa (al massimo una ogni 2 s). */
+export function battleCry(g: Game) {
+  if (g.char !== 'luca' || g.time < (g.cryAt ?? 0)) return;
+  g.cryAt = g.time + 2;
+  g.floats.push({ x: g.p.x + 6, y: g.p.y - 10, txt: 'Io non dormo mai!', c: '#FFD23A', t: 1.2 });
+}
 
 export const speedMul = (g: Game) => (has(g, 'velocista') ? 1.12 : 1);
 /** +10% di altezza del salto = velocità iniziale × √1,1. */

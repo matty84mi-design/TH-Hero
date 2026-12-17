@@ -19,9 +19,9 @@ export function bindPick(done: () => void) {
 
 function render() {
   const c = charById(sel), f = FORCES[c.force];
-  $('pickGrid').innerHTML = CHARACTERS.map((x) => `<button type="button" class="pk${x.id === sel ? ' on' : ''}${x.force === 'capo' ? ' boss' : ''}" data-id="${x.id}" role="option" aria-selected="${x.id === sel}" aria-label="${x.name}, ${FORCES[x.force].name}">
+  $('pickGrid').innerHTML = CHARACTERS.map((x) => `<button type="button" class="pk${x.id === sel ? ' on' : ''}" data-id="${x.id}" role="option" aria-selected="${x.id === sel}" aria-label="${x.name}, ${FORCES[x.force].name}">
     <svg viewBox="-13 -13 26 26" aria-hidden="true"><circle r="12" fill="${x.jacket}" opacity=".28"/><g transform="translate(0 1)">${faceSvg(x)}</g></svg>
-    <span>${x.name}</span><i style="background:${FORCES[x.force].color}"></i>${x.force === 'capo' ? '<em>CAPO</em>' : ''}</button>`).join('');
+    <span>${x.name}</span><i style="background:${FORCES[x.force].color}"></i></button>`).join('');
   $('pickHero').innerHTML = `<ellipse cx="18" cy="62" rx="13" ry="2.2" fill="#000" opacity=".4"/>${fullSvg(c)}`;
   $('pickName').textContent = c.name;
   const fe = $('pickForce'); fe.textContent = f.name.toUpperCase(); fe.style.color = f.color; fe.style.background = f.color + '22';

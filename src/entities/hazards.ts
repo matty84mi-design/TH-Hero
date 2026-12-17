@@ -2,7 +2,7 @@ import type { Box, Game, Mover, MoverKind, VentData } from '../types';
 import { overlap } from '../physics';
 import { sfx } from '../audio';
 import { burst, floatText } from '../fx';
-import { hitCost, smashes } from '../perks';
+import { battleCry, hitCost, smashes } from '../perks';
 import { toast } from '../ui/island';
 import { TXT } from '../ui/messages';
 
@@ -29,7 +29,7 @@ export const ventBox = (g: Game, v: VentData): Box => ({ x: v.x - VENT_W / 2, y:
 /** true se Luca l'ha disintegrato. */
 function hit(g: Game, fromX: number, msg: string, smashable = true): boolean {
   const p = g.p;
-  if (smashable && smashes(g)) { burst(g, fromX, p.y + 8, '#ffd23a', 18, 120); sfx.stomp(); return true; }
+  if (smashable && smashes(g)) { burst(g, fromX, p.y + 8, '#ffd23a', 18, 120); sfx.stomp(); battleCry(g); return true; }
   if (p.inv > 0) return false;
   const cost = hitCost(g, HAZARD_COST);
   g.bill += cost; g.hits++; p.inv = 1.3;

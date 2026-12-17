@@ -29,7 +29,7 @@ import { hydrateIcons, icon } from './ui/icons';
 import { toast } from './ui/island';
 import { TXT } from './ui/messages';
 import { $, isTouch } from './util';
-import { CHARACTERS } from './characters';
+import { CHARACTERS, charById } from './characters';
 
 /** Quante unità di mondo devono stare almeno sullo schermo (zoom circa 2x rispetto al prototipo 480×270). */
 const MIN_VIEW_H = 120, MIN_VIEW_W = 200;
@@ -73,9 +73,12 @@ function start(i = cur) {
   cur = Math.min(i, LEVELS.length - 1);
   g = createGame(LEVELS[cur], getChar());
   setSerious(g.char === 'marty'); // Marty odia le battute: messaggi seri
+  const cry = g.char ? charById(g.char).cry : undefined;
   hideQuiz(); hideRoof(); hideSolar(); hideWiring(); hideCoach(); hideHelp(); resetHud(g); updateHud(g); hideModals();
   followCamera(g, 0, vp, true);
   if (cur === 0 && !tutorialDone()) { startTutorial(g); return; }
+  // frase di battaglia sopra la testa: il messaggio d'inizio livello resta quello solito
+  if (cry) g.floats.push({ x: g.p.x + 6, y: g.p.y - 14, txt: cry, c: '#FFD23A', t: 2.2 });
   toast('start', g.level.theme === 'office' ? TXT.startOffice : g.level.theme === 'warehouse' ? (g.comps.length ? TXT.startInverter : TXT.startWarehouse) : g.level.meters.some((m) => m.pitch) ? TXT.startPitch : g.level.storage ? TXT.startStorage : g.level.timed ? TXT.startGarage : g.level.theme === 'rooftops' ? TXT.startRooftops : TXT.start);
 }
 function win() { g.state = 'win'; sfx.win(); silenceHiss(); showWin(g, cur + 1 < LEVELS.length); }

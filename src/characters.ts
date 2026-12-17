@@ -11,6 +11,8 @@ export interface Character {
   skin: Skin; hair: Hair; hc: string; beard: Beard; bc?: string; jacket: string;
   woman?: boolean; height?: number; build?: 'muscle' | 'belly' | 'thin'; sleeves?: boolean; baggy?: boolean; elegant?: boolean; glasses?: boolean; fluo?: boolean;
   quote: string; win: string; tip: string;
+  /** Frase di battaglia: all'inizio di ogni livello e quando disintegra spine e ostacoli (Luca). */
+  cry?: string;
 }
 
 export const FORCES: Record<Force, { name: string; desc: string; color: string; icon: string }> = {
@@ -22,12 +24,12 @@ export const FORCES: Record<Force, { name: string; desc: string; color: string; 
   sicurezza: { name: 'Sicurezza', desc: 'Ogni colpo costa la metà: 150 €', color: '#FF453A', icon: 'helmet' },
   analista: { name: 'Analista', desc: '5 secondi in più per leggere quadri e clienti', color: '#64D2FF', icon: 'gauge' },
   saltatore: { name: 'Saltatore', desc: 'Salta il 10% più in alto', color: '#FF9F0A', icon: 'up' },
-  capo: { name: 'Il Capo', desc: 'Veloce, e spine e ostacoli si disintegrano al contatto', color: '#FFD23A', icon: 'bolt' },
+  capo: { name: 'Esplosivo', desc: 'Veloce, e spine e ostacoli si disintegrano al contatto', color: '#FFD23A', icon: 'bolt' },
 };
 
 export const CHARACTERS: Character[] = [
   { id: 'matty', name: 'Matty', force: 'termico', expert: 'LED, termografia, aria compressa', skin: 'chiara', hair: 'bald', hc: '#6B4A2E', beard: 'short', bc: '#8C8782', jacket: '#34557D',
-    quote: '«La termocamera non mente. Io a volte.»', win: 'Pelata lucida, azienda pure.', tip: 'Il quadro caldo si vede solo con la termocamera: accendila davanti.' },
+    quote: '«La termocamera non mente.»', win: 'Pelata lucida, azienda pure.', tip: 'Il quadro caldo si vede solo con la termocamera: accendila davanti.' },
   { id: 'sanju', name: 'Sanju', force: 'velocista', expert: 'termografia, aria compressa', skin: 'scura', hair: 'short', hc: '#1B1B1B', beard: null, jacket: '#2E8F57', sleeves: true, build: 'muscle',
     quote: '«Maniche corte. Sempre. Anche a gennaio.»', win: 'Fatto. E non ho neanche sudato.', tip: 'Senti il sibilo? È aria compressa buttata: tappala.' },
   { id: 'gigi', name: 'Gigi', force: 'mobilita', expert: 'mobilità elettrica', skin: 'chiara', hair: 'short', hc: '#7A5230', beard: 'stubble', bc: '#9A948C', jacket: '#0A84FF',
@@ -46,10 +48,10 @@ export const CHARACTERS: Character[] = [
     quote: '«Niente battute. Lavoriamo.»', win: 'Classe A. E nessuna battuta.', tip: 'Contatore a 45 kW. Non superarlo.' },
   { id: 'jack', name: 'Jack', force: 'memoria', expert: 'computer e programmazione', skin: 'chiara', hair: 'short', hc: '#9A9AA0', beard: null, jacket: '#3A4150',
     quote: '«64 GB di RAM. Non dimentico niente.»', win: 'Compilato al primo colpo.', tip: 'Memorizza i pannelli caldi: dopo 3 secondi spariscono.' },
-  { id: 'tisi', name: 'Tisi', force: 'termico', expert: 'vini e diagnosi energetica', skin: 'chiara', hair: 'buzz', hc: '#8A7A6A', beard: null, jacket: '#7A1F3A', height: 0.88, build: 'belly',
+  { id: 'tisi', name: 'Tisi', force: 'mobilita', expert: 'vini e diagnosi energetica', skin: 'chiara', hair: 'buzz', hc: '#8A7A6A', beard: null, jacket: '#7A1F3A', height: 0.88, build: 'belly',
     quote: '«Prima la diagnosi. Poi il Barolo.»', win: 'Si brinda. Con moderazione.', tip: 'Prima di spendere, misura. Poi spendi bene.' },
-  { id: 'luca', name: 'Luca', force: 'capo', expert: 'tutto: è il capo', skin: 'chiara', hair: 'short', hc: '#8E8E94', beard: null, jacket: '#1B2440', build: 'muscle', elegant: true, glasses: true,
-    quote: '«Carico a bomba. Andiamo.»', win: 'Esplosivo. Prossima azienda.', tip: 'Velocità, ragazzi. Il cliente aspetta.' },
+  { id: 'luca', name: 'Luca', force: 'capo', expert: 'energia, squadra e velocità', skin: 'chiara', hair: 'short', hc: '#8E8E94', beard: null, jacket: '#1B2440', build: 'muscle', elegant: true, glasses: true,
+    cry: 'Io non dormo mai!', quote: '«Carico a bomba. Andiamo.»', win: 'Esplosivo. Prossima azienda.', tip: 'Velocità, ragazzi. Il cliente aspetta.' },
   { id: 'rick', name: 'Rick', force: 'negoziatore', expert: 'energia, batterie e processi', skin: 'chiara', hair: 'wavy', hc: '#141414', beard: null, jacket: '#2C3E50', elegant: true,
     quote: '«Comprare basso, scaricare nei picchi.»', win: 'Processo ottimizzato. Elegantemente.', tip: 'Ogni kWh risparmiato è un kWh che non paghi.' },
   { id: 'tonia', name: 'Tonia', force: 'analista', expert: 'diagnosi energetica', skin: 'chiara', hair: 'long', hc: '#141414', beard: null, jacket: '#0F766E', woman: true,
