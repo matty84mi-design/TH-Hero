@@ -12,9 +12,9 @@ import { cameosOf } from '../src/entities/cast';
 const g = (id: string | null, lv = 0) => createGame(LEVELS[lv], id);
 
 describe('personaggi e punti di forza', () => {
-  it('14 colleghi, nomi unici, ogni punto di forza usato', () => {
-    expect(CHARACTERS).toHaveLength(14);
-    expect(new Set(CHARACTERS.map((c) => c.id)).size).toBe(14);
+  it('15 colleghi, nomi unici, ogni punto di forza usato', () => {
+    expect(CHARACTERS).toHaveLength(15);
+    expect(new Set(CHARACTERS.map((c) => c.id)).size).toBe(15);
     expect(new Set(CHARACTERS.map((c) => c.force))).toEqual(new Set(Object.keys(FORCES)));
   });
   it('senza personaggio (bot, test) nessun bonus', () => {

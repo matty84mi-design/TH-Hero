@@ -41,7 +41,7 @@ export function drawPlayer(ctx: Ctx, g: Game) {
   if (air) rr(ctx, 5, 17, 5, 15, 2.5, sleeve ?? jacketDark); else rr(ctx, 6, 22 + (run === 1 ? 1 : 0), 5, 16, 2.5, sleeve ?? jacketDark);
 
   // gambe
-  const pants = '#3A4150', knee = '#272C37', boot = gear && !gear.scarpe ? '#6B5A48' : ch?.elegant ? '#121419' : '#1E2229';
+  const pants = ch?.navy ? '#E8EDF3' : '#3A4150', knee = ch?.navy ? '#C8D0DA' : '#272C37', boot = gear && !gear.scarpe ? '#6B5A48' : ch?.elegant ? '#121419' : '#1E2229';
   if (air) {
     rr(ctx, 11, 40, 6, 12, 2, pants); rr(ctx, 19, 38, 6, 12, 2, pants);
     rr(ctx, 9, 50, 9, 5, 2, boot); rr(ctx, 19, 48, 10, 5, 2, boot);
@@ -67,6 +67,10 @@ export function drawPlayer(ctx: Ctx, g: Game) {
   ctx.globalAlpha = 1;
   if (ch?.elegant && !gear?.giacca) { ctx.fillStyle = '#F4F6F8'; ctx.beginPath(); ctx.moveTo(15, 20); ctx.lineTo(18, 27); ctx.lineTo(21, 20); ctx.fill(); }
   else if (!vest) rect(ctx, 17.5, 22, 1, 19, ch ? 'rgba(0,0,0,.18)' : '#FF8A3D');
+  if (ch?.navy && !gear?.giacca) {
+    rr(ctx, 8, 19.5, 6, 2.6, 1, '#1B2230'); rr(ctx, 22, 19.5, 6, 2.6, 1, '#1B2230');
+    for (const y of [25, 30, 35]) { circle(ctx, 16, y, 0.8, '#E2B84A'); circle(ctx, 20.5, y, 0.8, '#E2B84A'); }
+  }
   if (ch?.build === 'belly') { ctx.fillStyle = jacket; ctx.beginPath(); ctx.ellipse(19, 35, 10, 7.5, 0, 0, Math.PI * 2); ctx.fill(); }
   rr(ctx, 13, 20, 10, 3, 1.5, jacketDark);
   if (gear?.imbracatura) {

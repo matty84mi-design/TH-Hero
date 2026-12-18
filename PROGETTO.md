@@ -228,7 +228,7 @@ Dopo la copertina, la prima volta si sceglie il PM (si cambia dal menu, tasto ac
 | Matty | Occhio termico | batteria della termocamera doppia |
 | Sanju | Velocista | +12% velocità |
 | Gigi, Marty, Tisi | Mobilità | auto cariche il 15% più in fretta |
-| Pier, Jack | Memoria | punti caldi (tetto) e ombre (progetti) restano visibili 3 s in più, in trasparenza |
+| Pier, Jack, Com. Magliocco | Memoria | punti caldi (tetto) e ombre (progetti) restano visibili 3 s in più, in trasparenza |
 | Mary, Rick | Negoziatore | bolletta -10% |
 | Giò | Sicurezza | colpi a metà prezzo (150 €) |
 | Raf, Tonia | Analista | 15 s per leggere i quadri invece di 10 |
@@ -283,3 +283,7 @@ Tolto tutto ciò che non era sviluppato: proposte di livelli non fatti (Cantina,
 ## Personaggi rivisti uno per uno (17 dic 2026)
 
 Matty: frase «La termocamera non mente.» · Tisi: punto di forza Mobilità (non più Occhio termico) · Luca: niente scritta né nome "capo"; punto di forza "Esplosivo" (stessi effetti) e frase di battaglia «Io non dormo mai!» all'inizio di ogni livello e quando disintegra spine e ostacoli. Gli altri 11 confermati così.
+
+## Nuovo personaggio: Com. Magliocco (18 dic 2026)
+
+Ufficiale di Marina in divisa bianca estiva (berretto con visiera e fregio, spalline, bottoni d'oro, pantaloni bianchi), magro, statura normale, capelli neri, niente barba. Esperto in efficienza energetica e fotovoltaico; punto di forza Memoria. Frasi: «Rotta verso la classe A. Avanti tutta.» · vittoria «Missione compiuta. Si rientra in porto.» · cameo «Pannelli a sud e niente ombre a poppa: così si naviga.» I colleghi ora sono 15.

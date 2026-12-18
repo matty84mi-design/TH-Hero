@@ -3,7 +3,7 @@ import { getChar, setChar } from '../storage';
 import { $ } from '../util';
 import { preload } from '../render/portraits';
 
-// Scelta del PM: griglia dei 14 colleghi, a sinistra il collega selezionato a figura intera.
+// Scelta del PM: griglia dei 15 colleghi, a sinistra il collega selezionato a figura intera.
 
 let sel = CHARACTERS[0].id, onDone: (() => void) | null = null;
 

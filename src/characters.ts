@@ -1,4 +1,4 @@
-// I 14 colleghi di Technical Hub: aspetto, punto di forza, frasi. Nomi e soprannomi con il loro ok (repository pubblico).
+// I 15 colleghi di Technical Hub: aspetto, punto di forza, frasi. Nomi e soprannomi con il loro ok (repository pubblico).
 // Il disegno (testa di tre quarti e corpo) è SVG: lo usano la scelta del PM, il menu, la premiazione e, convertito in immagine, il gioco.
 
 export type Force = 'termico' | 'velocista' | 'mobilita' | 'memoria' | 'negoziatore' | 'sicurezza' | 'analista' | 'saltatore' | 'capo';
@@ -9,6 +9,8 @@ export type Beard = 'full' | 'short' | 'stubble' | 'wild' | 'mustache' | 'bigmus
 export interface Character {
   id: string; name: string; force: Force; expert: string;
   skin: Skin; hair: Hair; hc: string; beard: Beard; bc?: string; jacket: string;
+  /** Divisa bianca da ufficiale di Marina: berretto con visiera, spalline e bottoni d'oro. */
+  navy?: boolean;
   woman?: boolean; height?: number; build?: 'muscle' | 'belly' | 'thin'; sleeves?: boolean; baggy?: boolean; elegant?: boolean; glasses?: boolean; fluo?: boolean;
   quote: string; win: string; tip: string;
   /** Frase di battaglia: all'inizio di ogni livello e quando disintegra spine e ostacoli (Luca). */
@@ -52,6 +54,8 @@ export const CHARACTERS: Character[] = [
     quote: '«Prima la diagnosi. Poi il Barolo.»', win: 'Si brinda. Con moderazione.', tip: 'Prima di spendere, misura. Poi spendi bene.' },
   { id: 'luca', name: 'Luca', force: 'capo', expert: 'energia, squadra e velocità', skin: 'chiara', hair: 'short', hc: '#8E8E94', beard: null, jacket: '#1B2440', build: 'muscle', elegant: true, glasses: true,
     cry: 'Io non dormo mai!', quote: '«Carico a bomba. Andiamo.»', win: 'Esplosivo. Prossima azienda.', tip: 'Velocità, ragazzi. Il cliente aspetta.' },
+  { id: 'magliocco', name: 'Com. Magliocco', force: 'memoria', expert: 'efficienza energetica e fotovoltaico', skin: 'chiara', hair: 'short', hc: '#1B1B1B', beard: null, jacket: '#F4F6F8', build: 'thin', navy: true,
+    quote: '«Rotta verso la classe A. Avanti tutta.»', win: 'Missione compiuta. Si rientra in porto.', tip: 'Pannelli a sud e niente ombre a poppa: così si naviga.' },
   { id: 'rick', name: 'Rick', force: 'negoziatore', expert: 'energia, batterie e processi', skin: 'chiara', hair: 'wavy', hc: '#141414', beard: null, jacket: '#2C3E50', elegant: true,
     quote: '«Comprare basso, scaricare nei picchi.»', win: 'Processo ottimizzato. Elegantemente.', tip: 'Ogni kWh risparmiato è un kWh che non paghi.' },
   { id: 'tonia', name: 'Tonia', force: 'analista', expert: 'diagnosi energetica', skin: 'chiara', hair: 'long', hc: '#141414', beard: null, jacket: '#0F766E', woman: true,
@@ -95,6 +99,7 @@ export function headSvg(c: Character, hairOn = true): string {
   if (b === 'full' || b === 'wild') o.push('<path d="M19.4 15q1.6 .9 3.2 0" stroke="#F3CFAE" stroke-opacity=".7" stroke-width=".7" fill="none"/>');
   else if (b !== 'bigmustache') o.push('<path d="M19.4 15.6q1.6 1 3.2 0" stroke="#9A5A4A" stroke-width=".8" fill="none" stroke-linecap="round"/>');
   if (c.glasses) o.push('<rect x="15.9" y="9.3" width="3.6" height="3.2" rx="1.1" fill="none" stroke="#1B1B1B" stroke-width=".7"/><rect x="21" y="9.3" width="3.3" height="3.2" rx="1.1" fill="none" stroke="#1B1B1B" stroke-width=".7"/><path d="M19.5 10.6h1.5M15.9 10.6l-3.6-.6" stroke="#1B1B1B" stroke-width=".6"/>');
+  if (c.navy && hairOn) o.push('<g transform="translate(0 -3)"><path d="M10 9.5q1-6.5 8.8-6.5t8.8 6.2z" fill="#F4F6F8" stroke="#C8CFDA" stroke-width=".4"/><rect x="10" y="8.6" width="17.6" height="2.2" rx=".8" fill="#1B2230"/><path d="M20 11q5 .2 8.2 1.4l-.4.9q-3.6-1-7.8-1.1z" fill="#0E1322"/><ellipse cx="20.5" cy="6.6" rx="1.6" ry="1.2" fill="#E2B84A"/><path d="M18.2 6.7q2.3-1.6 4.6 0" stroke="#E2B84A" stroke-width=".5" fill="none"/></g>');
   return o.join('');
 }
 
@@ -102,7 +107,8 @@ export function headSvg(c: Character, hairOn = true): string {
 export function bodySvg(c: Character): string {
   const [sk] = SK[c.skin], j = c.jacket, o: string[] = [];
   const wide = c.build ? { muscle: 2, belly: 1, thin: -1.5 }[c.build] : 0, x0 = 9 - wide / 2, w = 18 + wide, lw = c.baggy ? 7 : 6;
-  o.push(`<rect x="${c.baggy ? 10 : 11}" y="40" width="${lw}" height="18" rx="2" fill="#3A4150"/><rect x="19" y="40" width="${lw}" height="18" rx="2" fill="#3A4150"/>`);
+  const pants = c.navy ? '#E8EDF3' : '#3A4150';
+  o.push(`<rect x="${c.baggy ? 10 : 11}" y="40" width="${lw}" height="18" rx="2" fill="${pants}"/><rect x="19" y="40" width="${lw}" height="18" rx="2" fill="${pants}"/>`);
   const shoe = c.elegant ? '#14171E' : '#1E2229';
   o.push(`<rect x="9" y="56" width="10" height="6" rx="2" fill="${shoe}"/><rect x="19" y="56" width="11" height="6" rx="2" fill="${shoe}"/>`);
   const arm = c.sleeves ? sk : j;
@@ -112,6 +118,8 @@ export function bodySvg(c: Character): string {
   if (c.sleeves) o.push(`<rect x="${x0 - 3}" y="20" width="5" height="5" rx="2" fill="${j}"/>`);
   if (c.elegant) o.push('<path d="M15 19l3 7 3-7" fill="#F4F6F8"/><path d="M14 19l4 9M22 19l-4 9" stroke="#000" stroke-opacity=".25" stroke-width="1"/>');
   else if (c.fluo) o.push(`<rect x="${x0}" y="29" width="${w}" height="2" fill="#C8CFDA"/><rect x="${x0}" y="35" width="${w}" height="2" fill="#C8CFDA"/>`);
+  else if (c.navy) o.push(`<rect x="${x0 - 1}" y="19.5" width="6" height="2.6" rx="1" fill="#1B2230"/><rect x="${x0 + w - 5}" y="19.5" width="6" height="2.6" rx="1" fill="#1B2230"/><path d="M${x0} 20.8h4M${x0 + w - 4} 20.8h4" stroke="#E2B84A" stroke-width=".7"/>`
+    + [24, 29, 34].map((y) => `<circle cx="16" cy="${y}" r=".8" fill="#E2B84A"/><circle cx="20.5" cy="${y}" r=".8" fill="#E2B84A"/>`).join('') + '<path d="M15 19l3 4 3-4" fill="#1B2230"/>');
   else o.push('<rect x="17.5" y="20" width="1" height="21" fill="#000" opacity=".15"/>');
   o.push(`<rect x="${x0 + w - 1}" y="21" width="5" height="14" rx="2.5" fill="${arm}"/><rect x="${x0 + w - 1}" y="30" width="5" height="5" rx="2" fill="${sk}"/>`);
   return o.join('');
